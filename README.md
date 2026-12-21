@@ -1,0 +1,1 @@
+# tanakashota10-wq.github.io
