@@ -7,11 +7,15 @@
 html{scroll-behavior:smooth}
 body{font-family:-apple-system,BlinkMacSystemFont,"SF Pro Display","Hiragino Sans","Noto Sans JP",sans-serif;color:var(--ink);background:var(--bg);-webkit-font-smoothing:antialiased;overflow-x:hidden;font-size:16px;line-height:1.75}
 a{color:inherit;text-decoration:none}button{font:inherit;cursor:pointer;background:none;border:0;color:inherit}
-.sample{position:fixed;top:0;left:0;right:0;z-index:90;background:rgba(22,22,23,.92);backdrop-filter:blur(14px);color:#f5f5f7;text-align:center;font-size:11px;letter-spacing:.14em;padding:8px 14px}
+.sample{position:fixed;top:0;left:0;right:0;z-index:90;background:rgba(22,22,23,.92);backdrop-filter:blur(14px);color:#f5f5f7;text-align:center;font-size:11px;letter-spacing:.14em;padding:8px 14px;white-space:nowrap;overflow:hidden}
 .nav{position:fixed;top:33px;left:0;right:0;z-index:80;display:flex;justify-content:space-between;align-items:center;padding:18px clamp(20px,5vw,64px);color:#fff;mix-blend-mode:difference}
 .nav b{font-size:15px;letter-spacing:.28em;font-weight:600}
 .nav nav{display:flex;gap:34px;font-size:12px;letter-spacing:.18em}
-@media(max-width:640px){.nav nav{display:none}.meta strong{font-size:14px}.meta div{padding-right:12px}.meta small{letter-spacing:.14em}}
+@media(max-width:640px){.nav nav{display:none}.sample{font-size:10px;letter-spacing:.06em;padding:8px 8px}.nav{top:31px}
+h1{font-size:44px}.kicker{letter-spacing:.3em}
+.meta strong{font-size:13px;letter-spacing:0}.meta div{padding:14px 8px 0 0}.meta small{font-size:10px;letter-spacing:.1em;white-space:nowrap}
+.row{gap:14px}.price{font-size:18px}.result{grid-template-columns:1fr}.result .price{font-size:30px}
+.chip{padding:10px 16px}summary{font-size:16px}}
 .hero{position:relative;min-height:100svh;display:flex;align-items:flex-end;color:#fff;overflow:hidden;background:#000}
 .hero .bg{position:absolute;inset:-6% 0;width:100%;height:112%;object-fit:cover;transform:scale(1.06);animation:heroZoom 2.4s cubic-bezier(.16,1,.3,1) forwards}
 @keyframes heroZoom{to{transform:scale(1)}}
@@ -22,7 +26,7 @@ h1{font-size:clamp(46px,8.4vw,118px);line-height:1.08;letter-spacing:-.035em;fon
 .lead{margin-top:30px;font-size:clamp(16px,2vw,21px);line-height:1.9;max-width:34em;color:rgba(255,255,255,.88)}
 .meta{display:flex;gap:0;margin-top:46px;border-top:1px solid rgba(255,255,255,.42);max-width:760px}
 .meta div{flex:1;padding:18px 22px 0 0}
-.meta small{display:block;font-size:11px;letter-spacing:.28em;opacity:.72;margin-bottom:5px}
+.meta small{display:block;white-space:nowrap;font-size:11px;letter-spacing:.28em;opacity:.72;margin-bottom:5px}
 .meta strong{white-space:nowrap;font-size:17px;font-weight:600;letter-spacing:.04em}
 section{padding:clamp(96px,15vw,190px) clamp(22px,6vw,76px)}
 .wrap{max-width:1180px;margin:0 auto}
