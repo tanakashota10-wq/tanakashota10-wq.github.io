@@ -1,0 +1,276 @@
+<!DOCTYPE html>
+<html lang="ja">
+<head>
+<meta charset="utf-8">
+<meta name="viewport" content="width=device-width,initial-scale=1">
+<title>KITA FORGE GYM｜FORM YOUR FUTURE（制作サンプル）</title>
+<meta name="description" content="架空のパーソナルジムを題材にした制作サンプルLPです。FORM/FUTURE設計の基準点プレビュー。">
+<link rel="preconnect" href="https://fonts.googleapis.com">
+<link rel="preconnect" href="https://fonts.gstatic.com" crossorigin>
+<link href="https://fonts.googleapis.com/css2?family=Syne:wght@700;800&family=Inter:wght@400;500;600&family=JetBrains+Mono:wght@400;500&family=Noto+Sans+JP:wght@400;500;700&display=swap" rel="stylesheet">
+<style>
+:root{--obsidian:#0A0A0B;--bone:#EDE6DA;--signal:#FF4D00;--line:rgba(237,230,218,.14);--muted:rgba(237,230,218,.62)}
+*{box-sizing:border-box;margin:0;padding:0}
+html{background:var(--obsidian)}
+body{background:var(--obsidian);color:var(--bone);font-family:Inter,"Noto Sans JP",sans-serif;font-size:15px;line-height:1.7;overflow-x:hidden;-webkit-font-smoothing:antialiased}
+a{color:inherit;text-decoration:none}
+.mono{font-family:"JetBrains Mono",monospace;font-size:11px;letter-spacing:.18em;text-transform:uppercase}
+/* ---------- loader: max 1.4s, CSS failsafe ---------- */
+#loader{position:fixed;inset:0;z-index:60;background:var(--obsidian);display:flex;flex-direction:column;justify-content:space-between;padding:32px;animation:loaderKill .5s ease 2.1s forwards}
+@keyframes loaderKill{to{opacity:0;visibility:hidden}}
+#loader .count{font-family:Syne,sans-serif;font-weight:800;font-size:clamp(64px,12vw,160px);line-height:1}
+#loader .bar{height:1px;background:var(--line);position:relative}
+#loader .bar i{position:absolute;left:0;top:0;height:1px;width:0;background:var(--signal)}
+/* ---------- frame / grid ---------- */
+.frame{position:fixed;inset:0;z-index:1;pointer-events:none}
+.frame::before,.frame::after{content:"";position:absolute;background:var(--line)}
+.frame::before{left:32px;right:32px;top:0;height:1px}
+.frame::after{left:32px;top:0;bottom:0;width:1px}
+.notice{position:relative;z-index:5;text-align:center;padding:8px 16px;border-bottom:1px solid var(--line);color:var(--muted)}
+.notice b{color:var(--signal);font-weight:500}
+/* ---------- hero ---------- */
+.hero{position:relative;min-height:100svh;display:flex;flex-direction:column;overflow:hidden}
+#gl{position:absolute;inset:0;z-index:1}
+#gl canvas{display:block}
+.gl-fallback{position:absolute;z-index:0;right:-12vw;top:50%;width:62vmin;height:62vmin;transform:translateY(-50%);border:1px solid var(--line);border-radius:50%}
+.gl-fallback::after{content:"";position:absolute;inset:18%;border:1px solid rgba(255,77,0,.35);border-radius:50%}
+.nav{position:relative;z-index:4;display:flex;justify-content:space-between;align-items:center;padding:24px 32px}
+.logo{font-family:Syne,sans-serif;font-weight:800;font-size:18px;letter-spacing:.04em}
+.logo sup{color:var(--signal);font-size:10px}
+.nav nav{display:flex;gap:32px}
+.nav nav a{color:var(--muted);transition:color .35s}
+.nav nav a:hover{color:var(--bone)}
+.hero-main{position:relative;z-index:3;flex:1;display:flex;flex-direction:column;justify-content:center;padding:0 32px;pointer-events:none}
+.hero-main a{pointer-events:auto}
+.kicker{color:var(--muted);margin-bottom:24px}
+.kicker b{color:var(--signal);font-weight:500}
+h1{font-family:Syne,sans-serif;font-weight:800;font-size:clamp(72px,15.5vw,232px);line-height:.92;letter-spacing:-.02em;text-transform:uppercase}
+h1 .line{display:block;overflow:hidden;padding-bottom:.06em;margin-bottom:-.06em}
+h1 .line>span{display:block;will-change:transform}
+h1 .outline{color:transparent;-webkit-text-stroke:1.5px var(--bone)}
+h1 .dot{color:var(--signal)}
+.hero-foot{position:relative;z-index:4;display:flex;justify-content:space-between;align-items:flex-end;gap:32px;padding:32px}
+.lede{max-width:420px}
+.lede p{color:var(--muted);margin-bottom:24px}
+.lede p b{color:var(--bone);font-weight:600}
+.cta{display:inline-flex;align-items:center;gap:16px;background:var(--signal);color:var(--obsidian);font-weight:600;padding:16px 24px;min-height:52px;transition:transform .35s cubic-bezier(.215,.61,.355,1)}
+.cta:hover{transform:translateY(-2px)}
+.cta .mono{color:var(--obsidian)}
+.meta{text-align:right;color:var(--muted);display:grid;gap:8px}
+.meta b{color:var(--bone);font-weight:500}
+#coords{color:var(--signal)}
+.scroll-cue{display:flex;align-items:center;gap:8px;justify-content:flex-end}
+.scroll-cue i{display:block;width:1px;height:32px;background:var(--bone);transform-origin:top;animation:cue 1.8s cubic-bezier(.65,0,.35,1) infinite}
+@keyframes cue{0%{transform:scaleY(0)}45%{transform:scaleY(1);transform-origin:top}55%{transform:scaleY(1);transform-origin:bottom}100%{transform:scaleY(0);transform-origin:bottom}}
+/* ---------- next: usable UI stub (assets from current 06) ---------- */
+.next{position:relative;z-index:2;border-top:1px solid var(--line);padding:96px 32px}
+.next h2{font-family:Syne,sans-serif;font-weight:700;font-size:clamp(32px,5vw,64px);line-height:1.05;text-transform:uppercase;margin:16px 0 24px}
+.next p{color:var(--muted);max-width:560px}
+.next .rows{margin-top:48px;border-top:1px solid var(--line)}
+.next .row{display:flex;justify-content:space-between;gap:32px;padding:24px 0;border-bottom:1px solid var(--line)}
+.next .row b{font-weight:600}
+.next .row span{color:var(--muted)}
+footer{padding:32px;border-top:1px solid var(--line);display:flex;justify-content:space-between;gap:32px;color:var(--muted);flex-wrap:wrap}
+@media(max-width:640px){
+  .frame::before{left:20px;right:20px}.frame::after{left:20px}
+  .nav{padding:20px}.nav nav{gap:16px}
+  .hero-main{padding:0 20px}
+  h1{font-size:19vw}
+  .hero-foot{flex-direction:column;align-items:stretch;padding:20px}
+  .meta{text-align:left}.scroll-cue{justify-content:flex-start}
+  .next{padding:64px 20px}
+  #loader{padding:20px}
+}
+@media(prefers-reduced-motion:reduce){
+  .scroll-cue i{animation:none}
+  #loader{animation-delay:.1s}
+}
+</style>
+<noscript><style>#loader{display:none}</style></noscript>
+</head>
+<body>
+<div id="loader" aria-hidden="true">
+  <div class="mono">Kita Forge — Loading Form</div>
+  <div class="count" id="loadCount">0</div>
+  <div>
+    <div class="bar"><i id="loadBar"></i></div>
+    <div class="mono" style="margin-top:16px;color:var(--muted)">Obsidian / Bone / Signal — 01</div>
+  </div>
+</div>
+<div class="frame" aria-hidden="true"></div>
+<div class="notice mono">Fictional sample — <b>架空店舗の制作サンプル</b> / FORM·FUTURE baseline preview</div>
+
+<header class="hero" id="top">
+  <div class="gl-fallback" aria-hidden="true"></div>
+  <div id="gl" aria-hidden="true"></div>
+  <div class="nav">
+    <a class="logo" href="#top">KITA FORGE<sup>®</sup></a>
+    <nav class="mono">
+      <a href="#course">Course</a>
+      <a href="#course">Price</a>
+      <a href="#trial">Trial</a>
+    </nav>
+  </div>
+  <div class="hero-main">
+    <p class="kicker mono"><b>●</b>&nbsp; Personal Gym — Kitakyushu / Est. Sample</p>
+    <h1 aria-label="Form your future">
+      <span class="line"><span>Form</span></span>
+      <span class="line"><span class="outline">Your</span></span>
+      <span class="line"><span>Future<span class="dot">.</span></span></span>
+    </h1>
+  </div>
+  <div class="hero-foot">
+    <div class="lede">
+      <p><b>身体のフォームが変われば、未来の形が変わる。</b><br>完全個室・マンツーマン。まずは体験で、自分のフォームを見てみてください。</p>
+      <a class="cta" href="#trial" data-magnetic>体験を申し込む <span class="mono">Trial ¥0 →</span></a>
+    </div>
+    <div class="meta mono">
+      <div id="coords">X 0000 / Y 0000</div>
+      <div>Monthly <b>¥19,800〜</b> · Trial <b>¥0</b></div>
+      <div class="scroll-cue">Scroll <i></i></div>
+    </div>
+  </div>
+</header>
+
+<main>
+  <section class="next" id="course">
+    <p class="mono" style="color:var(--signal)">01 — Course / Price</p>
+    <h2>Immersive first,<br>usable next.</h2>
+    <p>入口は没入、スクロールすると使えるUIへ。コース・料金・体験申込は現行ジムLP（06）の資産をここへ移植します。このプレビューはファーストビューの基準点確認用です。</p>
+    <div class="rows">
+      <div class="row"><b>月4回コース</b><span>¥19,800 / 月</span></div>
+      <div class="row"><b>月8回コース</b><span>¥34,800 / 月</span></div>
+      <div class="row" id="trial"><b>体験トレーニング</b><span>¥0（デモ）</span></div>
+    </div>
+  </section>
+</main>
+<footer class="mono">
+  <span>Kita Forge® — Fictional Sample</span>
+  <span>LP制作サンプル / お試し1ページ ¥9,800〜</span>
+</footer>
+
+<script src="https://cdnjs.cloudflare.com/ajax/libs/gsap/3.12.5/gsap.min.js"></script>
+<script src="https://cdnjs.cloudflare.com/ajax/libs/gsap/3.12.5/ScrollTrigger.min.js"></script>
+<script src="https://unpkg.com/lenis@1.1.14/dist/lenis.min.js"></script>
+<script type="importmap">{"imports":{"three":"https://unpkg.com/three@0.160.0/build/three.module.js"}}</script>
+<script>
+(function(){
+  var reduce = matchMedia('(prefers-reduced-motion: reduce)').matches;
+  var coarse = matchMedia('(pointer: coarse)').matches;
+  /* loader: hard cap 1.4s */
+  var t0 = performance.now(), count = document.getElementById('loadCount'),
+      bar = document.getElementById('loadBar'), loader = document.getElementById('loader'), opened = false;
+  function open(){
+    if(opened) return; opened = true;
+    count.textContent = '100'; bar.style.width = '100%';
+    if(window.gsap && !reduce){
+      gsap.timeline()
+        .to(loader,{yPercent:-100,duration:.8,ease:'power4.inOut',delay:.05,onComplete:function(){loader.remove()}})
+        .from('h1 .line>span',{yPercent:110,duration:.95,ease:'power4.out',stagger:.11},'-=.35')
+        .from(['.kicker','.nav','.hero-foot > *'],{y:24,autoAlpha:0,duration:.8,ease:'power3.out',stagger:.08},'-=.6');
+    } else { loader.remove(); }
+  }
+  (function tick(now){
+    var p = Math.min(1,(now-t0)/1150);
+    count.textContent = Math.round(p*100);
+    bar.style.width = (p*100)+'%';
+    if(p<1) requestAnimationFrame(tick); else open();
+  })(t0);
+  setTimeout(open,1400);
+  /* Lenis + GSAP */
+  if(window.gsap && window.ScrollTrigger){
+    gsap.registerPlugin(ScrollTrigger);
+    if(window.Lenis && !reduce){
+      var lenis = new Lenis({lerp:.08,smoothWheel:true,wheelMultiplier:.9});
+      lenis.on('scroll',ScrollTrigger.update);
+      gsap.ticker.add(function(t){lenis.raf(t*1000)});
+      gsap.ticker.lagSmoothing(0);
+    }
+    if(!reduce){
+      gsap.utils.toArray('.next .row').forEach(function(row,i){
+        gsap.from(row,{y:32,autoAlpha:0,duration:.85,ease:'power4.out',delay:i*.06,
+          scrollTrigger:{trigger:row,start:'top 88%',once:true}});
+      });
+    }
+  }
+  /* coords + magnetic CTA */
+  var coords = document.getElementById('coords');
+  window.__pointer = {x:0,y:0,tx:0,ty:0};
+  if(!coarse){
+    addEventListener('pointermove',function(e){
+      window.__pointer.tx = (e.clientX/innerWidth)*2-1;
+      window.__pointer.ty = (e.clientY/innerHeight)*2-1;
+      coords.textContent = 'X '+String(e.clientX).padStart(4,'0')+' / Y '+String(e.clientY).padStart(4,'0');
+    },{passive:true});
+    var cta = document.querySelector('[data-magnetic]');
+    if(cta && window.gsap && !reduce){
+      var xTo = gsap.quickTo(cta,'x',{duration:.45,ease:'power3.out'}),
+          yTo = gsap.quickTo(cta,'y',{duration:.45,ease:'power3.out'});
+      cta.addEventListener('pointermove',function(e){
+        var r = cta.getBoundingClientRect();
+        xTo((e.clientX-r.left-r.width/2)*.18); yTo((e.clientY-r.top-r.height/2)*.18);
+      });
+      cta.addEventListener('pointerleave',function(){xTo(0);yTo(0)});
+    }
+  }
+  window.__reduceMotion = reduce;
+})();
+</script>
+<script type="module">
+/* Three.js: one huge form, mouse-follow. Falls back to CSS ring on failure. */
+try{
+  const THREE = await import('three');
+  const host = document.getElementById('gl');
+  const reduce = window.__reduceMotion;
+  const renderer = new THREE.WebGLRenderer({antialias:true,alpha:true});
+  renderer.setPixelRatio(Math.min(devicePixelRatio,1.5));
+  host.appendChild(renderer.domElement);
+  const scene = new THREE.Scene();
+  const camera = new THREE.PerspectiveCamera(38,1,.1,100);
+  camera.position.set(0,0,9);
+  const group = new THREE.Group(); scene.add(group);
+  const geo = new THREE.TorusKnotGeometry(1.55,.52,220,36);
+  const solid = new THREE.Mesh(geo,new THREE.MeshStandardMaterial({color:0xEDE6DA,roughness:.32,metalness:.08,flatShading:true}));
+  const wire = new THREE.Mesh(geo,new THREE.MeshBasicMaterial({color:0x0A0A0B,wireframe:true,transparent:true,opacity:.16}));
+  wire.scale.setScalar(1.002);
+  group.add(solid,wire);
+  const ring = new THREE.Mesh(new THREE.TorusGeometry(2.9,.012,8,180),
+    new THREE.MeshBasicMaterial({color:0xFF4D00,transparent:true,opacity:.85}));
+  ring.rotation.x = Math.PI/2.4; group.add(ring);
+  /* sparse particles: depth, not decoration */
+  const N = 260, pos = new Float32Array(N*3);
+  for(let i=0;i<N;i++){pos[i*3]=(Math.random()-.5)*16;pos[i*3+1]=(Math.random()-.5)*9;pos[i*3+2]=-2-Math.random()*5;}
+  const pgeo = new THREE.BufferGeometry();
+  pgeo.setAttribute('position',new THREE.BufferAttribute(pos,3));
+  scene.add(new THREE.Points(pgeo,new THREE.PointsMaterial({color:0xEDE6DA,size:.022,transparent:true,opacity:.5})));
+  scene.add(new THREE.AmbientLight(0xEDE6DA,.55));
+  const key = new THREE.DirectionalLight(0xffffff,2.2); key.position.set(4,5,6); scene.add(key);
+  const rim = new THREE.PointLight(0xFF4D00,60,30); rim.position.set(-5,-2,3); scene.add(rim);
+  function layout(){
+    const w = host.clientWidth,h = host.clientHeight;
+    renderer.setSize(w,h); camera.aspect = w/h; camera.updateProjectionMatrix();
+    const mobile = w < 640;
+    group.position.set(mobile? .9 : 2.35, mobile? .9 : .15, 0);
+    group.scale.setScalar(mobile? .78 : 1.12);
+  }
+  layout(); addEventListener('resize',layout);
+  const clock = new THREE.Clock();
+  (function loop(){
+    requestAnimationFrame(loop);
+    if(document.hidden) return;
+    const t = clock.getElapsedTime(), p = window.__pointer;
+    p.x += (p.tx-p.x)*.045; p.y += (p.ty-p.y)*.045;
+    if(!reduce){
+      group.rotation.y = t*.22 + p.x*.85;
+      group.rotation.x = Math.sin(t*.3)*.18 + p.y*.55;
+      group.position.y = (innerWidth<640?.9:.15) + Math.sin(t*.8)*.09 - p.y*.22;
+      ring.rotation.z = t*.15;
+      camera.position.x = p.x*.35; camera.position.y = -p.y*.25;
+      camera.lookAt(0,0,0);
+    }
+    renderer.render(scene,camera);
+  })();
+}catch(e){ /* CSS ring fallback stays */ }
+</script>
+</body>
+</html>
