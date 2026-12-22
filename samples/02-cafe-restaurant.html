@@ -26,6 +26,16 @@ footer{padding:64px 0 120px;font-size:13px}
 .jbar{position:absolute;left:24px;right:24px;bottom:36px;height:2px;background:rgba(255,255,255,.28);z-index:4}
 .jbar i{display:block;height:100%;width:0;background:#fff}
 @media(prefers-reduced-motion:reduce){.journey{height:auto}.jsticky{position:relative;height:auto}.jimg{position:relative;inset:0;width:100%;height:70svh;opacity:1!important;transform:none!important}.jcap{position:relative;opacity:1!important;transform:none!important;background:#111;padding:28px 24px}.jbar{display:none}}
+.hero>img{animation:kenburns 14s ease-out forwards;will-change:transform}
+@keyframes kenburns{from{transform:scale(1.16) translate(1.5%,1%)}to{transform:scale(1.02) translate(-1%,-1%)}}
+.hero-in>*{opacity:0;animation:rise .9s cubic-bezier(.2,.7,.2,1) forwards}
+.hero-in>*:nth-child(1){animation-delay:.15s}.hero-in>*:nth-child(2){animation-delay:.35s}
+.hero-in>*:nth-child(3){animation-delay:.6s}.hero-in>*:nth-child(4){animation-delay:.85s}.hero-in>*:nth-child(5){animation-delay:1.05s}
+@keyframes rise{from{opacity:0;transform:translateY(34px)}to{opacity:1;transform:none}}
+.scrollhint{position:absolute;left:50%;bottom:84px;z-index:3;transform:translateX(-50%);color:#fff;font-family:Inter;font-size:11px;letter-spacing:.34em;text-align:center;animation:hint 2.2s ease-in-out infinite}
+.scrollhint::after{content:"";display:block;width:1px;height:38px;background:#fff;margin:8px auto 0;opacity:.8}
+@keyframes hint{0%,100%{transform:translate(-50%,0);opacity:.65}50%{transform:translate(-50%,8px);opacity:1}}
+@media(prefers-reduced-motion:reduce){.hero>img,.hero-in>*,.scrollhint{animation:none;opacity:1}}
 .final{text-align:center}.final .yen{font-family:Inter;font-size:clamp(52px,10vw,96px);font-weight:800;line-height:1;color:var(--acc)}
 
 
@@ -59,7 +69,7 @@ table{width:100%;border-collapse:collapse}th,td{text-align:left;padding:14px 0;b
 <p>旬の定食と小さなコース。メニュー、価格、営業時間、空きの目安をこの1ページで確認して、そのまま予約できます。</p>
 <a class="btn" href="#reserve">席を予約する</a>
 <div class="meta"><span>昼 11:30–14:30</span><span>夜 17:30–22:00</span><span>定食 ¥1,280〜</span><span>北九州・小倉北区（見本）</span></div>
-</div></header><section class="journey" aria-label="店内ツアー"><div class="jsticky"><img class="jimg" src="https://images.unsplash.com/photo-1554118811-1e0d58224f24?w=1800&q=80&auto=format&fit=crop" alt="扉を開ける。" loading="lazy"><img class="jimg" src="https://images.unsplash.com/photo-1517248135467-4c7edcad34c4?w=1800&q=80&auto=format&fit=crop" alt="席に着く。" loading="lazy"><img class="jimg" src="https://images.unsplash.com/photo-1546069901-ba9599a7e63c?w=1800&q=80&auto=format&fit=crop" alt="料理が届く。" loading="lazy"><div class="jshade"></div><div class="jcap"><p class="step">01 — ENTRANCE</p><h2>扉を開ける。</h2><p>外から見た雰囲気のまま、店の中へ。初めての人が迷わない入口にします。</p></div><div class="jcap"><p class="step">02 — INSIDE</p><h2>席に着く。</h2><p>カウンターとテーブルの空気感を先に見せて、来店後のイメージを持ってもらいます。</p></div><div class="jcap"><p class="step">03 — AT THE TABLE</p><h2>料理が届く。</h2><p>ここから下は、メニュー・価格・予約をそのまま触れる画面です。</p></div><div class="jbar"><i></i></div></div></section><main>
+</div><div class="scrollhint">SCROLL</div></header><section class="journey" aria-label="店内ツアー"><div class="jsticky"><img class="jimg" src="https://images.unsplash.com/photo-1554118811-1e0d58224f24?w=1800&q=80&auto=format&fit=crop" alt="扉を開ける。" loading="lazy"><img class="jimg" src="https://images.unsplash.com/photo-1517248135467-4c7edcad34c4?w=1800&q=80&auto=format&fit=crop" alt="席に着く。" loading="lazy"><img class="jimg" src="https://images.unsplash.com/photo-1546069901-ba9599a7e63c?w=1800&q=80&auto=format&fit=crop" alt="料理が届く。" loading="lazy"><div class="jshade"></div><div class="jcap"><p class="step">01 — ENTRANCE</p><h2>扉を開ける。</h2><p>外から見た雰囲気のまま、店の中へ。初めての人が迷わない入口にします。</p></div><div class="jcap"><p class="step">02 — INSIDE</p><h2>席に着く。</h2><p>カウンターとテーブルの空気感を先に見せて、来店後のイメージを持ってもらいます。</p></div><div class="jcap"><p class="step">03 — AT THE TABLE</p><h2>料理が届く。</h2><p>ここから下は、メニュー・価格・予約をそのまま触れる画面です。</p></div><div class="jbar"><i></i></div></div></section><main>
 <section><div class="wrap rv"><h2>メニューと価格</h2><p class="lead">カテゴリを選ぶと、その場で切り替わります。価格は税込の見本です。</p>
 <div class="tabs" role="group" aria-label="メニューカテゴリ">
 <button class="chip" data-cat="lunch" aria-pressed="true">昼の定食</button>
@@ -102,7 +112,7 @@ const scale=1.14-0.14*clamp(1-ad,0,1)+0.05*clamp(d,0,1);
 const x=d*46,y=d*-22;im.style.transform=`translate(${x}px,${y}px) scale(${scale})`;});
 caps.forEach((c,i)=>{const d=Math.abs(seg-i),o=clamp(1-d*1.6,0,1);c.style.opacity=o;c.style.transform=`translateY(${(1-o)*28}px)`;});
 if(bar)bar.style.width=(pr*100)+'%';
-const hero=document.querySelector('.hero>img');if(hero&&scrollY<innerHeight){hero.style.transform=`translateY(${scrollY*.22}px) scale(${1+scrollY/innerHeight*.08})`;}}
+}
 addEventListener('scroll',()=>{if(!tick){tick=true;requestAnimationFrame(upd)}},{passive:true});
 addEventListener('resize',upd);upd();})();
 
