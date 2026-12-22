@@ -1,5 +1,5 @@
 <!doctype html><html lang="ja"><head><meta charset="utf-8"><meta name="viewport" content="width=device-width,initial-scale=1">
-<title>業種別Webサンプル12型（制作サンプル）</title><meta name="description" content="架空店舗のWeb制作サンプルです。">
+<title>業種別Webサンプル12型（制作サンプル）</title><meta name="description" content="12業種のWebサンプル。業種別予約フォーム、LINE導線、料金シミュレーターまで、店舗の仕事を減らす小規模DXの見本です。">
 <link rel="preconnect" href="https://fonts.googleapis.com"><link href="https://fonts.googleapis.com/css2?family=Noto+Sans+JP:wght@300;400;500;700&family=Shippori+Mincho:wght@500;600&display=swap" rel="stylesheet">
 <style>:root{--acc:#111}
 *{margin:0;padding:0;box-sizing:border-box}
@@ -432,6 +432,67 @@ body.pat-split{--ease:cubic-bezier(.16,1,.3,1)}
 @media(prefers-reduced-motion:reduce){.curtain{display:none}}
 
 :root{--acc:#111}
+</style><style>/* v8 */
+/* ===== v8 store-ops layer ===== */
+.ops{background:#f7f5f2;color:#111;padding:clamp(72px,10vw,130px) clamp(20px,6vw,76px)}
+.ops-in{max-width:1180px;margin:0 auto}
+.ops .eyebrow{font-size:12px;letter-spacing:.34em;color:var(--acc);font-weight:700}
+.ops h2{font-size:clamp(30px,4.6vw,52px);line-height:1.25;margin:14px 0 16px;max-width:none;color:#111}
+.ops h2 .ln>span,.cta h2 .ln>span{transform:none!important}
+@media(max-width:640px){.ops .eyebrow{letter-spacing:.18em;font-size:11px}.ops h2{font-size:29px}.dock button,.dock a{font-size:13.5px;padding:0 4px;text-align:center;line-height:1.3}}
+.ops .lead2{color:#555;max-width:46em;margin-bottom:36px}
+.badge{display:inline-block;font-size:11px;font-weight:700;letter-spacing:.08em;border-radius:999px;padding:3px 10px;vertical-align:2px}
+.b-a{background:#e8e8ed;color:#444}.b-b{background:#d9ecff;color:#0b4f8a}.b-c{background:#ffe4c7;color:#8a4a00}
+.ops-grid{display:grid;grid-template-columns:repeat(auto-fit,minmax(240px,1fr));gap:16px}
+.ops-card{background:#fff;border:1px solid rgba(0,0,0,.07);border-radius:20px;padding:24px}
+.ops-card h3{font-size:17px;margin-bottom:8px}.ops-card p{color:#555;font-size:14.5px;line-height:1.75}
+.ops h3.sec{font-size:22px;margin:52px 0 18px}
+.levels{display:grid;grid-template-columns:repeat(auto-fit,minmax(240px,1fr));gap:16px}
+.level{background:#111;color:#f5f5f7;border-radius:20px;padding:24px}
+.level p{color:#c7c7cc;font-size:14.5px;margin-top:8px;line-height:1.75}
+.info-grid{display:grid;grid-template-columns:repeat(auto-fit,minmax(230px,1fr));gap:16px}
+.info{background:#fff;border-radius:20px;padding:24px;border:1px solid rgba(0,0,0,.07)}
+.info small{letter-spacing:.2em;color:#888;font-size:11px}.info strong{display:block;font-size:17px;margin:6px 0}
+.info p{color:#555;font-size:14px}.info a{color:var(--acc);font-weight:700;text-decoration:underline}
+.sns-row{display:grid;grid-template-columns:repeat(auto-fit,minmax(150px,1fr));gap:12px}
+.sns{background:linear-gradient(145deg,#222,#555);color:#fff;border-radius:16px;min-height:120px;padding:16px;display:flex;flex-direction:column;justify-content:flex-end;font-size:13px}
+.sns:nth-child(2){background:linear-gradient(145deg,#7a4a2b,#c98a4b)}.sns:nth-child(3){background:linear-gradient(145deg,#234,#4a7a8a)}
+.ops details{background:#fff;border-radius:16px;padding:4px 22px;margin-bottom:10px;border:1px solid rgba(0,0,0,.07)}
+.ops summary{cursor:pointer;font-weight:700;padding:16px 0;list-style:none}
+.ops details p{color:#555;padding:0 0 18px;font-size:14.5px}
+.widget{background:#fff;border:2px solid var(--acc);border-radius:24px;padding:clamp(22px,4vw,38px);margin-top:20px}
+.widget h3{font-size:22px;margin-bottom:6px}.widget .sub{color:#555;font-size:14.5px;margin-bottom:20px}
+.wrow{display:flex;flex-wrap:wrap;gap:10px;align-items:center;margin:12px 0}
+.wchip{border:1.5px solid #ccc;border-radius:999px;padding:10px 18px;font-weight:700;background:#fff;min-height:48px}
+.wchip[aria-pressed="true"]{background:#111;color:#fff;border-color:#111}
+.wtotal{font-size:clamp(24px,4vw,36px);font-weight:800;margin-top:14px}
+.wtotal small{font-size:13px;color:#666;font-weight:600}
+.qty{display:inline-flex;align-items:center;gap:8px}.qty button{width:44px;height:44px;border-radius:50%;border:1.5px solid #ccc;font-size:20px;background:#fff}
+.qty output{min-width:2em;text-align:center;font-weight:800;font-size:18px}
+.stock{font-size:12px;font-weight:700}.stock.low{color:#b25e00}.stock.out{color:#b00020}
+.prod{display:flex;justify-content:space-between;gap:14px;align-items:center;border-top:1px solid #eee;padding:16px 0;flex-wrap:wrap}
+.prod b{font-size:16px}.prod p{color:#666;font-size:13px}
+.cta form{max-width:760px;margin-inline:auto}
+.fgrid{display:grid;grid-template-columns:1fr 1fr;gap:16px}
+.fgrid .wide{grid-column:1/-1}
+@media(max-width:640px){.fgrid{grid-template-columns:1fr}}
+.cta select{min-height:52px;font-size:16px}
+.form-actions{display:flex;flex-wrap:wrap;gap:12px;justify-content:center;margin-top:8px}
+.btn-line{background:#06c755;color:#fff;border-radius:999px;padding:16px 30px;font-weight:800;letter-spacing:.06em}
+.btn-ghost{border:1.5px solid #555;color:#eee;border-radius:999px;padding:15px 26px;font-weight:700}
+.summary{display:none;max-width:760px;margin:28px auto 0;text-align:left;background:#161617;border:1px solid #3a3a3c;border-radius:18px;padding:24px;color:#eee}
+.summary.show{display:block}.summary pre{white-space:pre-wrap;font:inherit;font-size:14.5px;line-height:1.8}
+.dock{display:none}
+@media(max-width:760px){
+ .actionbar{display:none!important}
+ .dock{display:grid;grid-template-columns:1fr 1fr 1.4fr;gap:8px;position:fixed;left:10px;right:10px;bottom:calc(10px + env(safe-area-inset-bottom));z-index:86;transition:transform .45s var(--ease,ease)}
+ .dock.hide{transform:translateY(160%)}
+ .dock button,.dock a{min-height:56px;border-radius:16px;font-weight:800;display:flex;align-items:center;justify-content:center;font-size:15px;box-shadow:0 14px 36px rgba(0,0,0,.3)}
+ .dock .d-line{background:#06c755;color:#fff}.dock .d-tel{background:#fff;color:#111}.dock .d-res{background:#111;color:#fff;border:1px solid rgba(255,255,255,.35)}
+ body{padding-bottom:84px}
+}
+.toast8{position:fixed;left:50%;bottom:96px;transform:translate(-50%,20px);background:#111;color:#fff;padding:14px 22px;border-radius:999px;z-index:99;opacity:0;pointer-events:none;transition:.35s;max-width:92vw;text-align:center;font-size:14px;box-shadow:0 16px 44px rgba(0,0,0,.35)}
+.toast8.show{opacity:1;transform:translate(-50%,0)}
 </style></head><body class="v-index pat-full">
 <div class="curtain"><b>WEB SAMPLES</b><small>12 TYPES — 12の個性</small></div><div class="sample">制作サンプル ｜ 架空店舗のデザイン見本です</div>
 <header class="nav"><b>WEB SAMPLES</b><nav><a href="#works">サンプル</a><a href="#price">料金</a></nav></header>
@@ -456,7 +517,31 @@ body.pat-split{--ease:cubic-bezier(.16,1,.3,1)}
 <div class="wmeta"><span>11 — 歯科医院</span><h2>しろ歯科クリニック</h2><p>空き枠を選んで、そのまま予約へ。</p><span class="persona">個性 — 怖くない設計</span><span class="go">サンプルを見る →</span></div></a><a class="work reveal" data-group="学び" href="12-juku.html"><div class="wimg"><img src="data:image/svg+xml;utf8,%3Csvg%20xmlns%3D%27http%3A//www.w3.org/2000/svg%27%20width%3D%271100%27%20height%3D%27760%27%3E%3Crect%20width%3D%271100%27%20height%3D%27760%27%20fill%3D%27%23eef2e4%27/%3E%3Ctext%20x%3D%27550%27%20y%3D%27430%27%20font-size%3D%27300%27%20text-anchor%3D%27middle%27%20fill%3D%27%235a7a2a%27%20font-family%3D%27Hiragino%20Mincho%20ProN%2C%20Yu%20Mincho%2C%20serif%27%3E%E5%AD%A6%3C/text%3E%3Ctext%20x%3D%27550%27%20y%3D%27540%27%20font-size%3D%2734%27%20letter-spacing%3D%2712%27%20text-anchor%3D%27middle%27%20fill%3D%27%235a7a2a%27%3E%E5%88%86%E3%81%8B%E3%82%89%E3%81%AA%E3%81%84%E6%89%80%E3%81%8B%E3%82%89%E3%80%81%E5%A7%8B%E3%82%81%E3%82%8B%3C/text%3E%3C/svg%3E" alt="まなび塾のイメージ"></div>
 <div class="wmeta"><span>12 — 学習塾</span><h2>まなび塾</h2><p>学年で月謝が切り替わり、時間割も一目で。</p><span class="persona">個性 — 分からないから始める</span><span class="go">サンプルを見る →</span></div></a>
 </div></div></section>
-<section class="dark" id="price"><div class="wrap reveal"><p class="eyebrow">料金</p><h2>小さく始めて、<br>育てる。</h2>
+<!-- v8-store-ops -->
+<section class="ops" id="dx"><div class="ops-in">
+<p class="eyebrow">SMALL DX FOR STORES</p>
+<h2>きれいなサイトではなく、<br>仕事が楽になる仕組みを。</h2>
+<p class="lead2">12業種すべてに、業種別の問い合わせフォーム・LINE文面化・店舗情報・FAQを実装しました。機能は「どこまで本物か」を3段階で明示するので、営業時に実現範囲を正直に説明できます。</p>
+<div class="levels">
+<div class="level"><span class="badge b-a">A デモ</span><p>見た目と操作の見本。料金シミュレーター、空き表示、デザイン検索など。</p></div>
+<div class="level"><span class="badge b-b">B 保存できる</span><p>入力下書きの保存・復元。実運用では予約・注文データを店舗側で管理。</p></div>
+<div class="level"><span class="badge b-c">C 外部連携</span><p>LINE公式アカウント、Googleマップ、予約・決済、GA4計測との接続。</p></div>
+</div>
+<h3 class="sec">統合設計：共通基盤から12業種へ</h3>
+<div class="ops-grid">
+<article class="ops-card"><h3>共通基盤（Core）</h3><p>レイアウト・動き・業種別フォーム・LINE文面化・スマホ固定ドック・店舗情報・FAQ・SEO/構造化データ・計測イベントを1つの基盤として共通化します。</p></article>
+<article class="ops-card"><h3>業種モジュール</h3><p>業種ごとに違うのは、フォーム項目・実務カード・専用ウィジェット（取り置き／総額／目的別プラン等）だけ。見た目の個性はテーマとして分離します。</p></article>
+<article class="ops-card"><h3>店舗設定（Config）</h3><p>店名・営業時間・料金・商品・写真は設定データとして分離。同じ業種でも店舗ごとに差し替えられます。各ページに mode / phase / 接続状態の設定を持たせています。</p></article>
+<article class="ops-card"><h3>デモと実運用の分離</h3><p>デモは端末内保存と文面コピーまで。実運用では接続先（アダプター）を切り替えて、LINE公式アカウント・予約台帳・決済・GA4・管理画面へつなぎます。画面は作り直しません。</p></article>
+</div>
+<h3 class="sec">実装フェーズ</h3>
+<div class="ops-grid">
+<article class="ops-card"><h3>Phase 1：共通基盤</h3><p>フォーム、LINE導線、固定ドック、店舗情報、FAQ、SEO、計測、A/B/C表示を基盤として固める段階。今回の12ページ共通部分がこれに当たります。</p></article>
+<article class="ops-card"><h3>Phase 2：カフェ・ネイル・ベーカリー</h3><p>先行3業種で実務機能を深掘り。カフェは来店前情報と席相談、ネイルはデザイン検索と総額、ベーカリーは取り置き注文を先に完成させます。</p></article>
+<article class="ops-card"><h3>Phase 3：残り9業種</h3><p>整体・工務店・美容室・ジム・料理教室・EC・フォト・歯科・塾を、Phase 1の基盤とPhase 2の型に載せて横展開します。</p></article>
+<article class="ops-card"><h3>営業での説明</h3><p>「12種類のきれいなサイト」ではなく、「共通基盤＋業種モジュール＋店舗設定で、予約や売上につながる仕組みを小さく始められる」と説明できる状態が目標です。</p></article>
+</div></div></section>
+<!-- /v8-store-ops --><section class="dark" id="price"><div class="wrap reveal"><p class="eyebrow">料金</p><h2>小さく始めて、<br>育てる。</h2>
 <div class="rows">
 <div class="row"><div><h3>お試し1ページ</h3><p>スマホ対応・料金と予約導線まで</p></div><div class="price">¥9,800</div></div>
 <div class="row"><div><h3>標準制作</h3><p>複数ページ・写真選定・文章整備込み</p></div><div class="price">¥29,800〜49,800</div></div>
