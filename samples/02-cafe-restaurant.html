@@ -17,12 +17,15 @@ label{display:block;font-size:13px;font-weight:700;margin:18px 0 6px}input,selec
 .chip[aria-pressed="true"]{background:var(--acc);border-color:var(--acc);color:#fff}
 .out{margin-top:20px;padding:20px;border:1px solid var(--line);border-radius:8px;background:var(--sub)}
 footer{padding:64px 0 120px;font-size:13px}
-.journey{padding:0}.scene{position:relative;min-height:92svh;display:flex;align-items:flex-end;color:#fff}
-.scene>img{position:absolute;inset:0;width:100%;height:100%;object-fit:cover}
-.scene::after{content:"";position:absolute;inset:0;background:linear-gradient(180deg,transparent 42%,rgba(0,0,0,.68))}
-.scene-in{position:relative;z-index:2;max-width:1120px;width:100%;margin:0 auto;padding:0 24px 72px}
-.step{font-family:Inter;letter-spacing:.3em;font-size:12px;font-weight:700}
-.scene h2{font-size:clamp(34px,6vw,64px);margin:10px 0}.scene p{max-width:540px;margin:0}
+.journey{padding:0;height:340svh;position:relative}
+.jsticky{position:sticky;top:0;height:100svh;overflow:hidden;background:#000}
+.jimg{position:absolute;inset:-6%;width:112%;height:112%;object-fit:cover;opacity:0;will-change:transform,opacity}
+.jshade{position:absolute;inset:0;background:linear-gradient(180deg,transparent 40%,rgba(0,0,0,.68));z-index:2}
+.jcap{position:absolute;left:0;right:0;bottom:0;z-index:3;color:#fff;max-width:1120px;margin:0 auto;padding:0 24px 84px;opacity:0;transform:translateY(28px);will-change:transform,opacity}
+.jcap h2{font-size:clamp(34px,6vw,64px);margin:10px 0}.jcap p{max-width:540px;margin:0}
+.jbar{position:absolute;left:24px;right:24px;bottom:36px;height:2px;background:rgba(255,255,255,.28);z-index:4}
+.jbar i{display:block;height:100%;width:0;background:#fff}
+@media(prefers-reduced-motion:reduce){.journey{height:auto}.jsticky{position:relative;height:auto}.jimg{position:relative;inset:0;width:100%;height:70svh;opacity:1!important;transform:none!important}.jcap{position:relative;opacity:1!important;transform:none!important;background:#111;padding:28px 24px}.jbar{display:none}}
 .final{text-align:center}.final .yen{font-family:Inter;font-size:clamp(52px,10vw,96px);font-weight:800;line-height:1;color:var(--acc)}
 
 
@@ -56,7 +59,7 @@ table{width:100%;border-collapse:collapse}th,td{text-align:left;padding:14px 0;b
 <p>旬の定食と小さなコース。メニュー、価格、営業時間、空きの目安をこの1ページで確認して、そのまま予約できます。</p>
 <a class="btn" href="#reserve">席を予約する</a>
 <div class="meta"><span>昼 11:30–14:30</span><span>夜 17:30–22:00</span><span>定食 ¥1,280〜</span><span>北九州・小倉北区（見本）</span></div>
-</div></header><section class="journey" aria-label="店内ツアー"><div class="scene"><img src="https://images.unsplash.com/photo-1554118811-1e0d58224f24?w=1800&q=80&auto=format&fit=crop" alt="扉を開ける。" loading="lazy"><div class="scene-in rv"><p class="step">01 — ENTRANCE</p><h2>扉を開ける。</h2><p>外から見た雰囲気のまま、店の中へ。初めての人が迷わない入口にします。</p></div></div><div class="scene"><img src="https://images.unsplash.com/photo-1517248135467-4c7edcad34c4?w=1800&q=80&auto=format&fit=crop" alt="席に着く。" loading="lazy"><div class="scene-in rv"><p class="step">02 — INSIDE</p><h2>席に着く。</h2><p>カウンターとテーブルの空気感を先に見せて、来店後のイメージを持ってもらいます。</p></div></div><div class="scene"><img src="https://images.unsplash.com/photo-1546069901-ba9599a7e63c?w=1800&q=80&auto=format&fit=crop" alt="料理が届く。" loading="lazy"><div class="scene-in rv"><p class="step">03 — AT THE TABLE</p><h2>料理が届く。</h2><p>ここから下は、メニュー・価格・予約をそのまま触れる画面です。</p></div></div></section><main>
+</div></header><section class="journey" aria-label="店内ツアー"><div class="jsticky"><img class="jimg" src="https://images.unsplash.com/photo-1554118811-1e0d58224f24?w=1800&q=80&auto=format&fit=crop" alt="扉を開ける。" loading="lazy"><img class="jimg" src="https://images.unsplash.com/photo-1517248135467-4c7edcad34c4?w=1800&q=80&auto=format&fit=crop" alt="席に着く。" loading="lazy"><img class="jimg" src="https://images.unsplash.com/photo-1546069901-ba9599a7e63c?w=1800&q=80&auto=format&fit=crop" alt="料理が届く。" loading="lazy"><div class="jshade"></div><div class="jcap"><p class="step">01 — ENTRANCE</p><h2>扉を開ける。</h2><p>外から見た雰囲気のまま、店の中へ。初めての人が迷わない入口にします。</p></div><div class="jcap"><p class="step">02 — INSIDE</p><h2>席に着く。</h2><p>カウンターとテーブルの空気感を先に見せて、来店後のイメージを持ってもらいます。</p></div><div class="jcap"><p class="step">03 — AT THE TABLE</p><h2>料理が届く。</h2><p>ここから下は、メニュー・価格・予約をそのまま触れる画面です。</p></div><div class="jbar"><i></i></div></div></section><main>
 <section><div class="wrap rv"><h2>メニューと価格</h2><p class="lead">カテゴリを選ぶと、その場で切り替わります。価格は税込の見本です。</p>
 <div class="tabs" role="group" aria-label="メニューカテゴリ">
 <button class="chip" data-cat="lunch" aria-pressed="true">昼の定食</button>
@@ -89,6 +92,19 @@ table{width:100%;border-collapse:collapse}th,td{text-align:left;padding:14px 0;b
 <script>
 const io=new IntersectionObserver(es=>es.forEach(e=>{if(e.isIntersecting){e.target.classList.add('in');io.unobserve(e.target)}}),{threshold:.12});
 document.querySelectorAll('.rv').forEach(el=>io.observe(el));
+(function(){const j=document.querySelector('.journey');if(!j)return;const imgs=[...j.querySelectorAll('.jimg')],caps=[...j.querySelectorAll('.jcap')],bar=j.querySelector('.jbar i');
+const clamp=(v,a,b)=>Math.max(a,Math.min(b,v));let tick=false;
+function upd(){tick=false;const r=j.getBoundingClientRect(),total=j.offsetHeight-innerHeight;
+const pr=clamp(-r.top/total,0,1),seg=pr*(imgs.length-1);
+imgs.forEach((im,i)=>{const d=seg-i,ad=Math.abs(d);
+im.style.opacity=clamp(1-ad,0,1);
+const scale=1.14-0.14*clamp(1-ad,0,1)+0.05*clamp(d,0,1);
+const x=d*46,y=d*-22;im.style.transform=`translate(${x}px,${y}px) scale(${scale})`;});
+caps.forEach((c,i)=>{const d=Math.abs(seg-i),o=clamp(1-d*1.6,0,1);c.style.opacity=o;c.style.transform=`translateY(${(1-o)*28}px)`;});
+if(bar)bar.style.width=(pr*100)+'%';
+const hero=document.querySelector('.hero>img');if(hero&&scrollY<innerHeight){hero.style.transform=`translateY(${scrollY*.22}px) scale(${1+scrollY/innerHeight*.08})`;}}
+addEventListener('scroll',()=>{if(!tick){tick=true;requestAnimationFrame(upd)}},{passive:true});
+addEventListener('resize',upd);upd();})();
 
 const MENUS={lunch:[["旬魚の定食","焼き魚・小鉢2品・味噌汁・ごはん","¥1,480"],["鶏の唐揚げ定食","自家製だれ・サラダ・味噌汁・ごはん","¥1,280"],["野菜たっぷり定食","主菜は日替わり・小鉢3品","¥1,380"]],
 dinner:[["おまかせコース 5品","前菜から甘味まで","¥4,800"],["おまかせコース 7品","旬魚と肉料理を含む","¥6,800"],["単品の盛り合わせ","2名分目安","¥2,980"]],
