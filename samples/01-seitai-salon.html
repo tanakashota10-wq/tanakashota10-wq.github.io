@@ -17,6 +17,14 @@ label{display:block;font-size:13px;font-weight:700;margin:18px 0 6px}input,selec
 .chip[aria-pressed="true"]{background:var(--acc);border-color:var(--acc);color:#fff}
 .out{margin-top:20px;padding:20px;border:1px solid var(--line);border-radius:8px;background:var(--sub)}
 footer{padding:64px 0 120px;font-size:13px}
+.journey{padding:0}.scene{position:relative;min-height:92svh;display:flex;align-items:flex-end;color:#fff}
+.scene>img{position:absolute;inset:0;width:100%;height:100%;object-fit:cover}
+.scene::after{content:"";position:absolute;inset:0;background:linear-gradient(180deg,transparent 42%,rgba(0,0,0,.68))}
+.scene-in{position:relative;z-index:2;max-width:1120px;width:100%;margin:0 auto;padding:0 24px 72px}
+.step{font-family:Inter;letter-spacing:.3em;font-size:12px;font-weight:700}
+.scene h2{font-size:clamp(34px,6vw,64px);margin:10px 0}.scene p{max-width:540px;margin:0}
+.final{text-align:center}.final .yen{font-family:Inter;font-size:clamp(52px,10vw,96px);font-weight:800;line-height:1;color:var(--acc)}
+
 
 :root{--bg:#F8F9FA;--sub:#EEF2F6;--ink:#111827;--mut:#4B5563;--acc:#1E3A5F;--line:#D8DEE6}
 body{background:var(--bg);color:var(--ink);font-family:"Noto Sans JP",sans-serif}
@@ -47,8 +55,7 @@ table{width:100%;border-collapse:collapse}th,td{text-align:left;padding:14px 0;b
 <p>症状を選ぶと、目安のコース・料金・時間が分かります。空き状況もこのページで確認できます。効果を断定する表現は使わず、状態を伺ってから進め方をご説明します。</p>
 <a class="btn" href="#reserve">空きを見て予約する</a>
 <div class="meta"><span>平日 9:00–12:30／15:00–20:00</span><span>土曜 9:00–13:00</span><span>自費 30分 ¥3,300〜</span><span>小倉北区（見本）</span></div>
-</div></header>
-<main>
+</div></header><section class="journey" aria-label="店内ツアー"><div class="scene"><img src="https://images.unsplash.com/photo-1600334129128-685c5582fd35?w=1800&q=80&auto=format&fit=crop" alt="受付に入る。" loading="lazy"><div class="scene-in rv"><p class="step">01 — ENTRANCE</p><h2>受付に入る。</h2><p>静かな雰囲気を先に見せて、初めての来院の不安を下げます。</p></div></div><div class="scene"><img src="https://images.unsplash.com/photo-1544161515-4ab6ce6db874?w=1800&q=80&auto=format&fit=crop" alt="施術室へ進む。" loading="lazy"><div class="scene-in rv"><p class="step">02 — TREATMENT ROOM</p><h2>施術室へ進む。</h2><p>清潔感と落ち着きが伝わる写真で、院の空気をそのまま届けます。</p></div></div><div class="scene"><img src="https://images.unsplash.com/photo-1540555700478-4be289fbecef?w=1800&q=80&auto=format&fit=crop" alt="終わったあとの時間。" loading="lazy"><div class="scene-in rv"><p class="step">03 — AFTER</p><h2>終わったあとの時間。</h2><p>ここから下は、症状・料金・空きをそのまま選べる画面です。</p></div></div></section><main>
 <section><div class="wrap rv"><h2>気になるところを選んでください</h2>
 <p class="lead">選んだ内容に合わせて、目安のコースと料金が切り替わります。保険が使えるかどうかは、負傷の原因や経緯により異なるため、来院時に確認します。</p>
 <div class="chips" role="group" aria-label="症状">
@@ -69,11 +76,15 @@ table{width:100%;border-collapse:collapse}th,td{text-align:left;padding:14px 0;b
 <table><tr><th>平日</th><td>9:00–12:30／15:00–20:00</td></tr><tr><th>土曜</th><td>9:00–13:00</td></tr>
 <tr><th>休診</th><td>日曜・祝日</td></tr><tr><th>場所</th><td>福岡県北九州市小倉北区（架空の住所）／駐車場2台</td></tr></table></div>
 <div class="rv"><h2>料金の考え方</h2><p class="lead">保険を使う施術と、自費の施術は分けてご説明します。事前に「何にいくらかかるか」を提示し、同意なく自費へ切り替えることはありません（見本の文面）。</p></div>
+</div></section><section class="final"><div class="wrap rv"><p class="step">YOUR SHOP, THIS PAGE</p>
+<h2>この整骨院ページ、<br>あなたの店用に作れます。</h2>
+<p class="yen">¥9,800〜</p><p class="lead" style="margin:16px auto 28px">お試し1ページ（修正1回まで）。写真と営業時間を送るだけで、メニュー・料金・空き・予約導線まで載せます。まずはDMで「サンプル」と送ってください。売り込みはしません。</p>
+<a class="btn" href="https://www.instagram.com/unikurasilabo/" target="_blank" rel="noopener">Instagram DMで相談する</a>
 </div></section></main>
 <footer><div class="wrap">あおい整骨院（架空店舗の制作サンプル）｜実在の院・予約ではありません。<br>
 <a href="./">制作サンプル一覧へ戻る</a>｜<a href="mailto:uniclipslab@gmail.com?subject=%E5%88%B6%E4%BD%9C%E3%81%AE%E7%9B%B8%E8%AB%87">自分の院用に相談する</a></div></footer>
 <a class="pill" href="./">制作サンプルです｜相談する →</a>
-<nav class="dock"><a href="#reserve">空きを見る</a><a href="mailto:uniclipslab@gmail.com?subject=%E5%88%B6%E4%BD%9C%E3%81%AE%E7%9B%B8%E8%AB%87">制作を相談する</a></nav>
+<nav class="dock"><a href="#reserve">空きを見る</a><a href="https://www.instagram.com/unikurasilabo/" target="_blank" rel="noopener">DMで相談する</a></nav>
 <script>
 const io=new IntersectionObserver(es=>es.forEach(e=>{if(e.isIntersecting){e.target.classList.add('in');io.unobserve(e.target)}}),{threshold:.12});
 document.querySelectorAll('.rv').forEach(el=>io.observe(el));

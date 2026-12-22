@@ -17,6 +17,14 @@ label{display:block;font-size:13px;font-weight:700;margin:18px 0 6px}input,selec
 .chip[aria-pressed="true"]{background:var(--acc);border-color:var(--acc);color:#fff}
 .out{margin-top:20px;padding:20px;border:1px solid var(--line);border-radius:8px;background:var(--sub)}
 footer{padding:64px 0 120px;font-size:13px}
+.journey{padding:0}.scene{position:relative;min-height:92svh;display:flex;align-items:flex-end;color:#fff}
+.scene>img{position:absolute;inset:0;width:100%;height:100%;object-fit:cover}
+.scene::after{content:"";position:absolute;inset:0;background:linear-gradient(180deg,transparent 42%,rgba(0,0,0,.68))}
+.scene-in{position:relative;z-index:2;max-width:1120px;width:100%;margin:0 auto;padding:0 24px 72px}
+.step{font-family:Inter;letter-spacing:.3em;font-size:12px;font-weight:700}
+.scene h2{font-size:clamp(34px,6vw,64px);margin:10px 0}.scene p{max-width:540px;margin:0}
+.final{text-align:center}.final .yen{font-family:Inter;font-size:clamp(52px,10vw,96px);font-weight:800;line-height:1;color:var(--acc)}
+
 
 :root{--bg:#0E0E10;--sub:#18181B;--ink:#F4F4F5;--mut:#A1A1AA;--acc:#C75B39;--line:#27272A}
 body{background:var(--bg);color:var(--ink);font-family:"Noto Sans JP",sans-serif}
@@ -47,8 +55,7 @@ input[type=range]{accent-color:var(--acc);padding:0;border:0;background:transpar
 <p>目的に合わせたコース、総額の目安、体験の空きまで。このページで比べて、そのまま体験を申し込めます。</p>
 <a class="btn" href="#trial">体験を申し込む</a>
 <div class="nums"><div><b>60</b><span>分／1回</span></div><div><b>¥8,800</b><span>1回あたり目安〜</span></div><div><b>7:00–23:00</b><span>営業時間（見本）</span></div></div>
-</div></header>
-<main>
+</div></header><section class="journey" aria-label="店内ツアー"><div class="scene"><img src="https://images.unsplash.com/photo-1534438327276-14e5300c3a48?w=1800&q=80&auto=format&fit=crop" alt="ジムに入る。" loading="lazy"><div class="scene-in rv"><p class="step">01 — ENTRANCE</p><h2>ジムに入る。</h2><p>設備の規模感を最初に見せて、通うイメージを持ってもらいます。</p></div></div><div class="scene"><img src="https://images.unsplash.com/photo-1517836357463-d25dfeac3438?w=1800&q=80&auto=format&fit=crop" alt="器具の前に立つ。" loading="lazy"><div class="scene-in rv"><p class="step">02 — TRAINING FLOOR</p><h2>器具の前に立つ。</h2><p>フリーウェイトからマシンまで、使える環境を一続きで見せます。</p></div></div><div class="scene"><img src="https://images.unsplash.com/photo-1574680096145-d05b474e2155?w=1800&q=80&auto=format&fit=crop" alt="トレーナーと始める。" loading="lazy"><div class="scene-in rv"><p class="step">03 — WITH TRAINER</p><h2>トレーナーと始める。</h2><p>ここから下は、目的・総額・体験申込をそのまま触れる画面です。</p></div></div></section><main>
 <section><div class="wrap rv"><h2>目的を選ぶと、合うコースが出ます</h2>
 <p class="lead">結果を保証する表現は使わず、回数・期間・総額を先に提示します。</p>
 <div class="chips" role="group" aria-label="目的">
@@ -70,11 +77,15 @@ input[type=range]{accent-color:var(--acc);padding:0;border:0;background:transpar
 <label for="gname">お名前</label><input id="gname" autocomplete="name" placeholder="例：山田">
 <p style="margin-top:24px"><button class="btn" type="submit">体験内容を確認する</button></p>
 <div class="out" id="gout" hidden></div></form></div></section>
-</main>
+<section class="final"><div class="wrap rv"><p class="step">YOUR SHOP, THIS PAGE</p>
+<h2>このジムページ、<br>あなたの店用に作れます。</h2>
+<p class="yen">¥9,800〜</p><p class="lead" style="margin:16px auto 28px">お試し1ページ（修正1回まで）。写真と営業時間を送るだけで、メニュー・料金・空き・予約導線まで載せます。まずはDMで「サンプル」と送ってください。売り込みはしません。</p>
+<a class="btn" href="https://www.instagram.com/unikurasilabo/" target="_blank" rel="noopener">Instagram DMで相談する</a>
+</div></section></main>
 <footer><div class="wrap">FORGE（架空ジムの制作サンプル）｜実在のジム・申込ではありません。数値は見本です。<br>
 <a href="./">制作サンプル一覧へ戻る</a>｜<a href="mailto:uniclipslab@gmail.com?subject=%E5%88%B6%E4%BD%9C%E3%81%AE%E7%9B%B8%E8%AB%87">自分のジム用に相談する</a></div></footer>
 <a class="pill" href="./">制作サンプルです｜相談する →</a>
-<nav class="dock"><a href="#trial">体験を申し込む</a><a href="mailto:uniclipslab@gmail.com?subject=%E5%88%B6%E4%BD%9C%E3%81%AE%E7%9B%B8%E8%AB%87">制作を相談する</a></nav>
+<nav class="dock"><a href="#trial">体験を申し込む</a><a href="https://www.instagram.com/unikurasilabo/" target="_blank" rel="noopener">DMで相談する</a></nav>
 <script>
 const io=new IntersectionObserver(es=>es.forEach(e=>{if(e.isIntersecting){e.target.classList.add('in');io.unobserve(e.target)}}),{threshold:.12});
 document.querySelectorAll('.rv').forEach(el=>io.observe(el));
