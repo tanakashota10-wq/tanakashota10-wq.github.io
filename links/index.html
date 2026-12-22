@@ -40,6 +40,10 @@
   footer a{color:var(--muted);text-decoration:underline}
   .sns{display:flex;gap:8px;flex-wrap:wrap;margin-top:6px}
   .sns a{background:var(--ink);color:#fff;border-radius:999px;padding:9px 16px;font-size:13px;font-weight:700}
+  .linklist{display:grid;grid-template-columns:1fr 1fr;gap:10px}
+  .linklist a{background:var(--card);border:1px solid var(--line);border-radius:14px;padding:13px 14px;color:var(--ink);font-weight:700;font-size:14px;line-height:1.4}
+  .linklist a span{display:block;font-size:12px;color:var(--muted);font-weight:400;margin-top:2px}
+  .linklist a.store{border-left:5px solid var(--red)}
 </style>
 </head>
 <body>
@@ -175,12 +179,26 @@
     </div>
   </div>
 
-  <h2>発信先</h2>
-  <div class="sns">
-    <a href="https://www.youtube.com/@UniKurashiLabo">YouTube</a>
-    <a href="https://www.tiktok.com/@uni96893">TikTok</a>
-    <a href="https://note.com/unikurasilabo">note</a>
-    <a href="https://unikurasilabo.hatenablog.com/">はてなブログ</a>
+  <h2>ソーシャル</h2>
+  <div class="linklist">
+    <a href="https://www.youtube.com/@UniKurashiLabo">YouTube｜Uni くらし便利ラボ<span>仕組みズーム・便利グッズ</span></a>
+    <a href="https://www.youtube.com/@UniClipsLab">YouTube｜Uni 切り抜きラボ<span>切り抜き動画</span></a>
+    <a href="https://www.youtube.com/@LinesOnEarthChannel">YouTube｜Lines on Earth<span>地図・国境・地理（英語）</span></a>
+    <a href="https://www.youtube.com/@JitanAIMemo">YouTube｜時短AIメモ<span>AI・スマホで仕事を減らす60秒</span></a>
+    <a href="https://www.tiktok.com/@uni96893">TikTok<span>@uni96893</span></a>
+    <a href="https://www.instagram.com/unikurasilabo/">Instagram<span>@unikurasilabo（Web制作の相談窓口）</span></a>
+    <a href="https://x.com/unikurasilabo">X<span>@unikurasilabo</span></a>
+    <a href="https://www.threads.net/@unikurasilabo">Threads<span>@unikurasilabo</span></a>
+    <a href="https://note.com/unikurasilabo">note<span>AI会社日報・映画・有料記事</span></a>
+    <a href="https://unikurasilabo.hatenablog.com/">はてなブログ<span>仕組みズーム記事</span></a>
+  </div>
+
+  <h2>ストア・仕事</h2>
+  <div class="linklist">
+    <a class="store" href="https://room.rakuten.co.jp/room_f6ec5ef53f">楽天ROOM<span>紹介商品の棚【PR】</span></a>
+    <a class="store" href="https://suzuri.jp/unikurasilabo">SUZURI<span>Uniワークス グッズ</span></a>
+    <a class="store" href="https://coconala.com/services/4532576">ココナラ<span>Web制作の出品ページ</span></a>
+    <a class="store" href="https://tanakashota10-wq.github.io/samples/">Webサンプル<span>業種別サイト制作例</span></a>
   </div>
   <p class="note">店舗向けWeb制作のご相談は、Instagram <a href="https://www.instagram.com/unikurasilabo/">@unikurasilabo</a> のDMへ（こちらは営業窓口です）。</p>
 
