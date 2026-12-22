@@ -1,132 +1,256 @@
-<!DOCTYPE html><html lang="ja"><head><meta charset="utf-8"><meta name="viewport" content="width=device-width,initial-scale=1">
-<title>あおい整骨院｜症状・料金・空き・予約（架空店舗の制作サンプル）</title><meta name="description" content="症状選択から料金目安・空き状況・予約まで使える整骨院サンプル。">
-<link rel="preconnect" href="https://fonts.googleapis.com"><link href="https://fonts.googleapis.com/css2?family=Inter:wght@400;500;600;700;800&family=Noto+Sans+JP:wght@400;500;700&family=Noto+Serif+JP:wght@500;600&display=swap" rel="stylesheet">
+<!DOCTYPE html><html lang="ja"><head><meta charset="utf-8">
+<meta name="viewport" content="width=device-width,initial-scale=1">
+<title>こもれび整骨院｜制作サンプルLP</title>
+<meta name="description" content="架空の整骨院を題材にした制作サンプルLPです。">
+<link rel="preconnect" href="https://fonts.googleapis.com">
+<link href="https://fonts.googleapis.com/css2?family=Inter:wght@400;500;600&family=Noto+Sans+JP:wght@300;400;500;700&display=swap" rel="stylesheet">
 <style>
-*{box-sizing:border-box}html{scroll-behavior:smooth}body{margin:0;overflow-x:hidden;line-height:1.8}
-img{display:block;max-width:100%}button,input,select,textarea{font:inherit}a{color:inherit;text-decoration:none}
-.rv{opacity:0;transform:translateY(20px);transition:opacity .55s ease-out,transform .55s ease-out}.rv.in{opacity:1;transform:none}
-@media(prefers-reduced-motion:reduce){.rv{opacity:1;transform:none;transition:none}html{scroll-behavior:auto}}
-.samplebar{position:relative;z-index:80;text-align:center;padding:9px 16px;font-size:12.5px;letter-spacing:.06em}
-.pill{position:fixed;right:16px;bottom:84px;z-index:90;padding:10px 16px;border-radius:999px;font-size:13px;font-weight:700;box-shadow:0 8px 24px rgba(0,0,0,.18)}
-.dock{position:fixed;left:0;right:0;bottom:0;z-index:85;display:grid;grid-template-columns:1fr 1fr;gap:1px}
-.dock a{min-height:56px;display:flex;align-items:center;justify-content:center;font-weight:700;font-size:15px}
-.wrap{max-width:1120px;margin:0 auto;padding:0 24px}section{padding:96px 0}@media(max-width:640px){section{padding:64px 0}.wrap{padding:0 20px}}
-label{display:block;font-size:13px;font-weight:700;margin:18px 0 6px}input,select,textarea{width:100%;min-height:48px;padding:12px 14px;border:1px solid #cfc9bd;border-radius:6px;background:#fff;color:#1c1c1c}
-.btn{display:inline-flex;align-items:center;justify-content:center;min-height:52px;padding:14px 28px;border:0;border-radius:6px;font-weight:700;cursor:pointer}
-.chip{min-height:44px;padding:10px 18px;border-radius:999px;border:1px solid currentColor;background:transparent;cursor:pointer;font-weight:600}
-.chip[aria-pressed="true"]{background:var(--acc);border-color:var(--acc);color:#fff}
-.out{margin-top:20px;padding:20px;border:1px solid var(--line);border-radius:8px;background:var(--sub)}
-footer{padding:64px 0 120px;font-size:13px}
-.journey{padding:0;height:340svh;position:relative}
-.jsticky{position:sticky;top:0;height:100svh;overflow:hidden;background:#000}
-.jimg{position:absolute;inset:-6%;width:112%;height:112%;object-fit:cover;opacity:0;will-change:transform,opacity}
-.jshade{position:absolute;inset:0;background:linear-gradient(180deg,transparent 40%,rgba(0,0,0,.68));z-index:2}
-.jcap{position:absolute;left:0;right:0;bottom:0;z-index:3;color:#fff;max-width:1120px;margin:0 auto;padding:0 24px 84px;opacity:0;transform:translateY(28px);will-change:transform,opacity}
-.jcap h2{font-size:clamp(34px,6vw,64px);margin:10px 0}.jcap p{max-width:540px;margin:0}
-.jbar{position:absolute;left:24px;right:24px;bottom:36px;height:2px;background:rgba(255,255,255,.28);z-index:4}
-.jbar i{display:block;height:100%;width:0;background:#fff}
-@media(prefers-reduced-motion:reduce){.journey{height:auto}.jsticky{position:relative;height:auto}.jimg{position:relative;inset:0;width:100%;height:70svh;opacity:1!important;transform:none!important}.jcap{position:relative;opacity:1!important;transform:none!important;background:#111;padding:28px 24px}.jbar{display:none}}
-.hero>img{animation:kenburns 14s ease-out forwards;will-change:transform}
-@keyframes kenburns{from{transform:scale(1.16) translate(1.5%,1%)}to{transform:scale(1.02) translate(-1%,-1%)}}
-.hero-in>*{opacity:0;animation:rise .9s cubic-bezier(.2,.7,.2,1) forwards}
-.hero-in>*:nth-child(1){animation-delay:.15s}.hero-in>*:nth-child(2){animation-delay:.35s}
-.hero-in>*:nth-child(3){animation-delay:.6s}.hero-in>*:nth-child(4){animation-delay:.85s}.hero-in>*:nth-child(5){animation-delay:1.05s}
-@keyframes rise{from{opacity:0;transform:translateY(34px)}to{opacity:1;transform:none}}
-.scrollhint{position:absolute;left:50%;bottom:84px;z-index:3;transform:translateX(-50%);color:#fff;font-family:Inter;font-size:11px;letter-spacing:.34em;text-align:center;animation:hint 2.2s ease-in-out infinite}
-.scrollhint::after{content:"";display:block;width:1px;height:38px;background:#fff;margin:8px auto 0;opacity:.8}
-@keyframes hint{0%,100%{transform:translate(-50%,0);opacity:.65}50%{transform:translate(-50%,8px);opacity:1}}
-@media(prefers-reduced-motion:reduce){.hero>img,.hero-in>*,.scrollhint{animation:none;opacity:1}}
-.final{text-align:center}.final .yen{font-family:Inter;font-size:clamp(52px,10vw,96px);font-weight:800;line-height:1;color:var(--acc)}
-
-
-:root{--bg:#F8F9FA;--sub:#EEF2F6;--ink:#111827;--mut:#4B5563;--acc:#1E3A5F;--line:#D8DEE6}
-body{background:var(--bg);color:var(--ink);font-family:"Noto Sans JP",sans-serif}
-.samplebar{background:var(--acc);color:#fff}.pill{background:var(--acc);color:#fff}
-.hero{position:relative;min-height:100svh;display:flex;align-items:flex-end;color:#fff}
-.hero>img{position:absolute;inset:0;width:100%;height:100%;object-fit:cover}
-.hero::after{content:"";position:absolute;inset:0;background:linear-gradient(180deg,rgba(17,24,39,.28),transparent 40%,rgba(17,24,39,.74))}
-.hero-in{position:relative;z-index:2;width:100%;max-width:1120px;margin:0 auto;padding:0 24px 110px}
-.kicker{font-family:Inter;letter-spacing:.3em;font-size:12px;font-weight:700}
-h1{font-family:"Noto Serif JP",serif;font-weight:600;font-size:clamp(42px,8.5vw,96px);line-height:1.16;margin:14px 0}
-.hero p{max-width:580px}.meta{display:flex;flex-wrap:wrap;gap:10px 28px;font-size:14px;border-top:1px solid rgba(255,255,255,.45);padding-top:18px;margin-top:26px}
-h2{font-size:clamp(30px,5vw,46px);line-height:1.3;letter-spacing:-.02em;margin:0 0 12px}.lead{color:var(--mut);max-width:660px}
-.chips{display:flex;gap:10px;flex-wrap:wrap;margin:32px 0;color:var(--ink)}
-.course{border:1px solid var(--line);border-radius:8px;padding:28px;background:#fff}
-.course .big{font-family:Inter;font-size:34px;font-weight:800;color:var(--acc)}
-.grid{display:grid;grid-template-columns:1fr 1fr;gap:20px}@media(max-width:820px){.grid{grid-template-columns:1fr}}
-.slots{display:grid;grid-template-columns:repeat(auto-fill,minmax(128px,1fr));gap:10px;margin-top:20px}
-.slot{min-height:52px;border:1px solid var(--line);border-radius:6px;background:#fff;cursor:pointer;font-weight:600}
-.slot[aria-pressed="true"]{background:var(--acc);color:#fff;border-color:var(--acc)}.slot:disabled{opacity:.38;cursor:not-allowed;text-decoration:line-through}
-.btn{background:var(--acc);color:#fff}.dock a{background:#fff;color:var(--ink);border-top:1px solid var(--line)}.dock a:last-child{background:var(--acc);color:#fff}
-table{width:100%;border-collapse:collapse}th,td{text-align:left;padding:14px 0;border-bottom:1px solid var(--line);font-weight:400}th{color:var(--mut);width:34%}
-.note{font-size:13px;color:var(--mut)}
-</style></head><body>
-<div class="samplebar">制作サンプルです（架空の整骨院）｜料金・空き状況は見本です</div>
-<header class="hero"><img src="https://images.unsplash.com/photo-1544161515-4ab6ce6db874?w=1800&q=80&auto=format&fit=crop" alt="静かな施術室の雰囲気">
-<div class="hero-in"><p class="kicker">AOI SEIKOTSUIN — KITAKYUSHU</p>
-<h1>痛いところを、<br>まず見える化する。</h1>
-<p>症状を選ぶと、目安のコース・料金・時間が分かります。空き状況もこのページで確認できます。効果を断定する表現は使わず、状態を伺ってから進め方をご説明します。</p>
-<a class="btn" href="#reserve">空きを見て予約する</a>
-<div class="meta"><span>平日 9:00–12:30／15:00–20:00</span><span>土曜 9:00–13:00</span><span>自費 30分 ¥3,300〜</span><span>小倉北区（見本）</span></div>
-</div><div class="scrollhint">SCROLL</div></header><section class="journey" aria-label="店内ツアー"><div class="jsticky"><img class="jimg" src="https://images.unsplash.com/photo-1600334129128-685c5582fd35?w=1800&q=80&auto=format&fit=crop" alt="受付に入る。" loading="lazy"><img class="jimg" src="https://images.unsplash.com/photo-1544161515-4ab6ce6db874?w=1800&q=80&auto=format&fit=crop" alt="施術室へ進む。" loading="lazy"><img class="jimg" src="https://images.unsplash.com/photo-1540555700478-4be289fbecef?w=1800&q=80&auto=format&fit=crop" alt="終わったあとの時間。" loading="lazy"><div class="jshade"></div><div class="jcap"><p class="step">01 — ENTRANCE</p><h2>受付に入る。</h2><p>静かな雰囲気を先に見せて、初めての来院の不安を下げます。</p></div><div class="jcap"><p class="step">02 — TREATMENT ROOM</p><h2>施術室へ進む。</h2><p>清潔感と落ち着きが伝わる写真で、院の空気をそのまま届けます。</p></div><div class="jcap"><p class="step">03 — AFTER</p><h2>終わったあとの時間。</h2><p>ここから下は、症状・料金・空きをそのまま選べる画面です。</p></div><div class="jbar"><i></i></div></div></section><main>
-<section><div class="wrap rv"><h2>気になるところを選んでください</h2>
-<p class="lead">選んだ内容に合わせて、目安のコースと料金が切り替わります。保険が使えるかどうかは、負傷の原因や経緯により異なるため、来院時に確認します。</p>
-<div class="chips" role="group" aria-label="症状">
-<button class="chip" data-s="neck" aria-pressed="true">首・肩</button>
-<button class="chip" data-s="back" aria-pressed="false">腰</button>
-<button class="chip" data-s="sports" aria-pressed="false">スポーツのけが</button>
-<button class="chip" data-s="posture" aria-pressed="false">姿勢・骨盤</button></div>
-<div class="course" id="course"></div>
-<p class="note">※料金は架空の見本です。保険適用の可否・自己負担額は、負傷原因・部位・日数等により変わります。</p></div></section>
-<section style="background:var(--sub)" id="reserve"><div class="wrap rv"><h2>空き状況と予約</h2>
-<p class="lead">直近7日分の空きの見本です。枠を選んで申し込むと、確認内容がまとまります（デモのため送信されません）。</p>
-<div class="slots" id="slots"></div>
-<form id="sform"><label for="sname">お名前</label><input id="sname" autocomplete="name" placeholder="例：山田">
-<label for="smemo">気になること（任意）</label><textarea id="smemo" rows="3" placeholder="いつから・どこが・どんな時に"></textarea>
-<p style="margin-top:24px"><button class="btn" type="submit">この枠で申し込む（デモ）</button></p>
-<div class="out" id="sout" hidden></div></form></div></section>
-<section><div class="wrap grid"><div class="rv"><h2>受付時間・アクセス</h2>
-<table><tr><th>平日</th><td>9:00–12:30／15:00–20:00</td></tr><tr><th>土曜</th><td>9:00–13:00</td></tr>
-<tr><th>休診</th><td>日曜・祝日</td></tr><tr><th>場所</th><td>福岡県北九州市小倉北区（架空の住所）／駐車場2台</td></tr></table></div>
-<div class="rv"><h2>料金の考え方</h2><p class="lead">保険を使う施術と、自費の施術は分けてご説明します。事前に「何にいくらかかるか」を提示し、同意なく自費へ切り替えることはありません（見本の文面）。</p></div>
-</div></section><section class="final"><div class="wrap rv"><p class="step">YOUR SHOP, THIS PAGE</p>
-<h2>この整骨院ページ、<br>あなたの店用に作れます。</h2>
-<p class="yen">¥9,800〜</p><p class="lead" style="margin:16px auto 28px">お試し1ページ（修正1回まで）。写真と営業時間を送るだけで、メニュー・料金・空き・予約導線まで載せます。まずはDMで「サンプル」と送ってください。売り込みはしません。</p>
-<a class="btn" href="https://www.instagram.com/unikurasilabo/" target="_blank" rel="noopener">Instagram DMで相談する</a>
-</div></section></main>
-<footer><div class="wrap">あおい整骨院（架空店舗の制作サンプル）｜実在の院・予約ではありません。<br>
-<a href="./">制作サンプル一覧へ戻る</a>｜<a href="mailto:uniclipslab@gmail.com?subject=%E5%88%B6%E4%BD%9C%E3%81%AE%E7%9B%B8%E8%AB%87">自分の院用に相談する</a></div></footer>
-<a class="pill" href="./">制作サンプルです｜相談する →</a>
-<nav class="dock"><a href="#reserve">空きを見る</a><a href="https://www.instagram.com/unikurasilabo/" target="_blank" rel="noopener">DMで相談する</a></nav>
-<script>
-const io=new IntersectionObserver(es=>es.forEach(e=>{if(e.isIntersecting){e.target.classList.add('in');io.unobserve(e.target)}}),{threshold:.12});
-document.querySelectorAll('.rv').forEach(el=>io.observe(el));
-(function(){const j=document.querySelector('.journey');if(!j)return;const imgs=[...j.querySelectorAll('.jimg')],caps=[...j.querySelectorAll('.jcap')],bar=j.querySelector('.jbar i');
-const clamp=(v,a,b)=>Math.max(a,Math.min(b,v));let tick=false;
-function upd(){tick=false;const r=j.getBoundingClientRect(),total=j.offsetHeight-innerHeight;
-const pr=clamp(-r.top/total,0,1),seg=pr*(imgs.length-1);
-imgs.forEach((im,i)=>{const d=seg-i,ad=Math.abs(d);
-im.style.opacity=clamp(1-ad,0,1);
-const scale=1.14-0.14*clamp(1-ad,0,1)+0.05*clamp(d,0,1);
-const x=d*46,y=d*-22;im.style.transform=`translate(${x}px,${y}px) scale(${scale})`;});
-caps.forEach((c,i)=>{const d=Math.abs(seg-i),o=clamp(1-d*1.6,0,1);c.style.opacity=o;c.style.transform=`translateY(${(1-o)*28}px)`;});
-if(bar)bar.style.width=(pr*100)+'%';
+/* 余白:8/16/24/32/48/64/96/128。同グループ8px、別グループ32px。文字:13/15/17/24/40、行間2.0 */
+*{box-sizing:border-box}html{scroll-behavior:smooth}
+body{margin:0;background:#F8F9F7;color:#1E3A5F;font-family:"Noto Sans JP",sans-serif;font-weight:300;font-size:15px;line-height:2;overflow-x:hidden;transition:background .2s linear}
+img{display:block;width:100%;height:100%;object-fit:cover}
+a{color:inherit;text-decoration:none}button{font:inherit;cursor:pointer}
+.num{font-family:Inter,sans-serif;font-weight:600;letter-spacing:.02em}
+.notice{border-bottom:1px solid #1E3A5F22;text-align:center;font-size:13px;letter-spacing:.24em;padding:8px 16px;color:#1E3A5F99}
+.wrap{max-width:1040px;margin:0 auto;padding:0 32px}
+/* --- ヒーロー：呼吸するブロブ --- */
+.hero{min-height:100svh;display:grid;grid-template-columns:1.05fr .95fr;align-items:center;gap:64px;padding:96px 0 64px}
+.hero .kicker{font-size:13px;letter-spacing:.32em;color:#5E8C7B;font-weight:500}
+.hero h1{margin:24px 0 0;font-size:clamp(40px,5.2vw,64px);font-weight:300;line-height:1.45;letter-spacing:.06em}
+.hero h1 b{font-weight:700}
+.hero p{margin:32px 0 0;max-width:30em}
+.hero-stats{display:flex;gap:32px;margin-top:48px;border-top:1px solid #1E3A5F22;padding-top:24px}
+.hero-stats div{display:grid;gap:0}
+.hero-stats .num{font-size:24px;line-height:1.4}
+.hero-stats span{font-size:13px;color:#1E3A5F99}
+.blobwrap{position:relative;aspect-ratio:1}
+.blob{position:absolute;inset:8%;overflow:hidden;animation:breathe 9s ease-in-out infinite alternate;
+ border-radius:58% 42% 55% 45%/48% 56% 44% 52%}
+.blob img{animation:blobimg 14s ease-in-out infinite alternate}
+@keyframes breathe{
+ 0%{border-radius:58% 42% 55% 45%/48% 56% 44% 52%;transform:scale(1)}
+ 50%{border-radius:45% 55% 48% 52%/56% 44% 58% 42%;transform:scale(1.025)}
+ 100%{border-radius:52% 48% 42% 58%/44% 52% 48% 56%;transform:scale(1)}}
+@keyframes blobimg{from{transform:scale(1.14) translate(-2%,0)}to{transform:scale(1.14) translate(2%,-2%)}}
+.ring{position:absolute;inset:8%;border:1px solid #5E8C7B66;pointer-events:none;
+ border-radius:58% 42% 55% 45%/48% 56% 44% 52%;animation:ripple 4.8s ease-out infinite}
+.ring.r2{animation-delay:2.4s}
+@keyframes ripple{0%{transform:scale(1);opacity:.7}100%{transform:scale(1.22);opacity:0}}
+.scrollhint{margin-top:48px;font-size:13px;letter-spacing:.32em;color:#1E3A5F99;display:flex;align-items:center;gap:16px}
+.scrollhint i{display:block;width:1px;height:48px;background:#5E8C7B;transform-origin:top;animation:drop 2.4s ease-in-out infinite}
+@keyframes drop{0%{transform:scaleY(0)}55%{transform:scaleY(1)}100%{transform:scaleY(1);opacity:0}}
+/* --- 店の中を進む：背骨ライン＋ブロブ変形＋背景色遷移 --- */
+.journey{position:relative;padding:128px 0}
+.spine{position:absolute;left:50%;top:0;bottom:0;width:1px;background:#1E3A5F1f}
+.spine i{position:absolute;left:-2px;top:0;width:5px;height:0;background:#5E8C7B;border-radius:99px}
+.step{position:sticky;top:96px;display:grid;grid-template-columns:1fr 1fr;gap:64px;align-items:center;padding:48px;margin-bottom:32px;background:rgba(255,255,255,.94);border:1px solid #1E3A5F1f;border-radius:32px;transform-origin:50% 0;will-change:transform,opacity}
+.cursor{position:fixed;left:0;top:0;width:32px;height:32px;border-radius:50%;border:1px solid #5E8C7B;pointer-events:none;z-index:99;transform:translate(-50%,-50%);opacity:0;transition:opacity .3s}
+@media(pointer:fine){.cursor.on{opacity:.9}}
+@media(max-width:820px){.step{top:64px;padding:24px}}
+.step:nth-child(even) .step-img{order:2}
+.step-img{aspect-ratio:4/3;overflow:hidden;will-change:border-radius;
+ border-radius:56% 44% 52% 48%/46% 54% 46% 54%}
+.step .no{font-family:Inter,sans-serif;font-size:13px;letter-spacing:.32em;color:#5E8C7B}
+.step h2{margin:8px 0 0;font-size:clamp(24px,3.4vw,40px);font-weight:300;line-height:1.55;letter-spacing:.05em}
+.step p{margin:16px 0 0;max-width:28em}
+/* --- 症状→コース --- */
+.care{padding:96px 0;border-top:1px solid #1E3A5F1f}
+.sec-head{display:grid;gap:8px;margin-bottom:32px}
+.sec-head .en{font-size:13px;letter-spacing:.32em;color:#5E8C7B;font-weight:500}
+.sec-head h2{margin:0;font-size:clamp(24px,3.4vw,40px);font-weight:300;line-height:1.55}
+.chips{display:flex;flex-wrap:wrap;gap:8px;margin-bottom:32px}
+.chip{position:relative;overflow:hidden;isolation:isolate;border:1px solid #1E3A5F44;background:transparent;color:#1E3A5F;border-radius:999px;padding:8px 24px;transition:color .5s,border-color .5s}
+.chip::before{content:"";position:absolute;left:50%;bottom:-125%;width:130%;aspect-ratio:1;background:#5E8C7B;border-radius:42% 58% 55% 45%/55% 48% 52% 45%;transform:translate(-50%,62%);transition:transform .7s cubic-bezier(.215,.61,.355,1);z-index:-1;animation:spinblob 7s linear infinite paused}
+.chip.on{color:#F8F9F7;border-color:#5E8C7B}
+.chip.on::before{transform:translate(-50%,-6%);animation-play-state:running}
+@keyframes spinblob{to{border-radius:55% 45% 42% 58%/45% 55% 48% 52%}}
+.course{border:1px solid #1E3A5F22;border-radius:24px;padding:32px;display:grid;gap:8px;background:#ffffff88}
+.course h3{margin:0;font-size:24px;font-weight:500}
+.course .price{font-size:24px}
+.course .price small{font-size:13px;color:#1E3A5F99}
+.course p{margin:0}
+table{width:100%;border-collapse:collapse;margin-top:32px;font-size:15px}
+th,td{padding:16px 8px;border-bottom:1px solid #1E3A5F1f;text-align:left;font-weight:300}
+th{font-size:13px;letter-spacing:.16em;color:#1E3A5F99;font-weight:500}
+td.r,th.r{text-align:right}
+.legal{font-size:13px;color:#1E3A5F99;margin-top:16px;line-height:1.9}
+/* --- 空き枠 --- */
+.book{padding:96px 0;border-top:1px solid #1E3A5F1f}
+.slots{display:grid;grid-template-columns:repeat(auto-fit,minmax(104px,1fr));gap:8px;margin-bottom:32px}
+.slot{border:1px solid #1E3A5F33;background:transparent;border-radius:16px;padding:16px 8px;text-align:center;color:#1E3A5F;transition:all .45s cubic-bezier(.215,.61,.355,1)}
+.slot .num{display:block;font-size:17px}
+.slot span{font-size:13px;color:#5E8C7B}
+.slot:hover{transform:translateY(-4px);border-radius:44% 56% 52% 48%/38% 42% 58% 62%}
+.slot.on{background:#1E3A5F;color:#F8F9F7;border-color:#1E3A5F;border-radius:52% 48% 44% 56%/42% 38% 62% 58%}
+.slot.on span{color:#B9D2C7}
+.slot.full{opacity:.32;pointer-events:none}
+form{display:grid;gap:8px;max-width:480px}
+label{font-size:13px;letter-spacing:.16em;font-weight:500}
+input{padding:16px;border:1px solid #1E3A5F33;border-radius:16px;background:#fff;font:inherit;width:100%;color:#1E3A5F}
+.submit{position:relative;overflow:hidden;isolation:isolate;margin-top:24px;border:1px solid #1E3A5F;background:transparent;color:#1E3A5F;border-radius:999px;padding:16px 32px;font-weight:500;transition:color .55s}
+.submit::before{content:"";position:absolute;left:-10%;right:-10%;bottom:-150%;height:230%;background:#1E3A5F;border-radius:44% 56% 0 0/100% 100% 0 0;transition:transform .7s cubic-bezier(.215,.61,.355,1);z-index:-1}
+.submit:hover{color:#F8F9F7}.submit:hover::before{transform:translateY(-60%)}
+.toast{margin-top:16px;color:#5E8C7B;font-weight:500;min-height:2em}
+/* --- CTA --- */
+.cta{padding:128px 0;text-align:left;border-top:1px solid #1E3A5F1f}
+.cta .big{font-size:clamp(40px,6vw,64px);font-weight:300;line-height:1.4}
+.cta .big .num{color:#5E8C7B}
+.cta p{margin:24px 0 0;max-width:34em}
+.dm{display:inline-block;margin-top:32px;border-bottom:1px solid #5E8C7B;padding-bottom:8px;font-weight:500}
+footer{padding:32px 0 64px;font-size:13px;color:#1E3A5F99;border-top:1px solid #1E3A5F1f}
+@media(max-width:820px){
+ .wrap{padding:0 24px}
+ .hero{grid-template-columns:1fr;gap:32px;padding:64px 0 48px;min-height:auto}
+ .blobwrap{max-width:420px}
+ .step{grid-template-columns:1fr;gap:24px;padding:48px 0}
+ .step:nth-child(even) .step-img{order:0}
+ .spine{left:8px}
+ .journey{padding:64px 0}.care,.book{padding:64px 0}.cta{padding:96px 0}
 }
-addEventListener('scroll',()=>{if(!tick){tick=true;requestAnimationFrame(upd)}},{passive:true});
-addEventListener('resize',upd);upd();})();
+.giant{position:absolute;left:0;right:0;bottom:-8px;overflow:hidden;pointer-events:none;font-family:Inter,sans-serif;font-weight:600;font-size:clamp(56px,9vw,128px);line-height:1;letter-spacing:.12em;color:transparent;-webkit-text-stroke:1px #5E8C7B44;white-space:nowrap}
+.giant span{display:inline-block;animation:maskup 1.2s cubic-bezier(.215,.61,.355,1) both}
+@keyframes maskup{from{transform:translateY(110%)}to{transform:none}}
+.hero{position:relative}
+.course{transition:border-color .45s,transform .45s cubic-bezier(.215,.61,.355,1)}
+.course:hover{border-color:#5E8C7B;transform:translateY(-4px)}
+.dm{background:linear-gradient(#5E8C7B,#5E8C7B) left bottom/0 1px no-repeat;transition:background-size .55s cubic-bezier(.215,.61,.355,1)}
+.dm:hover{background-size:100% 1px}
+@media(max-width:820px){.hero-stats{gap:16px;margin-top:24px}.hero-stats .num{font-size:17px}.giant{font-size:48px}.hero{padding:32px 0 48px}.hero h1{font-size:34px;margin-top:16px}.hero p{margin-top:16px}.scrollhint{display:none}.step-img{aspect-ratio:16/10}}
+@media(prefers-reduced-motion:reduce){*{animation:none!important;transition:none!important}html{scroll-behavior:auto}}
+</style></head><body>
+<div class="notice">制作サンプルLP｜架空の店舗です</div>
+<div class="wrap">
+<header class="hero">
+ <div>
+  <div class="kicker">こもれび整骨院（架空）</div>
+  <h1>痛みの理由を、<br><b>一緒にほどく</b>。</h1>
+  <p>受付から施術室まで、静かに整えた空間で。まずは今の状態を聞かせてください。料金と空き状況は、このページでそのまま確認できます。</p>
+  <div class="hero-stats">
+   <div><span class="num">9:00–19:30</span><span>受付時間（日曜休）</span></div>
+   <div><span class="num">¥3,300〜</span><span>自費コース</span></div>
+   <div><span class="num">当日</span><span>空き枠を下に表示</span></div>
+  </div>
+  <div class="scrollhint"><i></i>SCROLL</div>
+  <div class="giant" aria-hidden="true"><span>KOMOREBI</span></div>
+ </div>
+ <div class="blobwrap">
+  <div class="ring"></div><div class="ring r2"></div>
+  <div class="blob"><img src="https://images.unsplash.com/photo-1544161515-4ab6ce6db874?w=1600&q=80&auto=format&fit=crop" alt="施術の様子"></div>
+ </div>
+</header>
 
-const C={neck:["首・肩まわりコース","状態の確認＋手技＋姿勢の見直し","30分","¥3,300"],back:["腰まわりコース","状態の確認＋手技＋日常動作の確認","40分","¥4,400"],
-sports:["スポーツ外傷の確認","負傷経緯の確認＋処置の要否判断","30分","要確認"],posture:["姿勢・骨盤コース","姿勢の確認＋手技＋セルフケア案内","45分","¥5,500"]};
-const course=document.getElementById('course');let cur='neck';
-function show(k){cur=k;const c=C[k];course.innerHTML=`<b>${c[0]}</b><p style="color:var(--mut)">${c[1]}</p><div class="big">${c[3]} <small style="font-size:15px">／ ${c[2]}（自費の目安）</small></div>`}
-document.querySelectorAll('[data-s]').forEach(b=>b.onclick=()=>{document.querySelectorAll('[data-s]').forEach(x=>x.setAttribute('aria-pressed',x===b));show(b.dataset.s)});show('neck');
-const slots=document.getElementById('slots');let picked='';
-const days=['日','月','火','水','木','金','土'];const times=['9:30','11:00','15:30','17:00','19:00'];
-for(let d=1;d<=7;d++){const dt=new Date();dt.setDate(dt.getDate()+d);if(dt.getDay()===0)continue;
-times.forEach((t,i)=>{const full=(d+i)%4===0;const b=document.createElement('button');b.type='button';b.className='slot';b.disabled=full;
-b.textContent=`${dt.getMonth()+1}/${dt.getDate()}(${days[dt.getDay()]}) ${t}`+(full?' 満':' 空');b.setAttribute('aria-pressed','false');
-b.onclick=()=>{document.querySelectorAll('.slot').forEach(x=>x.setAttribute('aria-pressed','false'));b.setAttribute('aria-pressed','true');picked=b.textContent.replace(' 空','')};slots.appendChild(b)})}
-document.getElementById('sform').onsubmit=e=>{e.preventDefault();const o=document.getElementById('sout');o.hidden=false;
-o.innerHTML=picked?`<b>申込内容（デモ）</b><br>${picked}／${C[cur][0]}${sname.value?'／'+sname.value+'様':''}<br><small>実際の院版では、この内容が院へ届く形に接続します。</small>`:'先に空き枠を選んでください。';
-o.scrollIntoView({behavior:'smooth',block:'center'})};
-</script></body></html>
+<section class="journey" id="journey">
+ <div class="spine"><i id="spineFill"></i></div>
+ <div class="step"><div class="step-img" data-morph><img src="https://images.unsplash.com/photo-1600334129128-685c5582fd35?w=1600&q=80&auto=format&fit=crop" alt="受付"></div>
+  <div><div class="no">01 / 受付</div><h2>まず、聞くことから</h2><p>いつから、どこが、どんなときに。言葉にしにくい違和感も、そのまま伝えてください。</p></div></div>
+ <div class="step"><div class="step-img" data-morph><img src="https://images.unsplash.com/photo-1544367567-0f2fcb009e0b?w=1600&q=80&auto=format&fit=crop" alt="施術室"></div>
+  <div><div class="no">02 / 施術室</div><h2>静かな個室で、整える</h2><p>周りを気にせず横になれる施術室。強さはその都度確認しながら進めます。</p></div></div>
+ <div class="step"><div class="step-img" data-morph><img src="https://images.unsplash.com/photo-1518611012118-696072aa579a?w=1600&q=80&auto=format&fit=crop" alt="ストレッチ指導"></div>
+  <div><div class="no">03 / 帰り道</div><h2>家でできることを、ひとつ</h2><p>次に来るまでの間、無理なく続けられる動きをひとつだけお渡しします。</p></div></div>
+</section>
+
+<section class="care">
+ <div class="sec-head"><div class="en">症状から選ぶ</div><h2>気になるところは、どこですか</h2></div>
+ <div class="chips" id="chips"></div>
+ <div class="course" id="course"></div>
+ <table>
+  <tr><th>区分</th><th>内容</th><th class="r">料金</th></tr>
+  <tr><td>保険適用</td><td>骨折・脱臼・捻挫・打撲・挫傷など、医師の同意等が必要な場合があります</td><td class="r num">負担割合による</td></tr>
+  <tr><td>自費</td><td>肩こり・腰の張りなど、日常生活の不調への施術</td><td class="r num">¥3,300〜</td></tr>
+ </table>
+ <p class="legal">※ 架空店舗のサンプル表示です。保険適用の可否は症状により異なります。効果を保証するものではありません。</p>
+</section>
+
+<section class="book">
+ <div class="sec-head"><div class="en">空き状況</div><h2>直近の空き枠</h2></div>
+ <div class="slots" id="slots"></div>
+ <form id="bform">
+  <label>お名前<input required name="name" placeholder="例）山田 花"></label>
+  <label>電話番号（任意）<input name="tel" inputmode="tel" placeholder="当日連絡用"></label>
+  <button class="submit" type="submit">この枠で申し込む（デモ）</button>
+  <div class="toast" id="toast" role="status"></div>
+ </form>
+</section>
+
+<section class="cta">
+ <div class="big">こんなLP、<span class="num">¥9,800〜</span></div>
+ <p>お試し1ページ（修正1回）／月額管理 ¥4,980〜。症状・料金・空き状況・申込導線を、スマホ1ページにまとめます。</p>
+ <a class="dm" href="https://www.instagram.com/unikurasilabo/" target="_blank" rel="noopener">Instagram DMで「サンプル」と送る →</a>
+</section>
+<footer>こもれび整骨院（架空）｜制作サンプルLP｜写真はフリー素材、実店舗版では店舗の実写に差し替えます</footer>
+</div>
+<script>
+// 背骨ライン＋画像ブロブ変形＋背景色が液体のように移る
+(function(){
+ const j=document.getElementById('journey'),fill=document.getElementById('spineFill'),
+       imgs=[...document.querySelectorAll('[data-morph]')];
+ const clamp=(v,a,b)=>Math.max(a,Math.min(b,v));
+ const stops=[[248,249,247],[233,240,236],[226,233,242],[248,249,247]];
+ function lerpColor(p){
+   const seg=clamp(p,0,0.999)*(stops.length-1),i=Math.floor(seg),f=seg-i;
+   const c=stops[i].map((v,k)=>Math.round(v+(stops[i+1][k]-v)*f));
+   return 'rgb('+c.join(',')+')';
+ }
+ let tick=false;
+ function upd(){
+   tick=false;
+   const r=j.getBoundingClientRect(),total=j.offsetHeight-innerHeight;
+   const pr=clamp(-r.top/total,0,1);
+   fill.style.height=(pr*100)+'%';
+   document.body.style.background=lerpColor(pr);
+   imgs.forEach((el,i)=>{
+     const er=el.getBoundingClientRect();
+     const local=clamp(1-Math.abs(er.top+er.height/2-innerHeight/2)/innerHeight,0,1);
+     const a=56-local*22,b=44+local*22,c=52-local*14,d=48+local*14;
+     el.style.borderRadius=a+'% '+b+'% '+c+'% '+d+'%/'+(46+local*16)+'% '+(54-local*16)+'% '+(46+local*10)+'% '+(54-local*10)+'%';
+     el.querySelector('img').style.transform='scale('+(1.16-local*0.1)+') translateY('+((0.5-local)*24)+'px)';
+   });
+ }
+ addEventListener('scroll',()=>{if(!tick){tick=true;requestAnimationFrame(upd)}},{passive:true});
+ addEventListener('resize',upd);upd();
+})();
+// 症状→コース
+const CARE={
+ '肩・首の張り':['首肩リセットコース','30分','¥3,300','デスクワークで固まった首から肩甲骨まわりを、ゆっくりほぐします。'],
+ '腰の重さ':['腰まわり調整コース','40分','¥4,400','骨盤まわりと股関節の動きを確認しながら、腰への負担を減らす施術を行います。'],
+ 'スポーツのケガ':['スポーツケアコース','40分','¥4,400','捻挫・打撲などの状態確認から。保険適用の可否も含めてご案内します。'],
+ '産後のケア':['産後骨盤ケア','50分','¥5,500','育児で偏った姿勢を整え、家でできる動きも一緒にお渡しします。']
+};
+const chips=document.getElementById('chips'),course=document.getElementById('course');
+function show(name){
+ const c=CARE[name];
+ course.innerHTML='<h3>'+c[0]+'</h3><div class="price"><span class="num">'+c[2]+'</span> <small>/ '+c[1]+'・自費</small></div><p>'+c[3]+'</p>';
+ course.animate([{borderRadius:'58% 42% 55% 45%/32% 38% 62% 68%',transform:'scale(.985)'},
+                 {borderRadius:'24px',transform:'none'}],
+                {duration:700,easing:'cubic-bezier(.215,.61,.355,1)'});
+}
+Object.keys(CARE).forEach((name,i)=>{
+ const b=document.createElement('button');b.className='chip'+(i===0?' on':'');b.textContent=name;
+ b.onclick=()=>{document.querySelectorAll('.chip').forEach(x=>x.classList.remove('on'));b.classList.add('on');show(name);};
+ chips.appendChild(b);
+});
+show('肩・首の張り');
+// 空き枠
+const slots=document.getElementById('slots');let chosen='';
+[['本日','10:30',1],['本日','11:30',0],['本日','15:00',1],['本日','17:30',1],['明日','9:30',1],['明日','13:00',1],['明日','16:00',0],['明日','18:30',1]].forEach(s=>{
+ const b=document.createElement('button');b.type='button';b.className='slot'+(s[2]?'':' full');
+ b.innerHTML='<span class="num">'+s[1]+'</span><span>'+s[0]+(s[2]?' 空き':' 満枠')+'</span>';
+ b.onclick=()=>{document.querySelectorAll('.slot').forEach(x=>x.classList.remove('on'));b.classList.add('on');chosen=s[0]+' '+s[1];};
+ slots.appendChild(b);
+});
+document.getElementById('bform').onsubmit=e=>{
+ e.preventDefault();
+ document.getElementById('toast').textContent=chosen?
+  'デモ表示：'+chosen+' の枠を受け付けました（実際には送信されません）':
+  '先に空き枠を選んでください。';
+};
+addEventListener('scroll',function(){var y=scrollY;if(y<innerHeight){document.querySelector('.blobwrap').style.transform='translateY('+(y*0.08)+'px)';document.querySelector('.giant').style.transform='translateX('+(-y*0.14)+'px)';}},{passive:true});
+// Stacking Cards：次のカードが重なると前が scale .92 / opacity .55 へ
+(function(){var steps=[...document.querySelectorAll('.step')];function upd(){steps.forEach(function(el,i){var next=steps[i+1];if(!next){el.style.transform='';el.style.opacity='';return;}
+var r=next.getBoundingClientRect(),p=Math.min(1,Math.max(0,(innerHeight-r.top)/innerHeight));
+el.style.transform='scale('+(1-0.08*p)+')';el.style.opacity=String(1-0.45*p);});}
+addEventListener('scroll',function(){requestAnimationFrame(upd)},{passive:true});upd();})();
+// カーソル（細いリング）
+(function(){if(!matchMedia('(pointer:fine)').matches)return;var c=document.createElement('div');c.className='cursor';document.body.appendChild(c);
+addEventListener('mousemove',function(e){c.classList.add('on');c.style.left=e.clientX+'px';c.style.top=e.clientY+'px';});})();
+</script><script src="https://cdn.jsdelivr.net/npm/gsap@3.12.5/dist/gsap.min.js"></script><script src="https://cdn.jsdelivr.net/npm/lenis@1.1.18/dist/lenis.min.js"></script><script>(function(){if(innerWidth>820&&window.Lenis&&!matchMedia('(prefers-reduced-motion: reduce)').matches){var lenis=new Lenis({duration:1.2,easing:function(t){return 1-Math.pow(1-t,4)},smoothWheel:true});if(window.gsap){lenis.on('scroll',function(){});gsap.ticker.add(function(time){lenis.raf(time*1000)});gsap.ticker.lagSmoothing(0);}else{function raf(t){lenis.raf(t);requestAnimationFrame(raf)}requestAnimationFrame(raf);}}})();</script></body></html>

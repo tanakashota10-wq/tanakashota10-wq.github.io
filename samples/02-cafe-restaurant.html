@@ -1,128 +1,238 @@
-<!DOCTYPE html><html lang="ja"><head><meta charset="utf-8"><meta name="viewport" content="width=device-width,initial-scale=1">
-<title>食堂ひなた｜メニュー・価格・予約（架空店舗の制作サンプル）</title><meta name="description" content="大きな料理ビジュアルから、メニュー・価格・営業時間・予約まで使える飲食店サンプル。">
-<link rel="preconnect" href="https://fonts.googleapis.com"><link href="https://fonts.googleapis.com/css2?family=Inter:wght@400;500;600;700;800&family=Noto+Sans+JP:wght@400;500;700&family=Noto+Serif+JP:wght@500;600&display=swap" rel="stylesheet">
+<!DOCTYPE html><html lang="ja"><head><meta charset="utf-8">
+<meta name="viewport" content="width=device-width,initial-scale=1">
+<title>食堂ひなた｜制作サンプルLP</title>
+<meta name="description" content="架空の食堂を題材にした制作サンプルLPです。">
+<link rel="preconnect" href="https://fonts.googleapis.com">
+<link href="https://fonts.googleapis.com/css2?family=Shippori+Mincho:wght@500;700;800&family=Zen+Kaku+Gothic+New:wght@400;500;700&display=swap" rel="stylesheet">
 <style>
-*{box-sizing:border-box}html{scroll-behavior:smooth}body{margin:0;overflow-x:hidden;line-height:1.8}
-img{display:block;max-width:100%}button,input,select,textarea{font:inherit}a{color:inherit;text-decoration:none}
-.rv{opacity:0;transform:translateY(20px);transition:opacity .55s ease-out,transform .55s ease-out}.rv.in{opacity:1;transform:none}
-@media(prefers-reduced-motion:reduce){.rv{opacity:1;transform:none;transition:none}html{scroll-behavior:auto}}
-.samplebar{position:relative;z-index:80;text-align:center;padding:9px 16px;font-size:12.5px;letter-spacing:.06em}
-.pill{position:fixed;right:16px;bottom:84px;z-index:90;padding:10px 16px;border-radius:999px;font-size:13px;font-weight:700;box-shadow:0 8px 24px rgba(0,0,0,.18)}
-.dock{position:fixed;left:0;right:0;bottom:0;z-index:85;display:grid;grid-template-columns:1fr 1fr;gap:1px}
-.dock a{min-height:56px;display:flex;align-items:center;justify-content:center;font-weight:700;font-size:15px}
-.wrap{max-width:1120px;margin:0 auto;padding:0 24px}section{padding:96px 0}@media(max-width:640px){section{padding:64px 0}.wrap{padding:0 20px}}
-label{display:block;font-size:13px;font-weight:700;margin:18px 0 6px}input,select,textarea{width:100%;min-height:48px;padding:12px 14px;border:1px solid #cfc9bd;border-radius:6px;background:#fff;color:#1c1c1c}
-.btn{display:inline-flex;align-items:center;justify-content:center;min-height:52px;padding:14px 28px;border:0;border-radius:6px;font-weight:700;cursor:pointer}
-.chip{min-height:44px;padding:10px 18px;border-radius:999px;border:1px solid currentColor;background:transparent;cursor:pointer;font-weight:600}
-.chip[aria-pressed="true"]{background:var(--acc);border-color:var(--acc);color:#fff}
-.out{margin-top:20px;padding:20px;border:1px solid var(--line);border-radius:8px;background:var(--sub)}
-footer{padding:64px 0 120px;font-size:13px}
-.journey{padding:0;height:340svh;position:relative}
-.jsticky{position:sticky;top:0;height:100svh;overflow:hidden;background:#000}
-.jimg{position:absolute;inset:-6%;width:112%;height:112%;object-fit:cover;opacity:0;will-change:transform,opacity}
-.jshade{position:absolute;inset:0;background:linear-gradient(180deg,transparent 40%,rgba(0,0,0,.68));z-index:2}
-.jcap{position:absolute;left:0;right:0;bottom:0;z-index:3;color:#fff;max-width:1120px;margin:0 auto;padding:0 24px 84px;opacity:0;transform:translateY(28px);will-change:transform,opacity}
-.jcap h2{font-size:clamp(34px,6vw,64px);margin:10px 0}.jcap p{max-width:540px;margin:0}
-.jbar{position:absolute;left:24px;right:24px;bottom:36px;height:2px;background:rgba(255,255,255,.28);z-index:4}
-.jbar i{display:block;height:100%;width:0;background:#fff}
-@media(prefers-reduced-motion:reduce){.journey{height:auto}.jsticky{position:relative;height:auto}.jimg{position:relative;inset:0;width:100%;height:70svh;opacity:1!important;transform:none!important}.jcap{position:relative;opacity:1!important;transform:none!important;background:#111;padding:28px 24px}.jbar{display:none}}
-.hero>img{animation:kenburns 14s ease-out forwards;will-change:transform}
-@keyframes kenburns{from{transform:scale(1.16) translate(1.5%,1%)}to{transform:scale(1.02) translate(-1%,-1%)}}
-.hero-in>*{opacity:0;animation:rise .9s cubic-bezier(.2,.7,.2,1) forwards}
-.hero-in>*:nth-child(1){animation-delay:.15s}.hero-in>*:nth-child(2){animation-delay:.35s}
-.hero-in>*:nth-child(3){animation-delay:.6s}.hero-in>*:nth-child(4){animation-delay:.85s}.hero-in>*:nth-child(5){animation-delay:1.05s}
-@keyframes rise{from{opacity:0;transform:translateY(34px)}to{opacity:1;transform:none}}
-.scrollhint{position:absolute;left:50%;bottom:84px;z-index:3;transform:translateX(-50%);color:#fff;font-family:Inter;font-size:11px;letter-spacing:.34em;text-align:center;animation:hint 2.2s ease-in-out infinite}
-.scrollhint::after{content:"";display:block;width:1px;height:38px;background:#fff;margin:8px auto 0;opacity:.8}
-@keyframes hint{0%,100%{transform:translate(-50%,0);opacity:.65}50%{transform:translate(-50%,8px);opacity:1}}
-@media(prefers-reduced-motion:reduce){.hero>img,.hero-in>*,.scrollhint{animation:none;opacity:1}}
-.final{text-align:center}.final .yen{font-family:Inter;font-size:clamp(52px,10vw,96px);font-weight:800;line-height:1;color:var(--acc)}
-
-
-:root{--bg:#F7F4EE;--sub:#EFEAE1;--ink:#23201E;--mut:#6E6760;--acc:#9B4D36;--line:#DDD5C7}
-body{background:var(--bg);color:var(--ink);font-family:"Noto Sans JP",sans-serif}
-.samplebar{background:var(--ink);color:var(--bg)} .pill{background:var(--ink);color:var(--bg)}
-.hero{position:relative;min-height:100svh;display:flex;align-items:flex-end;color:#F7F4EE}
-.hero>img{position:absolute;inset:0;width:100%;height:100%;object-fit:cover}
-.hero::after{content:"";position:absolute;inset:0;background:linear-gradient(180deg,rgba(20,16,12,.25),transparent 38%,rgba(20,16,12,.72))}
-.hero-in{position:relative;z-index:2;width:100%;max-width:1120px;margin:0 auto;padding:0 24px 110px}
-.kicker{font-family:Inter;letter-spacing:.32em;font-size:12px;font-weight:700}
-h1{font-family:"Noto Serif JP",serif;font-weight:600;font-size:clamp(44px,9vw,104px);line-height:1.12;letter-spacing:.02em;margin:14px 0}
-.hero p{max-width:560px;margin:0 0 26px}
-.meta{display:flex;flex-wrap:wrap;gap:10px 28px;font-size:14px;border-top:1px solid rgba(247,244,238,.45);padding-top:18px}
-h2{font-family:"Noto Serif JP",serif;font-size:clamp(30px,5vw,48px);line-height:1.3;margin:0 0 12px;letter-spacing:.03em}
-.lead{color:var(--mut);max-width:640px}
-.tabs{display:flex;gap:10px;flex-wrap:wrap;margin:36px 0 8px;color:var(--ink)}
-.menu{border-top:1px solid var(--line)}
-.item{display:grid;grid-template-columns:1fr auto;gap:8px 24px;padding:22px 0;border-bottom:1px solid var(--line)}
-.item b{font-family:"Noto Serif JP",serif;font-size:19px}.item small{color:var(--mut);display:block}
-.price{font-family:Inter;font-weight:700;font-size:18px}
-.split{display:grid;grid-template-columns:1.1fr .9fr;gap:56px;align-items:start}@media(max-width:820px){.split{grid-template-columns:1fr}}
-.split img{aspect-ratio:4/5;object-fit:cover;width:100%;border-radius:4px}
-.btn{background:var(--acc);color:#fff}.dock a{background:var(--ink);color:var(--bg)}.dock a:last-child{background:var(--acc);color:#fff}
-table{width:100%;border-collapse:collapse}th,td{text-align:left;padding:14px 0;border-bottom:1px solid var(--line);font-weight:400}th{color:var(--mut);width:34%}
-</style></head><body>
-<div class="samplebar">制作サンプルです（架空店舗）｜写真・価格・営業時間は見本です</div>
-<header class="hero"><img src="https://images.unsplash.com/photo-1414235077428-338989a2e8c0?w=1800&q=80&auto=format&fit=crop" alt="料理と店内の写真">
-<div class="hero-in"><p class="kicker">SHOKUDO HINATA — KITAKYUSHU</p>
-<h1>今日のごはんを、<br>迷わず決める。</h1>
-<p>旬の定食と小さなコース。メニュー、価格、営業時間、空きの目安をこの1ページで確認して、そのまま予約できます。</p>
-<a class="btn" href="#reserve">席を予約する</a>
-<div class="meta"><span>昼 11:30–14:30</span><span>夜 17:30–22:00</span><span>定食 ¥1,280〜</span><span>北九州・小倉北区（見本）</span></div>
-</div><div class="scrollhint">SCROLL</div></header><section class="journey" aria-label="店内ツアー"><div class="jsticky"><img class="jimg" src="https://images.unsplash.com/photo-1554118811-1e0d58224f24?w=1800&q=80&auto=format&fit=crop" alt="扉を開ける。" loading="lazy"><img class="jimg" src="https://images.unsplash.com/photo-1517248135467-4c7edcad34c4?w=1800&q=80&auto=format&fit=crop" alt="席に着く。" loading="lazy"><img class="jimg" src="https://images.unsplash.com/photo-1546069901-ba9599a7e63c?w=1800&q=80&auto=format&fit=crop" alt="料理が届く。" loading="lazy"><div class="jshade"></div><div class="jcap"><p class="step">01 — ENTRANCE</p><h2>扉を開ける。</h2><p>外から見た雰囲気のまま、店の中へ。初めての人が迷わない入口にします。</p></div><div class="jcap"><p class="step">02 — INSIDE</p><h2>席に着く。</h2><p>カウンターとテーブルの空気感を先に見せて、来店後のイメージを持ってもらいます。</p></div><div class="jcap"><p class="step">03 — AT THE TABLE</p><h2>料理が届く。</h2><p>ここから下は、メニュー・価格・予約をそのまま触れる画面です。</p></div><div class="jbar"><i></i></div></div></section><main>
-<section><div class="wrap rv"><h2>メニューと価格</h2><p class="lead">カテゴリを選ぶと、その場で切り替わります。価格は税込の見本です。</p>
-<div class="tabs" role="group" aria-label="メニューカテゴリ">
-<button class="chip" data-cat="lunch" aria-pressed="true">昼の定食</button>
-<button class="chip" data-cat="dinner" aria-pressed="false">夜のコース</button>
-<button class="chip" data-cat="drink" aria-pressed="false">飲み物</button></div>
-<div class="menu" id="menu"></div></div></section>
-<section style="background:var(--sub)"><div class="wrap split">
-<img class="rv" src="https://images.unsplash.com/photo-1546069901-ba9599a7e63c?w=1200&q=80&auto=format&fit=crop" alt="野菜と主菜の定食">
-<div class="rv"><h2>店のこと</h2><p class="lead">席数はカウンター8席、テーブル12席。お子さま連れは昼の時間帯がおすすめです。駐車場は店舗前に3台分（見本）。</p>
-<table><tr><th>営業時間</th><td>昼 11:30–14:30（L.O. 14:00）／夜 17:30–22:00（L.O. 21:30）</td></tr>
-<tr><th>定休日</th><td>火曜・第3水曜</td></tr><tr><th>場所</th><td>福岡県北九州市小倉北区（架空の住所）</td></tr>
-<tr><th>支払い</th><td>現金・カード・QR決済（見本）</td></tr></table></div></div></section>
-<section id="reserve"><div class="wrap split"><div class="rv"><h2>予約する</h2>
-<p class="lead">日時と人数を選ぶと、確認内容がその場でまとまります。これはデモで、実際の予約は送信されません。</p></div>
-<form class="rv" id="rform"><label for="rdate">希望日</label><input id="rdate" type="date" required>
-<label for="rtime">時間</label><select id="rtime"><option>11:30</option><option>12:30</option><option>18:00</option><option>19:30</option></select>
-<label for="rnum">人数</label><select id="rnum"><option>2名</option><option>1名</option><option>3名</option><option>4名</option><option>5名以上</option></select>
-<label for="rname">お名前</label><input id="rname" autocomplete="name" placeholder="例：山田">
-<p style="margin-top:24px"><button class="btn" type="submit">予約内容を確認する</button></p>
-<div class="out" id="rout" hidden></div></form></div></section>
-<section class="final"><div class="wrap rv"><p class="step">YOUR SHOP, THIS PAGE</p>
-<h2>この飲食店ページ、<br>あなたの店用に作れます。</h2>
-<p class="yen">¥9,800〜</p><p class="lead" style="margin:16px auto 28px">お試し1ページ（修正1回まで）。写真と営業時間を送るだけで、メニュー・料金・空き・予約導線まで載せます。まずはDMで「サンプル」と送ってください。売り込みはしません。</p>
-<a class="btn" href="https://www.instagram.com/unikurasilabo/" target="_blank" rel="noopener">Instagram DMで相談する</a>
-</div></section></main>
-<footer><div class="wrap">食堂ひなた（架空店舗の制作サンプル）｜実在の店舗・予約ではありません。<br>
-<a href="./">制作サンプル一覧へ戻る</a>｜<a href="mailto:uniclipslab@gmail.com?subject=%E5%88%B6%E4%BD%9C%E3%81%AE%E7%9B%B8%E8%AB%87">自分の店用に相談する</a></div></footer>
-<a class="pill" href="./">制作サンプルです｜相談する →</a>
-<nav class="dock"><a href="#reserve">予約する</a><a href="https://www.instagram.com/unikurasilabo/" target="_blank" rel="noopener">DMで相談する</a></nav>
-<script>
-const io=new IntersectionObserver(es=>es.forEach(e=>{if(e.isIntersecting){e.target.classList.add('in');io.unobserve(e.target)}}),{threshold:.12});
-document.querySelectorAll('.rv').forEach(el=>io.observe(el));
-(function(){const j=document.querySelector('.journey');if(!j)return;const imgs=[...j.querySelectorAll('.jimg')],caps=[...j.querySelectorAll('.jcap')],bar=j.querySelector('.jbar i');
-const clamp=(v,a,b)=>Math.max(a,Math.min(b,v));let tick=false;
-function upd(){tick=false;const r=j.getBoundingClientRect(),total=j.offsetHeight-innerHeight;
-const pr=clamp(-r.top/total,0,1),seg=pr*(imgs.length-1);
-imgs.forEach((im,i)=>{const d=seg-i,ad=Math.abs(d);
-im.style.opacity=clamp(1-ad,0,1);
-const scale=1.14-0.14*clamp(1-ad,0,1)+0.05*clamp(d,0,1);
-const x=d*46,y=d*-22;im.style.transform=`translate(${x}px,${y}px) scale(${scale})`;});
-caps.forEach((c,i)=>{const d=Math.abs(seg-i),o=clamp(1-d*1.6,0,1);c.style.opacity=o;c.style.transform=`translateY(${(1-o)*28}px)`;});
-if(bar)bar.style.width=(pr*100)+'%';
+/* 余白:8/16/24/32/48/64/96。同グループ8px、別グループ32px。文字:13/15/17/24/40/64、行間1.9 */
+*{box-sizing:border-box}html{scroll-behavior:smooth}
+body{margin:0;background:#F6EFE3;color:#2A2018;font-family:"Zen Kaku Gothic New",sans-serif;font-size:15px;line-height:1.9;overflow-x:hidden}
+img{display:block;width:100%;height:100%;object-fit:cover}
+a{color:inherit;text-decoration:none}button{font:inherit;cursor:pointer}
+.mincho{font-family:"Shippori Mincho",serif}
+.notice{background:#2A2018;color:#F6EFE3;text-align:center;font-size:13px;letter-spacing:.14em;padding:8px 16px}
+/* --- ヒーロー：暖簾＋湯気＋縦書き --- */
+.hero{position:relative;min-height:100svh;display:grid;grid-template-columns:38% 62%}
+.hero-photo{position:relative;overflow:hidden}
+.hero-photo img{animation:slowpan 18s ease-in-out infinite alternate}
+@keyframes slowpan{from{transform:scale(1.12) translateX(0)}to{transform:scale(1.12) translateX(-3.5%)}}
+.hero-photo::after{content:"";position:absolute;inset:0;background:linear-gradient(90deg,#F6EFE3 0,transparent 18%)}
+.noren{position:absolute;top:0;left:0;right:0;display:flex;gap:8px;padding:0 32px;z-index:3}
+.noren i{flex:1;height:112px;background:#2A2018;color:#F6EFE3;font-family:"Shippori Mincho",serif;font-style:normal;font-size:24px;display:flex;align-items:center;justify-content:center;transform-origin:50% 0;animation:sway 3.6s ease-in-out infinite alternate;border-radius:0 0 4px 4px}
+.noren i:nth-child(2){animation-delay:-.9s}.noren i:nth-child(3){animation-delay:-1.8s}.noren i:nth-child(4){animation-delay:-2.7s}
+@keyframes sway{from{transform:translateY(0)}to{transform:translateY(6px)}}
+.hero-copy{position:relative;z-index:2;padding:128px 32px 96px;display:flex;flex-direction:column;gap:32px}
+.hero-copy .kicker{font-size:13px;letter-spacing:.32em;color:#C73E2C;font-weight:700}
+.hero-copy h1{margin:0;font-family:"Shippori Mincho",serif;font-weight:800;font-size:clamp(36px,4.4vw,56px);line-height:1.35;letter-spacing:.04em}
+.hero-copy h1 em{font-style:normal;color:#C73E2C}
+.hero-copy p{margin:0;max-width:34em}
+.hero-meta{display:grid;gap:8px;font-size:13px;border-top:1px solid #2A201833;padding-top:16px}
+.hero-meta b{font-family:"Shippori Mincho",serif;font-size:17px}
+.stamp{position:absolute;right:32px;bottom:32px;width:96px;height:96px;border:2px solid #C73E2C;border-radius:50%;color:#C73E2C;display:grid;place-items:center;text-align:center;font-family:"Shippori Mincho",serif;font-weight:700;font-size:13px;line-height:1.5;background:#F6EFE3cc;z-index:4;animation:stampfloat 5s ease-in-out infinite alternate}
+@keyframes stampfloat{from{transform:translateY(0)}to{transform:translateY(-8px)}}
+.steam{position:absolute;left:44%;bottom:24%;width:64px;z-index:3;opacity:.85;pointer-events:none}
+.steam path{fill:none;stroke:#fff;stroke-width:5;stroke-linecap:round;stroke-dasharray:60 140;animation:rise 3.2s linear infinite}
+.steam path:nth-child(2){animation-delay:-1.1s}.steam path:nth-child(3){animation-delay:-2.2s}
+@keyframes rise{from{stroke-dashoffset:200;opacity:0}25%{opacity:.9}to{stroke-dashoffset:0;opacity:0}}
+/* --- 店の中を進む：液体波クリップ --- */
+.journey{position:relative;height:320vh;background:#2A2018}
+.stage{position:sticky;top:0;height:100svh;overflow:hidden}
+.scene{position:absolute;inset:0}
+.scene img{filter:saturate(1.05)}
+.scene .veil{position:absolute;inset:0;background:linear-gradient(0deg,#2A2018cc,transparent 55%)}
+.jcap{position:absolute;left:32px;bottom:64px;color:#F6EFE3;max-width:22em;z-index:5;text-shadow:0 2px 16px rgba(42,32,24,.85),0 1px 4px rgba(42,32,24,.9)}
+.jcap .no{font-size:13px;letter-spacing:.32em;color:#E8A798}
+.jcap h2{margin:8px 0;font-family:"Shippori Mincho",serif;font-size:clamp(24px,4.5vw,40px);line-height:1.5}
+.jcap p{margin:0;font-size:15px}
+.jvert{position:absolute;right:32px;top:96px;writing-mode:vertical-rl;color:#F6EFE3;font-family:"Shippori Mincho",serif;font-size:17px;letter-spacing:.4em;z-index:5}
+/* --- お品書き --- */
+.menu{padding:96px 32px;max-width:880px;margin:0 auto}
+.sec-head{display:grid;gap:8px;margin-bottom:32px}
+.sec-head .en{font-size:13px;letter-spacing:.32em;color:#C73E2C;font-weight:700}
+.sec-head h2{margin:0;font-family:"Shippori Mincho",serif;font-size:clamp(24px,4vw,40px);line-height:1.5}
+.tabs{display:flex;gap:8px;margin-bottom:32px;flex-wrap:wrap}
+.tab{position:relative;overflow:hidden;border:1px solid #2A2018;background:transparent;color:#2A2018;border-radius:999px;padding:8px 24px;font-weight:700;isolation:isolate;transition:color .45s}
+.tab::before{content:"";position:absolute;left:-10%;right:-10%;bottom:-225%;height:220%;background:#C73E2C;border-radius:42% 58% 0 0/100% 100% 0 0;transition:transform .6s cubic-bezier(.215,.61,.355,1);z-index:-1;animation:wavebob 2.4s ease-in-out infinite alternate}
+.tab.on{color:#F6EFE3;border-color:#C73E2C}
+.tab.on::before{transform:translateY(-58%)}
+@keyframes wavebob{from{border-radius:42% 58% 0 0/100% 100% 0 0}to{border-radius:58% 42% 0 0/100% 100% 0 0}}
+.dish{display:grid;gap:32px}
+.dish-row{display:grid;grid-template-columns:1fr auto;align-items:baseline;gap:8px 16px;padding:16px 0;border-bottom:1px dotted #2A201866}
+.dish-row h3{grid-column:1;margin:0;font-family:"Shippori Mincho",serif;font-size:17px}
+.dish-row p{margin:0;font-size:13px;opacity:.75;grid-column:1}
+.dish-row .price{grid-column:2;font-family:"Shippori Mincho",serif;font-size:24px;color:#C73E2C;grid-row:1/3}
+.note{font-size:13px;opacity:.7;margin-top:16px}
+/* --- 席札予約 --- */
+.reserve{background:#EFE3CE;padding:96px 32px}
+.reserve-in{max-width:880px;margin:0 auto}
+.seats{display:grid;grid-template-columns:repeat(auto-fit,minmax(128px,1fr));gap:8px;margin-bottom:32px}
+.seat{background:#F6EFE3;border:1px solid #2A201833;border-radius:4px;padding:16px;text-align:center;transition:transform .35s cubic-bezier(.215,.61,.355,1),background .3s,color .3s}
+.seat b{display:block;font-family:"Shippori Mincho",serif;font-size:17px}
+.seat span{font-size:13px;opacity:.7}
+.seat:hover{transform:translateY(-4px)}
+.seat.on{background:#2A2018;color:#F6EFE3;transform:translateY(-4px)}
+.seat.full{opacity:.35;pointer-events:none}
+form{display:grid;gap:8px;max-width:480px}
+label{font-size:13px;font-weight:700;letter-spacing:.08em}
+input,select{padding:16px;border:1px solid #2A201855;border-radius:4px;background:#F6EFE3;font:inherit;width:100%}
+.submit{position:relative;overflow:hidden;isolation:isolate;background:#C73E2C;color:#F6EFE3;border:0;border-radius:4px;padding:16px 32px;font-weight:700;font-size:17px;margin-top:24px}
+.submit::before{content:"";position:absolute;inset:auto -10% -245% -10%;height:240%;background:#2A2018;border-radius:45% 55% 0 0/100% 100% 0 0;transition:transform .65s cubic-bezier(.215,.61,.355,1);z-index:-1}
+.submit:hover::before{transform:translateY(-62%)}
+.toast{margin-top:16px;font-weight:700;color:#C73E2C;min-height:1.9em}
+/* --- CTA / footer --- */
+.cta{padding:96px 32px;text-align:center;display:grid;gap:8px;justify-items:center}
+.cta .big{font-family:"Shippori Mincho",serif;font-size:clamp(40px,7vw,64px);line-height:1.3}
+.cta .big em{font-style:normal;color:#C73E2C}
+.cta p{margin:0;max-width:36em}
+.dm{display:inline-block;margin-top:24px;background:#2A2018;color:#F6EFE3;padding:16px 32px;border-radius:999px;font-weight:700}
+footer{padding:32px;text-align:center;font-size:13px;border-top:1px solid #2A201833}
+@media(max-width:720px){
+ .hero{grid-template-columns:1fr;grid-template-rows:52svh auto}
+ .hero-photo{order:-1}.hero-photo::after{background:linear-gradient(0deg,#F6EFE3,transparent 24%)}
+ .noren{padding:0 16px}.noren i{height:80px;font-size:17px}
+ .hero-copy{padding:32px 24px 64px;gap:24px}
+ .steam{left:auto;right:24px;bottom:auto;top:34%}
+ .stamp{width:80px;height:80px;right:16px;bottom:auto;top:44%}
+ .menu,.reserve,.cta{padding:64px 24px}
+ .jcap{left:24px;bottom:48px}.jvert{right:16px;top:64px}
 }
-addEventListener('scroll',()=>{if(!tick){tick=true;requestAnimationFrame(upd)}},{passive:true});
-addEventListener('resize',upd);upd();})();
+.giant{position:absolute;left:24px;bottom:8px;z-index:1;font-family:"Shippori Mincho",serif;font-weight:800;font-size:clamp(64px,10vw,140px);line-height:1;letter-spacing:.08em;color:transparent;-webkit-text-stroke:1px #C73E2C33;overflow:hidden;pointer-events:none}
+.giant span{display:inline-block;animation:maskup 1.1s cubic-bezier(.215,.61,.355,1) both}
+@keyframes maskup{from{transform:translateY(110%)}to{transform:none}}
+.dish-row{transition:padding-left .45s cubic-bezier(.215,.61,.355,1),background .45s}
+.dish-row:hover{padding-left:16px;background:#EFE3CE}
+.dm{transition:transform .45s cubic-bezier(.215,.61,.355,1),background .45s}
+.dm:hover{transform:translateY(-4px);background:#C73E2C}
+.cursor{position:fixed;left:0;top:0;width:16px;height:16px;border-radius:50%;background:#C73E2C;pointer-events:none;z-index:99;transform:translate(-50%,-50%);opacity:0;transition:width .3s,height .3s,opacity .3s}
+@media(pointer:fine){.cursor.on{opacity:.85}}
+@media(prefers-reduced-motion:reduce){*{animation:none!important;transition:none!important}html{scroll-behavior:auto}}
+</style></head><body>
+<div class="notice">制作サンプルLP｜架空の店舗です</div>
+<header class="hero">
+ <div class="giant" aria-hidden="true"><span>HINATA</span></div>
+ <div class="hero-copy">
+  <div class="kicker">北九州・遠賀エリアの食堂（架空）</div>
+  <h1>湯気の向こうに、<br><em>今日のごはん</em>。</h1>
+  <p>暖簾をくぐれば、出汁の香りと炊きたての音。食堂ひなたは、地の魚と畑の野菜を、毎日ちがう定食に仕立てる小さな食堂です。</p>
+  <div class="hero-meta">
+   <div><b>11:30–14:30 / 17:30–21:00</b>　火曜定休</div>
+   <div>定食 980円から　席の予約はこのページから</div>
+  </div>
+ </div>
+ <div class="hero-photo">
+  <img src="https://images.unsplash.com/photo-1553621042-f6e147245754?w=1600&q=80&auto=format&fit=crop" alt="湯気の立つ定食">
+  <div class="noren" aria-hidden="true"><i>食</i><i>堂</i><i>ひ</i><i>な</i><i>た</i></div>
+  <svg class="steam" viewBox="0 0 64 120" aria-hidden="true"><path d="M14 116 C4 88 24 72 14 44 C6 22 18 12 14 2"/><path d="M32 116 C22 88 42 72 32 44 C24 22 36 12 32 2"/><path d="M50 116 C40 88 60 72 50 44 C42 22 54 12 50 2"/></svg>
+  <div class="stamp">本日<br>営業中</div>
+ </div>
+</header>
 
-const MENUS={lunch:[["旬魚の定食","焼き魚・小鉢2品・味噌汁・ごはん","¥1,480"],["鶏の唐揚げ定食","自家製だれ・サラダ・味噌汁・ごはん","¥1,280"],["野菜たっぷり定食","主菜は日替わり・小鉢3品","¥1,380"]],
-dinner:[["おまかせコース 5品","前菜から甘味まで","¥4,800"],["おまかせコース 7品","旬魚と肉料理を含む","¥6,800"],["単品の盛り合わせ","2名分目安","¥2,980"]],
-drink:[["自家製ジンジャーエール","","¥550"],["季節の果実ソーダ","","¥650"],["コーヒー（ホット／アイス）","","¥500"]]};
-const menu=document.getElementById('menu');
-function show(cat){menu.innerHTML=MENUS[cat].map(m=>`<div class="item"><div><b>${m[0]}</b><small>${m[1]}</small></div><div class="price">${m[2]}</div></div>`).join('')}
-document.querySelectorAll('[data-cat]').forEach(b=>b.onclick=()=>{document.querySelectorAll('[data-cat]').forEach(x=>x.setAttribute('aria-pressed',x===b));show(b.dataset.cat)});show('lunch');
-document.getElementById('rdate').min=new Date().toISOString().slice(0,10);
-document.getElementById('rform').onsubmit=e=>{e.preventDefault();const o=document.getElementById('rout');o.hidden=false;
-o.innerHTML=`<b>予約内容（デモ）</b><br>${rdate.value} ${rtime.value}／${rnum.value}${rname.value?'／'+rname.value+'様':''}<br><small>実際の店舗版では、この内容がお店へ届く形に接続します。</small>`;o.scrollIntoView({behavior:'smooth',block:'center'})};
-</script></body></html>
+<section class="journey" id="journey"><div class="stage">
+ <div class="scene" data-scene><img src="https://images.unsplash.com/photo-1414235077428-338989a2e8c0?w=1600&q=80&auto=format&fit=crop" alt="店の入口"><div class="veil"></div></div>
+ <div class="scene" data-scene><img src="https://images.unsplash.com/photo-1554118811-1e0d58224f24?w=1600&q=80&auto=format&fit=crop" alt="カウンター席"><div class="veil"></div></div>
+ <div class="scene" data-scene><img src="https://images.unsplash.com/photo-1504674900247-0877df9cc836?w=1600&q=80&auto=format&fit=crop" alt="本日の定食"><div class="veil"></div></div>
+ <div class="jvert">店の中を、進む</div>
+ <div class="jcap" data-cap><div class="no">一</div><h2>暖簾をくぐる</h2><p>路地の奥、朱の暖簾が目印。まずは香りで迎えます。</p></div>
+ <div class="jcap" data-cap><div class="no">二</div><h2>カウンターに座る</h2><p>鍋の音と湯気を眺めながら、今日の魚を選ぶ時間。</p></div>
+ <div class="jcap" data-cap><div class="no">三</div><h2>定食が届く</h2><p>炊きたてご飯と味噌汁、小鉢三つ。いただきます。</p></div>
+</div></section>
+
+<section class="menu">
+ <div class="sec-head"><div class="en">お品書き</div><h2>今日の献立</h2></div>
+ <div class="tabs" role="tablist">
+  <button class="tab on" data-cat="teishoku">定食</button>
+  <button class="tab" data-cat="ippin">一品</button>
+  <button class="tab" data-cat="nomimono">飲み物</button>
+ </div>
+ <div class="dish" id="dish"></div>
+ <p class="note">※ 価格は架空店舗のサンプル表示です。仕入れにより内容は変わります。</p>
+</section>
+
+<section class="reserve"><div class="reserve-in">
+ <div class="sec-head"><div class="en">席の予約</div><h2>席札を選んでください</h2></div>
+ <div class="seats" id="seats"></div>
+ <form id="rform">
+  <label>お名前<input required name="name" placeholder="例）山田 花"></label>
+  <label>人数<select name="num"><option>1名</option><option selected>2名</option><option>3名</option><option>4名以上</option></select></label>
+  <button class="submit" type="submit">この席で予約する（デモ）</button>
+  <div class="toast" id="toast" role="status"></div>
+ </form>
+</div></section>
+
+<section class="cta">
+ <div class="big">こんなLP、<em>¥9,800〜</em></div>
+ <p>お試し1ページ（修正1回）／月額管理 ¥4,980〜。メニュー・営業日・予約導線を、スマホ1ページにまとめます。</p>
+ <a class="dm" href="https://www.instagram.com/unikurasilabo/" target="_blank" rel="noopener">Instagram DMで「サンプル」と送る</a>
+</section>
+<footer>食堂ひなた（架空）｜制作サンプルLP｜写真はフリー素材、実店舗版では店舗の実写に差し替えます</footer>
+<script>
+// 液体波クリップ：場面の境界が波打って変形しながら入れ替わる
+(function(){
+ const j=document.getElementById('journey'),scenes=[...j.querySelectorAll('[data-scene]')],caps=[...j.querySelectorAll('[data-cap]')];
+ const clamp=(v,a,b)=>Math.max(a,Math.min(b,v));let t=0,tick=false;
+ function wavePath(p,phase,w,h){
+   // p:0..1 境界の進行。波の振幅は中間で最大（液体らしく膨らむ）
+   const amp=(46*Math.sin(Math.PI*clamp(p,0,1))+4), base=-amp+p*(w+amp*2);
+   let d='M-8,-8 L'+base.toFixed(1)+',-8 ';
+   for(let y=-8;y<=h+8;y+=16){const x=base+Math.sin(y/72+phase)*amp;d+='L'+x.toFixed(1)+','+y+' ';}
+   return d+'L-8,'+(h+8)+' Z';
+ }
+ function upd(){
+   tick=false;t+=0.045;
+   const r=j.getBoundingClientRect(),total=j.offsetHeight-innerHeight;
+   const pr=clamp(-r.top/total,0,1),seg=pr*(scenes.length-1);
+   scenes.forEach((s,i)=>{
+     if(i===0){s.style.clipPath='none';s.style.zIndex=1;return;}
+     const p=clamp(seg-(i-1),0,1);
+     s.style.zIndex=1+i;
+     s.style.clipPath='path("'+wavePath(p,t+i*2,innerWidth,innerHeight)+'")';
+     s.style.visibility=p<=0?'hidden':'visible';
+   });
+   caps.forEach((c,i)=>{
+     const d=seg-i,o=clamp(1-Math.abs(d)*1.7,0,1);
+     c.style.opacity=o;c.style.transform='translateY('+((1-o)*32)+'px)';c.style.zIndex=5;
+   });
+   if(pr>0&&pr<1)requestAnimationFrame(upd);
+ }
+ addEventListener('scroll',()=>{if(!tick){tick=true;requestAnimationFrame(upd)}},{passive:true});
+ addEventListener('resize',upd);upd();
+})();
+// お品書き
+const MENU={
+ teishoku:[["ひなた定食","地魚の焼き物・小鉢三つ・味噌汁・ご飯","¥1,180"],["唐揚げ定食","生姜醤油の下味、レモンと大根おろし","¥980"],["野菜たっぷり定食","畑の野菜八種、胡麻だれ","¥1,080"]],
+ ippin:[["出汁巻き玉子","注文を受けてから巻きます","¥480"],["本日の小鉢","三種盛り合わせ","¥380"],["魚のあら煮","数量限定、なくなり次第終了","¥680"]],
+ nomimono:[["自家製ジンジャーエール","新生姜とスパイス","¥450"],["深煎りコーヒー","食後にどうぞ","¥400"],["地酒（グラス）","季節の銘柄","¥650"]]
+};
+const dish=document.getElementById('dish');
+function render(cat){
+ dish.innerHTML=MENU[cat].map(m=>'<div class="dish-row"><h3>'+m[0]+'</h3><p>'+m[1]+'</p><div class="price">'+m[2]+'</div></div>').join('');
+ [...dish.children].forEach((el,i)=>{el.animate(
+   [{clipPath:'inset(0 100% 0 0 round 0 48px 48px 0)',transform:'translateX(-16px)'},
+    {clipPath:'inset(0 0 0 0 round 0 0 0 0)',transform:'none'}],
+   {duration:620,delay:i*90,easing:'cubic-bezier(.215,.61,.355,1)',fill:'backwards'});});
+}
+render('teishoku');
+document.querySelectorAll('.tab').forEach(b=>b.onclick=()=>{
+ document.querySelectorAll('.tab').forEach(x=>x.classList.remove('on'));b.classList.add('on');render(b.dataset.cat);
+});
+// 席札
+const seatsEl=document.getElementById('seats');let chosen='';
+[['本日 12:00',1],['本日 12:30',0],['本日 13:00',1],['本日 18:00',1],['本日 18:30',1],['本日 19:00',0]].forEach(s=>{
+ const b=document.createElement('button');b.type='button';b.className='seat'+(s[1]?'':' full');
+ b.innerHTML='<b>'+s[0]+'</b><span>'+(s[1]?'空きあり':'満席')+'</span>';
+ b.onclick=()=>{document.querySelectorAll('.seat').forEach(x=>x.classList.remove('on'));b.classList.add('on');chosen=s[0];};
+ seatsEl.appendChild(b);
+});
+document.getElementById('rform').onsubmit=e=>{
+ e.preventDefault();
+ document.getElementById('toast').textContent=chosen?
+  'デモ表示：'+chosen+' の席札を受け付けました（実際には送信されません）':
+  '先に席札（時間）を選んでください。';
+};
+// カーソル（朱の丸、デスクトップのみ）
+(function(){if(!matchMedia('(pointer:fine)').matches)return;var c=document.createElement('div');c.className='cursor';document.body.appendChild(c);
+addEventListener('mousemove',function(e){c.classList.add('on');c.style.left=e.clientX+'px';c.style.top=e.clientY+'px';});})();
+// パララックス＋Text Scrub
+addEventListener('scroll',function(){var y=scrollY;if(y<innerHeight){document.querySelector('.hero-photo').style.transform='translateY('+(y*0.12)+'px)';document.querySelector('.giant').style.transform='translateX('+(-y*0.22)+'px)';}},{passive:true});
+</script><script src="https://cdn.jsdelivr.net/npm/gsap@3.12.5/dist/gsap.min.js"></script><script src="https://cdn.jsdelivr.net/npm/lenis@1.1.18/dist/lenis.min.js"></script><script>(function(){if(innerWidth>820&&window.Lenis&&!matchMedia('(prefers-reduced-motion: reduce)').matches){var lenis=new Lenis({duration:1.2,easing:function(t){return 1-Math.pow(1-t,4)},smoothWheel:true});if(window.gsap){lenis.on('scroll',function(){});gsap.ticker.add(function(time){lenis.raf(time*1000)});gsap.ticker.lagSmoothing(0);}else{function raf(t){lenis.raf(t);requestAnimationFrame(raf)}requestAnimationFrame(raf);}}})();</script></body></html>

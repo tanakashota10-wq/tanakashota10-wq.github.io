@@ -1,134 +1,270 @@
-<!DOCTYPE html><html lang="ja"><head><meta charset="utf-8"><meta name="viewport" content="width=device-width,initial-scale=1">
-<title>FORGE｜コース・総額・体験予約（架空ジムの制作サンプル）</title><meta name="description" content="没入ビジュアルから目的別コース・総額シミュレーター・体験申込まで使えるジムサンプル。">
-<link rel="preconnect" href="https://fonts.googleapis.com"><link href="https://fonts.googleapis.com/css2?family=Inter:wght@400;500;600;700;800&family=Noto+Sans+JP:wght@400;500;700&family=Noto+Serif+JP:wght@500;600&display=swap" rel="stylesheet">
+<!DOCTYPE html><html lang="ja"><head><meta charset="utf-8">
+<meta name="viewport" content="width=device-width,initial-scale=1">
+<title>KITA FORGE GYM｜制作サンプルLP</title>
+<meta name="description" content="架空のパーソナルジムを題材にした制作サンプルLPです。">
+<link rel="preconnect" href="https://fonts.googleapis.com">
+<link href="https://fonts.googleapis.com/css2?family=Anton&family=Noto+Sans+JP:wght@400;700;900&display=swap" rel="stylesheet">
 <style>
-*{box-sizing:border-box}html{scroll-behavior:smooth}body{margin:0;overflow-x:hidden;line-height:1.8}
-img{display:block;max-width:100%}button,input,select,textarea{font:inherit}a{color:inherit;text-decoration:none}
-.rv{opacity:0;transform:translateY(20px);transition:opacity .55s ease-out,transform .55s ease-out}.rv.in{opacity:1;transform:none}
-@media(prefers-reduced-motion:reduce){.rv{opacity:1;transform:none;transition:none}html{scroll-behavior:auto}}
-.samplebar{position:relative;z-index:80;text-align:center;padding:9px 16px;font-size:12.5px;letter-spacing:.06em}
-.pill{position:fixed;right:16px;bottom:84px;z-index:90;padding:10px 16px;border-radius:999px;font-size:13px;font-weight:700;box-shadow:0 8px 24px rgba(0,0,0,.18)}
-.dock{position:fixed;left:0;right:0;bottom:0;z-index:85;display:grid;grid-template-columns:1fr 1fr;gap:1px}
-.dock a{min-height:56px;display:flex;align-items:center;justify-content:center;font-weight:700;font-size:15px}
-.wrap{max-width:1120px;margin:0 auto;padding:0 24px}section{padding:96px 0}@media(max-width:640px){section{padding:64px 0}.wrap{padding:0 20px}}
-label{display:block;font-size:13px;font-weight:700;margin:18px 0 6px}input,select,textarea{width:100%;min-height:48px;padding:12px 14px;border:1px solid #cfc9bd;border-radius:6px;background:#fff;color:#1c1c1c}
-.btn{display:inline-flex;align-items:center;justify-content:center;min-height:52px;padding:14px 28px;border:0;border-radius:6px;font-weight:700;cursor:pointer}
-.chip{min-height:44px;padding:10px 18px;border-radius:999px;border:1px solid currentColor;background:transparent;cursor:pointer;font-weight:600}
-.chip[aria-pressed="true"]{background:var(--acc);border-color:var(--acc);color:#fff}
-.out{margin-top:20px;padding:20px;border:1px solid var(--line);border-radius:8px;background:var(--sub)}
-footer{padding:64px 0 120px;font-size:13px}
-.journey{padding:0;height:340svh;position:relative}
-.jsticky{position:sticky;top:0;height:100svh;overflow:hidden;background:#000}
-.jimg{position:absolute;inset:-6%;width:112%;height:112%;object-fit:cover;opacity:0;will-change:transform,opacity}
-.jshade{position:absolute;inset:0;background:linear-gradient(180deg,transparent 40%,rgba(0,0,0,.68));z-index:2}
-.jcap{position:absolute;left:0;right:0;bottom:0;z-index:3;color:#fff;max-width:1120px;margin:0 auto;padding:0 24px 84px;opacity:0;transform:translateY(28px);will-change:transform,opacity}
-.jcap h2{font-size:clamp(34px,6vw,64px);margin:10px 0}.jcap p{max-width:540px;margin:0}
-.jbar{position:absolute;left:24px;right:24px;bottom:36px;height:2px;background:rgba(255,255,255,.28);z-index:4}
-.jbar i{display:block;height:100%;width:0;background:#fff}
-@media(prefers-reduced-motion:reduce){.journey{height:auto}.jsticky{position:relative;height:auto}.jimg{position:relative;inset:0;width:100%;height:70svh;opacity:1!important;transform:none!important}.jcap{position:relative;opacity:1!important;transform:none!important;background:#111;padding:28px 24px}.jbar{display:none}}
-.hero>img{animation:kenburns 14s ease-out forwards;will-change:transform}
-@keyframes kenburns{from{transform:scale(1.16) translate(1.5%,1%)}to{transform:scale(1.02) translate(-1%,-1%)}}
-.hero-in>*{opacity:0;animation:rise .9s cubic-bezier(.2,.7,.2,1) forwards}
-.hero-in>*:nth-child(1){animation-delay:.15s}.hero-in>*:nth-child(2){animation-delay:.35s}
-.hero-in>*:nth-child(3){animation-delay:.6s}.hero-in>*:nth-child(4){animation-delay:.85s}.hero-in>*:nth-child(5){animation-delay:1.05s}
-@keyframes rise{from{opacity:0;transform:translateY(34px)}to{opacity:1;transform:none}}
-.scrollhint{position:absolute;left:50%;bottom:84px;z-index:3;transform:translateX(-50%);color:#fff;font-family:Inter;font-size:11px;letter-spacing:.34em;text-align:center;animation:hint 2.2s ease-in-out infinite}
-.scrollhint::after{content:"";display:block;width:1px;height:38px;background:#fff;margin:8px auto 0;opacity:.8}
-@keyframes hint{0%,100%{transform:translate(-50%,0);opacity:.65}50%{transform:translate(-50%,8px);opacity:1}}
-@media(prefers-reduced-motion:reduce){.hero>img,.hero-in>*,.scrollhint{animation:none;opacity:1}}
-.final{text-align:center}.final .yen{font-family:Inter;font-size:clamp(52px,10vw,96px);font-weight:800;line-height:1;color:var(--acc)}
-
-
-:root{--bg:#0E0E10;--sub:#18181B;--ink:#F4F4F5;--mut:#A1A1AA;--acc:#C75B39;--line:#27272A}
-body{background:var(--bg);color:var(--ink);font-family:"Noto Sans JP",sans-serif}
-.samplebar{background:#fff;color:#0E0E10}.pill{background:#fff;color:#0E0E10}
-.hero{position:relative;min-height:100svh;display:flex;align-items:flex-end;color:#fff}
-.hero>img{position:absolute;inset:0;width:100%;height:100%;object-fit:cover}
-.hero::after{content:"";position:absolute;inset:0;background:linear-gradient(180deg,rgba(0,0,0,.3),transparent 38%,rgba(0,0,0,.78))}
-.hero-in{position:relative;z-index:2;width:100%;max-width:1120px;margin:0 auto;padding:0 24px 110px}
-.kicker{font-family:Inter;letter-spacing:.34em;font-size:12px;font-weight:700;color:var(--acc)}
-h1{font-family:Inter,"Noto Sans JP",sans-serif;font-weight:800;font-size:clamp(48px,10vw,118px);line-height:1.02;letter-spacing:-.02em;margin:14px 0}
-.hero p{max-width:560px}.nums{display:flex;gap:40px;flex-wrap:wrap;border-top:1px solid rgba(255,255,255,.35);padding-top:20px;margin-top:28px}
-.nums b{font-family:Inter;font-size:38px;display:block;line-height:1}.nums span{font-size:12px;color:#d4d4d8}
-h2{font-size:clamp(30px,5vw,48px);line-height:1.25;letter-spacing:-.02em;margin:0 0 12px}.lead{color:var(--mut);max-width:640px}
-.chips{display:flex;gap:10px;flex-wrap:wrap;margin:32px 0;color:var(--ink)}
-.plans{display:grid;grid-template-columns:repeat(3,1fr);gap:16px}@media(max-width:820px){.plans{grid-template-columns:1fr}}
-.plan{border:1px solid var(--line);border-radius:8px;padding:28px;background:var(--sub)}
-.plan .big{font-family:Inter;font-size:34px;font-weight:800}.plan small{color:var(--mut)}
-.sim{border:1px solid var(--line);border-radius:8px;padding:28px;background:var(--sub)}
-input[type=range]{accent-color:var(--acc);padding:0;border:0;background:transparent}
-.total{font-family:Inter;font-size:44px;font-weight:800;color:var(--acc)}
-.btn{background:var(--acc);color:#fff}.dock a{background:#fff;color:#0E0E10}.dock a:last-child{background:var(--acc);color:#fff}
-.out{background:var(--sub)} input,select,textarea{background:#fff}
-</style></head><body>
-<div class="samplebar">制作サンプルです（架空のジム）｜料金・数値は見本です</div>
-<header class="hero"><img src="https://images.unsplash.com/photo-1534438327276-14e5300c3a48?w=1800&q=80&auto=format&fit=crop" alt="トレーニングジムの写真">
-<div class="hero-in"><p class="kicker">FORGE PERSONAL GYM</p>
-<h1>変わる理由を、<br>数字で見る。</h1>
-<p>目的に合わせたコース、総額の目安、体験の空きまで。このページで比べて、そのまま体験を申し込めます。</p>
-<a class="btn" href="#trial">体験を申し込む</a>
-<div class="nums"><div><b>60</b><span>分／1回</span></div><div><b>¥8,800</b><span>1回あたり目安〜</span></div><div><b>7:00–23:00</b><span>営業時間（見本）</span></div></div>
-</div><div class="scrollhint">SCROLL</div></header><section class="journey" aria-label="店内ツアー"><div class="jsticky"><img class="jimg" src="https://images.unsplash.com/photo-1534438327276-14e5300c3a48?w=1800&q=80&auto=format&fit=crop" alt="ジムに入る。" loading="lazy"><img class="jimg" src="https://images.unsplash.com/photo-1517836357463-d25dfeac3438?w=1800&q=80&auto=format&fit=crop" alt="器具の前に立つ。" loading="lazy"><img class="jimg" src="https://images.unsplash.com/photo-1574680096145-d05b474e2155?w=1800&q=80&auto=format&fit=crop" alt="トレーナーと始める。" loading="lazy"><div class="jshade"></div><div class="jcap"><p class="step">01 — ENTRANCE</p><h2>ジムに入る。</h2><p>設備の規模感を最初に見せて、通うイメージを持ってもらいます。</p></div><div class="jcap"><p class="step">02 — TRAINING FLOOR</p><h2>器具の前に立つ。</h2><p>フリーウェイトからマシンまで、使える環境を一続きで見せます。</p></div><div class="jcap"><p class="step">03 — WITH TRAINER</p><h2>トレーナーと始める。</h2><p>ここから下は、目的・総額・体験申込をそのまま触れる画面です。</p></div><div class="jbar"><i></i></div></div></section><main>
-<section><div class="wrap rv"><h2>目的を選ぶと、合うコースが出ます</h2>
-<p class="lead">結果を保証する表現は使わず、回数・期間・総額を先に提示します。</p>
-<div class="chips" role="group" aria-label="目的">
-<button class="chip" data-g="diet" aria-pressed="true">体重を落としたい</button>
-<button class="chip" data-g="muscle" aria-pressed="false">筋肉をつけたい</button>
-<button class="chip" data-g="habit" aria-pressed="false">運動習慣をつけたい</button></div>
-<div class="plans" id="plans"></div></div></section>
-<section style="background:var(--sub)"><div class="wrap rv"><h2>総額シミュレーター</h2>
-<p class="lead">週の回数と期間を動かすと、総額の目安がその場で変わります（入会金¥11,000込みの見本）。</p>
-<div class="sim"><label for="freq">週 <span id="freqv">2</span> 回</label>
-<input id="freq" type="range" min="1" max="3" step="1" value="2">
-<label for="months">期間 <span id="monthsv">2</span> か月</label>
-<input id="months" type="range" min="1" max="6" step="1" value="2">
-<p>総額の目安</p><div class="total" id="total"></div><p class="lead" id="per"></p></div></div></section>
-<section id="trial"><div class="wrap rv"><h2>体験を申し込む</h2>
-<p class="lead">希望日時を選ぶと確認内容がまとまります（デモのため送信されません）。</p>
-<form id="gform"><label for="gdate">希望日</label><input id="gdate" type="date" required>
-<label for="gtime">時間</label><select id="gtime"><option>10:00</option><option>14:00</option><option>19:00</option><option>20:30</option></select>
-<label for="gname">お名前</label><input id="gname" autocomplete="name" placeholder="例：山田">
-<p style="margin-top:24px"><button class="btn" type="submit">体験内容を確認する</button></p>
-<div class="out" id="gout" hidden></div></form></div></section>
-<section class="final"><div class="wrap rv"><p class="step">YOUR SHOP, THIS PAGE</p>
-<h2>このジムページ、<br>あなたの店用に作れます。</h2>
-<p class="yen">¥9,800〜</p><p class="lead" style="margin:16px auto 28px">お試し1ページ（修正1回まで）。写真と営業時間を送るだけで、メニュー・料金・空き・予約導線まで載せます。まずはDMで「サンプル」と送ってください。売り込みはしません。</p>
-<a class="btn" href="https://www.instagram.com/unikurasilabo/" target="_blank" rel="noopener">Instagram DMで相談する</a>
-</div></section></main>
-<footer><div class="wrap">FORGE（架空ジムの制作サンプル）｜実在のジム・申込ではありません。数値は見本です。<br>
-<a href="./">制作サンプル一覧へ戻る</a>｜<a href="mailto:uniclipslab@gmail.com?subject=%E5%88%B6%E4%BD%9C%E3%81%AE%E7%9B%B8%E8%AB%87">自分のジム用に相談する</a></div></footer>
-<a class="pill" href="./">制作サンプルです｜相談する →</a>
-<nav class="dock"><a href="#trial">体験を申し込む</a><a href="https://www.instagram.com/unikurasilabo/" target="_blank" rel="noopener">DMで相談する</a></nav>
-<script>
-const io=new IntersectionObserver(es=>es.forEach(e=>{if(e.isIntersecting){e.target.classList.add('in');io.unobserve(e.target)}}),{threshold:.12});
-document.querySelectorAll('.rv').forEach(el=>io.observe(el));
-(function(){const j=document.querySelector('.journey');if(!j)return;const imgs=[...j.querySelectorAll('.jimg')],caps=[...j.querySelectorAll('.jcap')],bar=j.querySelector('.jbar i');
-const clamp=(v,a,b)=>Math.max(a,Math.min(b,v));let tick=false;
-function upd(){tick=false;const r=j.getBoundingClientRect(),total=j.offsetHeight-innerHeight;
-const pr=clamp(-r.top/total,0,1),seg=pr*(imgs.length-1);
-imgs.forEach((im,i)=>{const d=seg-i,ad=Math.abs(d);
-im.style.opacity=clamp(1-ad,0,1);
-const scale=1.14-0.14*clamp(1-ad,0,1)+0.05*clamp(d,0,1);
-const x=d*46,y=d*-22;im.style.transform=`translate(${x}px,${y}px) scale(${scale})`;});
-caps.forEach((c,i)=>{const d=Math.abs(seg-i),o=clamp(1-d*1.6,0,1);c.style.opacity=o;c.style.transform=`translateY(${(1-o)*28}px)`;});
-if(bar)bar.style.width=(pr*100)+'%';
+/* 余白:8/16/24/32/48/64/96。同グループ8px、別グループ32px。文字:13/15/17/24/40/80/140、行間1.6 */
+*{box-sizing:border-box}html{scroll-behavior:smooth}
+body{margin:0;background:#0E0E0E;color:#F4F4F0;font-family:"Noto Sans JP",sans-serif;font-size:15px;line-height:1.7;overflow-x:hidden}
+img{display:block;width:100%;height:100%;object-fit:cover}
+a{color:inherit;text-decoration:none}button{font:inherit;cursor:pointer}
+.anton{font-family:Anton,sans-serif;letter-spacing:.02em}
+.notice{background:#C6F135;color:#0E0E0E;text-align:center;font-size:13px;font-weight:900;letter-spacing:.2em;padding:8px 16px}
+/* --- ヒーロー：巨大タイポ＋マーキー --- */
+.hero{position:relative;min-height:100svh;overflow:hidden;display:flex;flex-direction:column;justify-content:flex-end}
+.hero-bg{position:absolute;inset:0}
+.hero-bg img{filter:grayscale(.55) contrast(1.15) brightness(.62);animation:herodrift 16s ease-in-out infinite alternate}
+@keyframes herodrift{from{transform:scale(1.14) translateX(0)}to{transform:scale(1.14) translateX(-3%)}}
+.hero-slash{position:absolute;top:-10%;right:12%;width:64px;height:130%;background:#C6F135;transform:rotate(18deg);mix-blend-mode:screen;opacity:.9;animation:slash 5s ease-in-out infinite alternate}
+@keyframes slash{from{transform:rotate(18deg) translateX(0)}to{transform:rotate(18deg) translateX(-32px)}}
+.hero-in{position:relative;z-index:2;padding:96px 32px 32px}
+.hero .kicker{font-weight:900;letter-spacing:.32em;font-size:13px;color:#C6F135}
+.hero h1{margin:8px 0 0;font-family:Anton,sans-serif;font-size:clamp(80px,17vw,220px);line-height:.92;text-transform:uppercase}
+.hero h1 .line{display:block;overflow:hidden}
+.hero h1 .line>span{display:block;animation:maskup .9s cubic-bezier(.215,.61,.355,1) both}
+.hero h1 .line:nth-child(2)>span{animation-delay:.12s}
+.hero h1 .line:nth-child(3)>span{animation-delay:.24s}
+@keyframes maskup{from{transform:translateY(110%)}to{transform:none}}
+.hero h1 .out{color:transparent;-webkit-text-stroke:2px #F4F4F0}
+.hero h1 .lime{color:#C6F135}
+.hero-sub{display:flex;flex-wrap:wrap;gap:8px 32px;align-items:center;margin-top:24px;font-weight:700}
+.hero-sub .price{font-family:Anton,sans-serif;font-size:40px;color:#C6F135;line-height:1}
+.marquee{position:relative;z-index:2;background:#C6F135;color:#0E0E0E;overflow:hidden;margin-bottom:32px}
+.marquee-track{display:flex;gap:32px;width:max-content;padding:8px 0;font-family:Anton,sans-serif;font-size:24px;text-transform:uppercase;animation:run 14s linear infinite}
+@keyframes run{to{transform:translateX(-50%)}}
+/* --- 店の中を進む：スライス帯 --- */
+.journey{position:relative;height:320vh;background:#0E0E0E}
+.stage{position:sticky;top:0;height:100svh;overflow:hidden}
+.slices{position:absolute;inset:0;display:grid;grid-template-rows:repeat(5,1fr)}
+.slice{position:relative;overflow:hidden}
+.slice .layer{position:absolute;left:-22%;right:-22%;height:500%;will-change:transform}
+.slice img{filter:contrast(1.1) brightness(.78)}
+.jword{position:absolute;left:32px;bottom:64px;z-index:5}
+.jword .no{font-weight:900;letter-spacing:.32em;font-size:13px;color:#C6F135}
+.jword h2{margin:8px 0;font-family:Anton,sans-serif;font-size:clamp(40px,9vw,96px);line-height:1;text-transform:uppercase}
+.jword p{margin:0;font-weight:700;max-width:26em}
+.jbar{position:absolute;right:32px;top:96px;width:8px;height:40svh;background:#F4F4F033;z-index:5}
+.jbar i{display:block;width:100%;height:0;background:#C6F135}
+/* --- コース：斜めカード --- */
+.courses{padding:96px 32px;max-width:1120px;margin:0 auto}
+.sec-head{display:grid;gap:8px;margin-bottom:32px}
+.sec-head .en{font-family:Anton,sans-serif;font-size:17px;letter-spacing:.24em;color:#C6F135;text-transform:uppercase}
+.sec-head h2{margin:0;font-size:clamp(24px,4.5vw,40px);font-weight:900;line-height:1.4}
+.cards{display:grid;grid-template-columns:repeat(auto-fit,minmax(260px,1fr));gap:16px}
+.card{position:relative;background:#F4F4F0;color:#0E0E0E;padding:32px;clip-path:polygon(0 0,100% 0,100% calc(100% - 32px),calc(100% - 32px) 100%,0 100%);transition:transform .45s cubic-bezier(.215,.61,.355,1)}
+.card:hover{transform:translateY(-8px)}
+.card.hot{background:#C6F135}
+.card .tag{font-weight:900;font-size:13px;letter-spacing:.2em}
+.card h3{margin:8px 0;font-size:24px;font-weight:900;line-height:1.4}
+.card .yen{font-family:Anton,sans-serif;font-size:40px;line-height:1.1}
+.card p{margin:8px 0 0}
+.card ul{margin:16px 0 0;padding:0;list-style:none;display:grid;gap:8px;font-weight:700;font-size:13px}
+.card li::before{content:"▸ ";color:#7a9a12}
+.card.hot li::before{color:#0E0E0E}
+/* --- シミュレーター --- */
+.sim{background:#F4F4F0;color:#0E0E0E;padding:96px 32px;clip-path:polygon(0 32px,100% 0,100% 100%,0 100%)}
+.sim-in{max-width:1120px;margin:0 auto;display:grid;grid-template-columns:1fr 1fr;gap:64px;align-items:center}
+.sim .sec-head .en{color:#7a9a12}
+.ctrl{display:grid;gap:32px}
+.ctrl label{display:grid;gap:8px;font-weight:900}
+.ctrl label output{font-family:Anton,sans-serif;font-size:24px}
+input[type=range]{width:100%;accent-color:#0E0E0E;height:32px}
+.total{border:4px solid #0E0E0E;padding:32px;background:#fff}
+.total .cap{font-weight:900;letter-spacing:.2em;font-size:13px}
+.total .amt{font-family:Anton,sans-serif;font-size:clamp(40px,7vw,80px);line-height:1.1}
+.total p{margin:8px 0 0;font-weight:700}
+/* --- 体験申込 --- */
+.trial{padding:96px 32px;max-width:1120px;margin:0 auto;display:grid;grid-template-columns:1fr 1fr;gap:64px}
+form{display:grid;gap:8px}
+label{font-size:13px;font-weight:900;letter-spacing:.16em}
+input[type=text],select{padding:16px;border:2px solid #F4F4F055;background:#161616;color:#F4F4F0;font:inherit;width:100%;border-radius:0}
+.submit{position:relative;overflow:hidden;isolation:isolate;margin-top:24px;background:#C6F135;color:#0E0E0E;border:0;padding:16px 32px;font-weight:900;font-size:17px;clip-path:polygon(0 0,100% 0,calc(100% - 16px) 100%,0 100%);transition:color .5s}
+.submit::before{content:"";position:absolute;left:-15%;right:-15%;bottom:-265%;height:260%;background:#0E0E0E;border-radius:44% 56% 0 0/100% 100% 0 0;transition:transform .65s cubic-bezier(.215,.61,.355,1);z-index:-1}
+.submit:hover{color:#C6F135}.submit:hover::before{transform:translateY(-62%)}
+.toast{margin-top:16px;color:#C6F135;font-weight:900;min-height:1.7em}
+.trial-photo{clip-path:polygon(32px 0,100% 0,100% 100%,0 100%,0 32px);min-height:320px}
+.trial-photo img{filter:grayscale(.3) contrast(1.12)}
+/* --- CTA --- */
+.cta{padding:96px 32px;background:#C6F135;color:#0E0E0E;clip-path:polygon(0 32px,100% 0,100% calc(100% - 32px),0 100%)}
+.cta-in{max-width:1120px;margin:0 auto;display:grid;gap:8px}
+.cta .big{font-family:Anton,sans-serif;font-size:clamp(40px,8vw,96px);line-height:1;text-transform:uppercase}
+.cta p{margin:0;font-weight:700;max-width:38em}
+.dm{display:inline-block;margin-top:24px;background:#0E0E0E;color:#C6F135;padding:16px 32px;font-weight:900;clip-path:polygon(0 0,100% 0,calc(100% - 16px) 100%,0 100%);transition:transform .45s cubic-bezier(.215,.61,.355,1)}
+.dm:hover{transform:translateX(8px)}
+@media(min-width:821px){
+ .courses{height:240vh;max-width:none;padding:0}
+ .courses-pin{position:sticky;top:0;height:100svh;overflow:hidden;padding:96px 32px;display:flex;flex-direction:column;justify-content:center}
+ .cards{display:flex;width:max-content;gap:16px;will-change:transform}
+ .card{width:380px;flex:none;min-height:420px}
 }
-addEventListener('scroll',()=>{if(!tick){tick=true;requestAnimationFrame(upd)}},{passive:true});
-addEventListener('resize',upd);upd();})();
+.cursor{position:fixed;left:0;top:0;width:14px;height:14px;background:#C6F135;pointer-events:none;z-index:99;transform:translate(-50%,-50%);opacity:0;transition:opacity .3s}
+@media(pointer:fine){.cursor.on{opacity:.95}}
+@media(max-width:820px){.hero-slash{width:32px;right:6%}.hero .kicker{letter-spacing:.18em;font-size:12px}}
+footer{padding:64px 32px 32px;font-size:13px;color:#F4F4F099;text-align:center}
+@media(max-width:820px){
+ .hero-in{padding:64px 24px 24px}
+ .jword{left:24px;bottom:48px}.jbar{right:16px}
+ .courses,.trial{padding:64px 24px}
+ .sim{padding:96px 24px 64px}
+ .sim-in,.trial{grid-template-columns:1fr;gap:32px}
+ .cta{padding:96px 24px}
+}
+@media(prefers-reduced-motion:reduce){*{animation:none!important;transition:none!important}html{scroll-behavior:auto}}
+</style></head><body>
+<div class="notice">制作サンプルLP｜架空の店舗です</div>
+<header class="hero">
+ <div class="hero-bg"><img src="https://images.unsplash.com/photo-1534438327276-14e5300c3a48?w=1600&q=80&auto=format&fit=crop" alt="トレーニングフロア"></div>
+ <div class="hero-slash" aria-hidden="true"></div>
+ <div class="hero-in">
+  <div class="kicker">KITA FORGE GYM（架空）／パーソナル専門</div>
+  <h1><span class="line"><span>Forge</span></span><span class="line"><span class="out">Your</span></span><span class="line"><span class="lime">Body.</span></span></h1>
+  <div class="hero-sub">
+   <span class="price">¥19,800〜</span>
+   <span>月4回コース／入会金0円キャンペーン中（サンプル表示）</span>
+  </div>
+ </div>
+ <div class="marquee" aria-hidden="true"><div class="marquee-track" id="mq"></div></div>
+</header>
 
-const P={diet:[["集中 16回","週2回×2か月・食事の記録確認つき","¥140,800"],["標準 24回","週2回×3か月","¥211,200"],["月額 8回","週2回・継続向け","¥70,400／月"]],
-muscle:[["増量 24回","週2回×3か月・重量の記録管理","¥211,200"],["集中 36回","週3回×3か月","¥316,800"],["月額 12回","週3回・継続向け","¥105,600／月"]],
-habit:[["入門 8回","週1回×2か月","¥70,400"],["標準 16回","週2回×2か月","¥140,800"],["月額 4回","週1回・継続向け","¥35,200／月"]]};
-const plans=document.getElementById('plans');
-function show(k){plans.innerHTML=P[k].map(p=>`<div class="plan"><b>${p[0]}</b><p><small>${p[1]}</small></p><div class="big">${p[2]}</div><small>税込の見本</small></div>`).join('')}
-document.querySelectorAll('[data-g]').forEach(b=>b.onclick=()=>{document.querySelectorAll('[data-g]').forEach(x=>x.setAttribute('aria-pressed',x===b));show(b.dataset.g)});show('diet');
-function calc(){const f=+freq.value,m=+months.value;freqv.textContent=f;monthsv.textContent=m;
-const sessions=f*4*m,total=11000+sessions*8800;
-document.getElementById('total').textContent='¥'+total.toLocaleString();
-document.getElementById('per').textContent=`全${sessions}回・1回あたり ¥8,800（入会金¥11,000込み）`;}
-freq.oninput=months.oninput=calc;calc();
-document.getElementById('gdate').min=new Date().toISOString().slice(0,10);
-document.getElementById('gform').onsubmit=e=>{e.preventDefault();const o=document.getElementById('gout');o.hidden=false;
-o.innerHTML=`<b>体験内容（デモ）</b><br>${gdate.value} ${gtime.value}${gname.value?'／'+gname.value+'様':''}<br><small>実際のジム版では、この内容がジムへ届く形に接続します。</small>`;
-o.scrollIntoView({behavior:'smooth',block:'center'})};
-</script></body></html>
+<section class="journey" id="journey"><div class="stage">
+ <div class="slices" id="slices"></div>
+ <div class="jbar"><i id="jfill"></i></div>
+ <div class="jword" data-word><div class="no">01 / ENTRANCE</div><h2>Enter</h2><p>扉を開けたら、もう言い訳は置いていく。</p></div>
+ <div class="jword" data-word><div class="no">02 / FLOOR</div><h2>Lift</h2><p>マンツーマンでフォームを固める。重量は、そのあと。</p></div>
+ <div class="jword" data-word><div class="no">03 / RESULT</div><h2>Change</h2><p>数字で残すから、変化が見える。次の一歩も決まる。</p></div>
+</div></section>
+
+<section class="courses" id="courses"><div class="courses-pin">
+ <div class="sec-head"><div class="en">Courses</div><h2>目的で選ぶ、3つのコース</h2></div>
+ <div class="cards" id="cards">
+  <article class="card"><div class="tag">まず始める</div><h3>ライト 月4回</h3><div class="yen">¥19,800</div><p>週1回、習慣づくりから。</p>
+   <ul><li>60分×月4回</li><li>食事アドバイス</li><li>自主トレメニュー</li></ul></article>
+  <article class="card hot"><div class="tag">一番人気</div><h3>スタンダード 月8回</h3><div class="yen">¥34,800</div><p>週2回、見た目を変える本命。</p>
+   <ul><li>60分×月8回</li><li>食事管理つき</li><li>体組成チェック月1回</li></ul></article>
+  <article class="card"><div class="tag">短期集中</div><h3>集中 2ヶ月</h3><div class="yen">¥98,000</div><p>期限がある人のための設計。</p>
+   <ul><li>60分×全16回</li><li>毎日の食事チェック</li><li>卒業後メニュー付き</li></ul></article>
+ </div>
+</div></section>
+
+<section class="sim"><div class="sim-in">
+ <div>
+  <div class="sec-head"><div class="en">Simulator</div><h2>総額を、先に知る</h2></div>
+  <div class="ctrl">
+   <label>月の回数 <output id="oTimes">8回</output>
+    <input type="range" id="rTimes" min="4" max="12" step="4" value="8"></label>
+   <label>続ける期間 <output id="oMonths">3ヶ月</output>
+    <input type="range" id="rMonths" min="1" max="6" step="1" value="3"></label>
+  </div>
+ </div>
+ <div class="total">
+  <div class="cap">TOTAL（サンプル計算）</div>
+  <div class="amt" id="amt">¥0</div>
+  <p id="amtNote"></p>
+ </div>
+</div></section>
+
+<section class="trial">
+ <div>
+  <div class="sec-head"><div class="en">Trial</div><h2>体験トレーニング申込</h2></div>
+  <form id="tform">
+   <label>お名前<input type="text" required name="name" placeholder="例）山田 太郎"></label>
+   <label>希望コース<select name="course"><option>ライト 月4回</option><option selected>スタンダード 月8回</option><option>集中 2ヶ月</option><option>まだ決めていない</option></select></label>
+   <button class="submit" type="submit">体験を申し込む（デモ）</button>
+   <div class="toast" id="toast" role="status"></div>
+  </form>
+ </div>
+ <div class="trial-photo"><img src="https://images.unsplash.com/photo-1571019613454-1cb2f99b2d8b?w=1600&q=80&auto=format&fit=crop" alt="トレーナーとトレーニング"></div>
+</section>
+
+<section class="cta"><div class="cta-in">
+ <div class="big">LP ¥9,800〜</div>
+ <p>お試し1ページ（修正1回）／月額管理 ¥4,980〜。コース・料金・体験申込を、スマホ1ページにまとめます。</p>
+ <div><a class="dm" href="https://www.instagram.com/unikurasilabo/" target="_blank" rel="noopener">Instagram DMで「サンプル」と送る</a></div>
+</div></section>
+<footer>KITA FORGE GYM（架空）｜制作サンプルLP｜写真はフリー素材、実店舗版では店舗の実写に差し替えます</footer>
+<script>
+// マーキー
+(function(){
+ const words='NO EXCUSES ✦ TRAIN HARD ✦ FORGE YOUR BODY ✦ KITA FORGE GYM ✦ ';
+ document.getElementById('mq').innerHTML='<span>'+words.repeat(3)+'</span><span>'+words.repeat(3)+'</span>';
+})();
+// スライス帯：5本の帯が互い違いにずれながら場面が入れ替わる
+(function(){
+ const imgs=['https://images.unsplash.com/photo-1571902943202-507ec2618e8f?w=1600&q=80&auto=format&fit=crop','https://images.unsplash.com/photo-1517836357463-d25dfeac3438?w=1600&q=80&auto=format&fit=crop','https://images.unsplash.com/photo-1605296867304-46d5465a13f1?w=1600&q=80&auto=format&fit=crop'];
+ const slices=document.getElementById('slices'),words=[...document.querySelectorAll('[data-word]')],
+       fill=document.getElementById('jfill'),j=document.getElementById('journey');
+ const layers=[];
+ for(let r=0;r<5;r++){
+   const row=document.createElement('div');row.className='slice';
+   imgs.forEach((src,i)=>{
+     const layer=document.createElement('div');layer.className='layer';
+     layer.style.top=(-r*100)+'%';
+     layer.innerHTML='<img src="'+src+'" alt="">';
+     layer.dataset.scene=i;row.appendChild(layer);layers.push({el:layer,row:r,scene:i});
+   });
+   slices.appendChild(row);
+ }
+ const clamp=(v,a,b)=>Math.max(a,Math.min(b,v));let tick=false;
+ function upd(){
+   tick=false;
+   const r=j.getBoundingClientRect(),total=j.offsetHeight-innerHeight;
+   const pr=clamp(-r.top/total,0,1),seg=pr*(imgs.length-1);
+   fill.style.height=(pr*100)+'%';
+   layers.forEach(L=>{
+     const d=seg-L.scene; // 0で定位置
+     const dir=(L.row%2===0)?1:-1;
+     const x=d*dir*58; // 帯ごとに逆方向へ滑り出る
+     const skew=clamp(d,-1,1)*dir*-7;
+     L.el.style.transform='translateX('+x+'%) skewX('+skew+'deg)';
+     L.el.style.zIndex=10-Math.round(Math.abs(d)*3);
+     L.el.style.visibility=Math.abs(d)>1.05?'hidden':'visible';
+   });
+   words.forEach((w,i)=>{
+     const d=seg-i,o=clamp(1-Math.abs(d)*1.8,0,1);
+     w.style.opacity=o;
+     w.style.transform='translateX('+(-d*72)+'px) skewX('+(-d*6)+'deg)';
+   });
+ }
+ addEventListener('scroll',()=>{if(!tick){tick=true;requestAnimationFrame(upd)}},{passive:true});
+ addEventListener('resize',upd);upd();
+})();
+// シミュレーター
+(function(){
+ const price={4:19800,8:34800,12:46800};
+ const rt=document.getElementById('rTimes'),rm=document.getElementById('rMonths'),
+       ot=document.getElementById('oTimes'),om=document.getElementById('oMonths'),
+       amt=document.getElementById('amt'),note=document.getElementById('amtNote');
+ let shown=0,raf=null;
+ function calc(){
+   const t=+rt.value,m=+rm.value,target=price[t]*m;
+   ot.textContent=t+'回';om.textContent=m+'ヶ月';
+   note.textContent='月'+t+'回 × '+m+'ヶ月（入会金0円・サンプル表示）';
+   cancelAnimationFrame(raf);
+   const from=shown,start=performance.now();
+   (function step(now){
+     const p=Math.min(1,(now-start)/560),e=1-Math.pow(1-p,3);
+     shown=Math.round(from+(target-from)*e);
+     amt.textContent='¥'+shown.toLocaleString('ja-JP');
+     if(p<1)raf=requestAnimationFrame(step);
+   })(start);
+ }
+ rt.oninput=calc;rm.oninput=calc;calc();
+})();
+document.getElementById('tform').onsubmit=e=>{
+ e.preventDefault();
+ document.getElementById('toast').textContent='デモ表示：体験申込を受け付けました（実際には送信されません）';
+};
+addEventListener('scroll',function(){var y=scrollY;if(y<innerHeight){document.querySelector('.hero-bg').style.transform='translateY('+(y*0.16)+'px)';}},{passive:true});
+// 横スクロールpin（デスクトップのみ、スマホは縦積みで軽く）
+(function(){if(innerWidth<=820)return;var sec=document.getElementById('courses'),cards=document.getElementById('cards');
+function upd(){var r=sec.getBoundingClientRect(),total=sec.offsetHeight-innerHeight;
+var p=Math.min(1,Math.max(0,-r.top/total));
+var max=Math.max(0,cards.scrollWidth-innerWidth+64);
+cards.style.transform='translateX('+(-p*max)+'px)';}
+addEventListener('scroll',function(){requestAnimationFrame(upd)},{passive:true});addEventListener('resize',upd);upd();})();
+// カーソル（ライムの四角）
+(function(){if(!matchMedia('(pointer:fine)').matches)return;var c=document.createElement('div');c.className='cursor';document.body.appendChild(c);
+addEventListener('mousemove',function(e){c.classList.add('on');c.style.left=e.clientX+'px';c.style.top=e.clientY+'px';});})();
+</script><script src="https://cdn.jsdelivr.net/npm/gsap@3.12.5/dist/gsap.min.js"></script><script src="https://cdn.jsdelivr.net/npm/lenis@1.1.18/dist/lenis.min.js"></script><script>(function(){if(innerWidth>820&&window.Lenis&&!matchMedia('(prefers-reduced-motion: reduce)').matches){var lenis=new Lenis({duration:1.2,easing:function(t){return 1-Math.pow(1-t,4)},smoothWheel:true});if(window.gsap){lenis.on('scroll',function(){});gsap.ticker.add(function(time){lenis.raf(time*1000)});gsap.ticker.lagSmoothing(0);}else{function raf(t){lenis.raf(t);requestAnimationFrame(raf)}requestAnimationFrame(raf);}}})();</script></body></html>
