@@ -125,48 +125,95 @@ a,button{transition:none!important}
 .heroimg::after{content:"(K)";position:absolute;right:.04em;bottom:-.14em;font-family:var(--mono);font-size:clamp(110px,17vw,260px);line-height:1;color:#fff;mix-blend-mode:difference;pointer-events:none}
 .heroimg figcaption{background:#000;color:#fff;font-size:12px;padding:10px 14px;z-index:2}
 @media(max-width:760px){.l1,.l2{font-size:6.3vw}.l3{font-size:6.6vw}.heroimg{height:46vh}}
-</style></head><body><div id="opening" role="button" aria-label="オープニングをスキップ"><div class="o-big">KOGANE</div><div class="o-sub">黄金 税務 相談室</div><div class="o-meta">MONTHLY NUMBERS — CLEAR DECISIONS</div><div class="o-skip">TAP TO SKIP</div></div><script>document.getElementById("opening").addEventListener("click",function(){this.classList.add("gone")});setTimeout(function(){var o=document.getElementById("opening");if(o)o.classList.add("gone")},1150);</script>
+</style><style id="anti-ai-b-20261223">
+/* B班: 平均点を崩す — 英字ラベル廃止/実情報/余白の偏り/一律フェードなし */
+body{background:#f7f5f0}
+img{filter:sepia(.18) contrast(1.03) saturate(.92)}
+nav a{font-family:inherit;font-size:13px;letter-spacing:.06em;text-transform:none}
+nav a.navcta{background:#000;color:#fff;justify-content:center;font-weight:700}
+.sig{text-align:left;letter-spacing:.14em;font-size:12px;margin-bottom:20px}
+.line{justify-content:flex-start;gap:.35em}
+.l1{font-size:clamp(36px,6.4vw,92px)}
+.l2{font-size:clamp(32px,6.6vw,96px);margin-left:.9em}
+.l3{font-size:clamp(26px,4.2vw,58px);margin-top:.5em;letter-spacing:.12em}
+.herolead{max-width:620px;line-height:2.05;font-size:15.5px;margin:30px 0 0 6vw}
+.herocta{display:flex;gap:22px;align-items:center;flex-wrap:wrap;margin:26px 0 6px 6vw}
+.hero-btn{width:auto;min-width:280px;margin:0}
+.herocta-note{font-size:12.5px;line-height:1.8;color:#444}
+.news{display:flex;gap:14px 34px;flex-wrap:wrap;align-items:baseline;border-top:2px solid #000;border-bottom:1px solid #000;padding:14px 2px;margin:38px 0 4px;font-size:13px;line-height:1.8}
+.news-tag{background:#000;color:#fff;padding:2px 10px;font-size:11px;letter-spacing:.2em}
+.news time{font-family:var(--mono);font-size:12px;margin-right:8px}
+.meta{grid-template-columns:1.7fr 1fr 1fr 1.25fr 1.25fr .8fr}
+.meta div{font-family:inherit;text-transform:none;letter-spacing:.04em;font-size:12px}
+.meta b{font-size:16px;margin-top:2px}
+.heroimg{height:clamp(300px,50vh,540px);margin-left:8vw}
+.heroimg::after{content:"";display:none}
+.heroimg figcaption{background:#f7f5f0;color:#000;border:1px solid #000}
+section{padding:clamp(48px,7vh,84px) 0 8px}
+section:nth-of-type(2){padding-top:clamp(90px,13vh,150px)}
+section:nth-of-type(4){padding-top:clamp(40px,6vh,64px)}
+.kicker{font-family:inherit;letter-spacing:.14em;font-size:12.5px}
+h2{font-size:clamp(30px,4.6vw,60px)}
+.lead{margin-left:4vw}
+.rows{margin-left:3vw}
+.row{padding:18px 4px}
+.row:nth-child(2){padding:30px 4px 18px}
+.row:nth-child(4){padding:18px 4px 34px}
+.row .cat,.row .scope{font-family:inherit;text-transform:none;letter-spacing:.04em;font-size:12.5px}
+.note{text-transform:none;font-family:inherit;font-size:12.5px;max-width:760px}
+.flow div:nth-child(2){padding-top:44px}
+.flow div:nth-child(4){padding-top:12px}
+footer .big{justify-content:flex-start;gap:.4em}
+@media(max-width:760px){
+ .l1{font-size:9.5vw}.l2{font-size:9.8vw;margin-left:.4em}.l3{font-size:7vw}
+ .herolead,.herocta{margin-left:0}.hero-btn{min-width:0;width:100%}
+ .meta{grid-template-columns:1fr 1fr}.heroimg{margin-left:0}
+ .lead,.rows{margin-left:0}
+}
+</style></head><body><div id="opening" role="button" aria-label="オープニングをスキップ"><div class="o-big">KOGANE</div><div class="o-sub">黄金 税務 相談室</div><div class="o-meta">平日 9:30–17:30 ／ 初回60分無料</div><div class="o-skip">TAP TO SKIP</div></div><script>document.getElementById("opening").addEventListener("click",function(){this.classList.add("gone")});setTimeout(function(){var o=document.getElementById("opening");if(o)o.classList.add("gone")},1150);</script>
 <div class="samplebar"><span>● SAMPLE — 架空見本</span><span>実在の事務所・資格者ではありません</span><span>( K—TAX )</span></div>
 <header><nav aria-label="主要">
-<a href="#top"><span class="dot"></span>Home</a><a href="#cases" data-decode>Cases</a><a href="#scope" data-decode>Scope</a><a href="#price" data-decode>Price</a><a href="#flow" data-decode>Flow</a><a href="#contact" data-decode>Contact ↗</a>
+<a href="#top"><span class="dot"></span>黄金税務相談室</a><a href="#cases">相談例</a><a href="#scope">対応範囲</a><a href="#price">顧問料</a><a href="#flow">流れ・質問</a><a class="navcta" href="#contact">初回相談 ↗</a>
 </nav></header>
 <main id="top">
 <div class="hero">
-<p class="sig" data-decode>( KOGANE — TAX &amp; ADVISORY )</p>
-<h1 aria-label="毎月の数字を整え、経営の判断を支える税務相談室">
-<span class="line l1"><span class="bdot" aria-hidden="true"></span><span>毎月の</span><span>数字を</span><span class="grot">Close</span><span>に、</span></span>
-<span class="line l2"><span>経営の</span><span>判断を</span><span class="grot">Support</span><span>する。</span></span>
-<span class="line l3"><span>黄金</span><span>税務</span><span>相談室</span><span>。</span></span>
+<p class="sig">福岡市中央区・架空の事務所見本　／　平日 9:30–17:30 受付</p>
+<h1 aria-label="月末の残高を、翌月10日までに見える化する黄金税務相談室">
+<span class="line l1"><span>月末の残高を、</span></span>
+<span class="line l2"><span>翌月10日までに</span><span class="grot">見える化。</span></span>
+<span class="line l3"><span>黄金税務相談室</span><span class="bdot" aria-hidden="true"></span></span>
 </h1>
-<div class="spaced" aria-hidden="true"><i>Monthly</i><i>Numbers,</i><i>Clear</i><i>Decisions,</i><i>Steady</i><i>Growth.</i></div>
+<p class="herolead">領収書の山を前に「今月いくら残るのか」が分からない、という相談から始まる事務所です。試算表は翌月10日まで、資金繰り表は3か月先まで。数字が遅れる理由を、まず一緒に潰します。</p>
+<p class="herocta"><a class="btn hero-btn" href="#contact"><span>初回60分・無料で相談する</span><span>↗</span></a><span class="herocta-note">顧問料 ¥22,000〜／月（税別・見本）<br>しつこい営業はしません</span></p>
+<div class="news" aria-label="お知らせ"><span class="news-tag">お知らせ</span><span><time>2026.12.20</time> 年末年始は12月29日〜1月4日まで休業します</span><span><time>2026.12.01</time> 確定申告の相談受付は1月15日から。枠は先着順です</span></div>
 <div class="meta">
-<div><span data-decode>JST — Fukuoka</span><b id="clock">--:--:--</b></div>
-<div>Area<b>福岡・北九州</b></div>
-<div>First Session<b>初回60分 無料</b></div>
-<div>Monthly<b>顧問料 ¥22,000〜</b></div>
-<div>Reply<b>2営業日以内 目安</b></div>
-<div>Format<b>来所 / オンライン</b></div>
+<div>所在地（架空）<b>福岡市中央区・薬院駅から徒歩4分</b></div>
+<div>受付時間<b>平日 9:30–17:30</b></div>
+<div>初回相談<b>60分 無料</b></div>
+<div>顧問料<b>¥22,000〜／月（税別）</b></div>
+<div>決算料の目安<b>顧問料の5か月分〜</b></div>
+<div>返信<b>2営業日以内</b></div>
 </div>
-<figure class="heroimg"><img id="heroImg" src="https://images.unsplash.com/photo-1554224155-6726b3ff858f?auto=format&fit=crop&w=1800&q=80" alt="机の上で帳簿と電卓を確認する様子"><figcaption data-decode>FIG.01 — MONTHLY CLOSE</figcaption></figure>
+<figure class="heroimg"><img id="heroImg" src="https://images.unsplash.com/photo-1554224155-6726b3ff858f?auto=format&fit=crop&w=1800&q=80" alt="机の上で帳簿と電卓を確認する様子"><figcaption>月次資料の確認（写真はイメージです）</figcaption></figure>
 </div>
 
 <section id="cases" class="reveal">
-<div class="kicker"><span data-decode>01 — Consultation Index</span><span>相談例（架空）</span></div>
-<h2>相談は、<span class="grot">One Row</span> ずつ。<br>格子に、しない。</h2>
+<div class="kicker"><span>01 — 相談例</span><span>すべて架空の事例です</span></div>
+<h2>よくある相談を、<br>5つだけ挙げます。</h2>
 <p class="lead">下記は実績ではなく、相談の入口を想像しやすくするための架空の相談例です。業種・規模・悩みの組み合わせは見本用に作成したもので、特定の顧問先を示すものではありません。</p>
 <div class="rows" id="rows">
-<a class="row" href="#contact" data-img="https://images.unsplash.com/photo-1556740738-b6a63e27c4df?auto=format&fit=crop&w=700&q=80"><span class="no">K — 1</span><span class="name">飲食店の月次を、翌月10日までに</span><span class="cat">Restaurant</span><span class="scope">月次確認 / 資金繰り表</span><span class="arr">↗</span></a>
-<a class="row" href="#contact" data-img="https://images.unsplash.com/photo-1504307651254-35680f356dfd?auto=format&fit=crop&w=700&q=80"><span class="no">K — 2</span><span class="name">建設業の工事別原価が見えない</span><span class="cat">Construction</span><span class="scope">原価管理 / 見積の見直し</span><span class="arr">↗</span></a>
-<a class="row" href="#contact" data-img="https://images.unsplash.com/photo-1454165804606-c3d57bc86b40?auto=format&fit=crop&w=700&q=80"><span class="no">K — 3</span><span class="name">開業1年目、申告までの段取り</span><span class="cat">Startup</span><span class="scope">開業届まわり / 記帳設計</span><span class="arr">↗</span></a>
-<a class="row" href="#contact" data-img="https://images.unsplash.com/photo-1556742049-0cfed4f6a45d?auto=format&fit=crop&w=700&q=80"><span class="no">K — 4</span><span class="name">EC売上の入金と帳簿が合わない</span><span class="cat">E-Commerce</span><span class="scope">売上照合 / 在庫の棚卸し</span><span class="arr">↗</span></a>
-<a class="row" href="#contact" data-img="https://images.unsplash.com/photo-1521791136064-7986c2920216?auto=format&fit=crop&w=700&q=80"><span class="no">K — 5</span><span class="name">法人化のタイミングを比べたい</span><span class="cat">Incorporation</span><span class="scope">試算の前提整理 / 比較表</span><span class="arr">↗</span></a>
+<a class="row" href="#contact"><span class="no">K — 1</span><span class="name">飲食店の月次を、翌月10日までに</span><span class="cat">飲食店</span><span class="scope">月次確認 / 資金繰り表</span><span class="arr">↗</span></a>
+<a class="row" href="#contact"><span class="no">K — 2</span><span class="name">建設業の工事別原価が見えない</span><span class="cat">建設業</span><span class="scope">原価管理 / 見積の見直し</span><span class="arr">↗</span></a>
+<a class="row" href="#contact"><span class="no">K — 3</span><span class="name">開業1年目、申告までの段取り</span><span class="cat">開業1年目</span><span class="scope">開業届まわり / 記帳設計</span><span class="arr">↗</span></a>
+<a class="row" href="#contact"><span class="no">K — 4</span><span class="name">EC売上の入金と帳簿が合わない</span><span class="cat">EC・小売</span><span class="scope">売上照合 / 在庫の棚卸し</span><span class="arr">↗</span></a>
+<a class="row" href="#contact"><span class="no">K — 5</span><span class="name">法人化のタイミングを比べたい</span><span class="cat">法人化検討</span><span class="scope">試算の前提整理 / 比較表</span><span class="arr">↗</span></a>
 </div>
 <p class="note">※ 相談例はすべて架空です。税務上の判断は個別の事情により異なります。</p>
 </section>
 
 <section id="scope" class="reveal">
-<div class="kicker"><span data-decode>02 — Scope</span><span>対応範囲</span></div>
-<h2>できることと、<br><span class="grot">Not Yet</span> を分ける。</h2>
+<div class="kicker"><span>02 — 対応範囲</span><span>できないことも書きます</span></div>
+<h2>引き受ける仕事と、<br>引き受けない仕事。</h2>
 <table><thead><tr><th>項目</th><th>内容（見本表記）</th><th>頻度</th></tr></thead><tbody>
 <tr><td>月次顧問</td><td>試算表の確認、月次面談、資金繰りの見通し整理</td><td>毎月</td></tr>
 <tr><td>決算・申告まわり</td><td>決算整理の段取り、申告スケジュールの共有</td><td>年1回</td></tr>
@@ -174,24 +221,25 @@ a,button{transition:none!important}
 <tr><td>開業・法人化相談</td><td>前提条件の整理と比較表づくり（結論の断定はしません）</td><td>随時</td></tr>
 <tr><td>給与まわり</td><td>給与計算の確認支援、年末調整の段取り</td><td>毎月 / 年末</td></tr>
 </tbody></table>
-<p class="note">対応可否は資格・契約範囲により異なります。本見本は資格の保有を主張するものではありません。</p>
+<p class="note">向いていない相談：節税額の保証を求めるもの、申告期限の直前に帳簿を丸ごと持ち込むもの、実態のない経費づくり。いずれもお断りする想定です。対応可否は資格・契約範囲により異なります。本見本は資格の保有を主張するものではありません。</p>
 </section>
 
 <section id="price" class="reveal">
-<div class="kicker"><span data-decode>03 — Price</span><span>顧問料表（税別・見本）</span></div>
-<h2>料金は、<span class="grot">Table</span> で。<br>小さな字に、隠さない。</h2>
+<div class="kicker"><span>03 — 顧問料</span><span>税別・見本</span></div>
+<h2>顧問料の内訳を、<br>先に出します。</h2>
+<p class="lead">月額は「顧問料＋記帳代行料（必要な場合）」で決まります。決算料は別に、顧問料の5か月分を目安として最初に伝えます。たとえば顧問料¥38,000の法人なら、年間は ¥38,000×12＋決算料¥190,000＝¥646,000（税別）が目安です。</p>
 <table><thead><tr><th>プラン</th><th>含まれるもの</th><th>対象の目安</th><th>月額</th></tr></thead><tbody>
 <tr><td><strong>LIGHT</strong></td><td>月次確認（隔月面談）／ チャット相談</td><td>個人事業・小規模</td><td class="price">¥22,000〜</td></tr>
 <tr><td><strong>STANDARD</strong></td><td>月次面談／ 資金繰り表／ 決算段取り</td><td>法人・従業員〜10名</td><td class="price">¥38,000〜</td></tr>
 <tr><td><strong>PARTNER</strong></td><td>月2回面談／ 部門別集計／ 会議同席</td><td>複数拠点・成長期</td><td class="price">¥65,000〜</td></tr>
 <tr><td>初回相談</td><td>現状の聞き取りと進め方の提示（60分）</td><td>どなたでも</td><td class="price">¥0</td></tr>
 </tbody></table>
-<p class="note">金額は見本用の目安です。売上規模・仕訳数・対応範囲で変わります。正式な見積りは聞き取り後に提示する想定です。</p>
+<p class="note">金額は見本用の目安です。売上規模・仕訳数（月100仕訳を超えると記帳代行料が上がります）で変わります。消費税の申告が必要な場合は別途¥44,000〜。契約は1か月単位で、解約金はありません。正式な見積りは聞き取り後に提示する想定です。</p>
 </section>
 
 <section id="flow" class="reveal">
-<div class="kicker"><span data-decode>04 — Flow / FAQ</span><span>流れと質問</span></div>
-<h2>申込みから、<span class="grot">First Close</span> まで。</h2>
+<div class="kicker"><span>04 — 流れ・質問</span><span>申込みから最初の月次まで</span></div>
+<h2>申込みから、<br>最初の試算表まで。</h2>
 <div class="flow">
 <div><p class="n">STEP — 01</p><h3>初回相談</h3><p>60分無料。いまの帳簿と困りごとを聞き、進め方だけを先に示します。</p></div>
 <div><p class="n">STEP — 02</p><h3>見積り提示</h3><p>範囲と月額を表で提示。合わなければ、この段階で終了できます。</p></div>
@@ -207,8 +255,8 @@ a,button{transition:none!important}
 </section>
 
 <section id="contact" class="reveal">
-<div class="kicker"><span data-decode>05 — Contact</span><span>初回相談フォーム（見本）</span></div>
-<h2>まず、<span class="grot">60 Minutes</span>。<br>数字を持って、話す。</h2>
+<div class="kicker"><span>05 — 初回相談</span><span>フォームは見本です</span></div>
+<h2>まず60分、<br>帳簿を持って話しましょう。</h2>
 <div class="formwrap">
 <form id="form" novalidate>
 <label for="name">お名前 *</label><input id="name" required autocomplete="name" placeholder="山田 太郎">
@@ -224,14 +272,14 @@ a,button{transition:none!important}
 <button class="btn" type="submit"><span>初回相談を申し込む（見本）</span><span>↗</span></button>
 <div id="done" role="status"></div>
 </form>
-<aside class="estimate"><p class="mono" style="font-size:11px">Estimate — Monthly</p><p class="big" id="est">¥38,000</p>
+<aside class="estimate"><p class="mono" style="font-size:11px">月額の概算（税別）</p><p class="big" id="est">¥38,000</p>
 <p style="line-height:1.9;font-size:13px">税別・見本の概算です。正式な金額は聞き取り後に提示します。<br><br>初回60分無料<br>対応エリア：福岡・北九州<br>返信目安：2営業日以内</p></aside>
 </div>
 </section>
 </main>
 <footer>
 <div class="big"><span>KOGANE</span><span class="grot">Tax &amp;</span><span>Advisory</span></div>
-<div class="marquee"><span>MONTHLY CLOSE — CLEAR DECISIONS — FUKUOKA / KITAKYUSHU — FIRST 60 MIN FREE —&nbsp;MONTHLY CLOSE — CLEAR DECISIONS — FUKUOKA / KITAKYUSHU — FIRST 60 MIN FREE —&nbsp;</span></div>
+<div class="marquee"><span>試算表は翌月10日まで ― 資金繰り表は3か月先まで ― 初回60分無料 ― 福岡・北九州 ―&nbsp;試算表は翌月10日まで ― 資金繰り表は3か月先まで ― 初回60分無料 ― 福岡・北九州 ―&nbsp;</span></div>
 <div class="fmeta"><span>黄金税務相談室（架空見本）</span><span>実在の事務所・資格者ではありません</span><span>写真：Unsplash</span><span>( K—TAX ) © Sample</span></div>
 </footer>
 <script>
