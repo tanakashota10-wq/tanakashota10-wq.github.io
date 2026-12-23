@@ -1,10 +1,10 @@
 <!DOCTYPE html>
 <html lang="ja"><head><meta charset="utf-8">
 <meta name="viewport" content="width=device-width,initial-scale=1">
-<title>店舗向けWeb制作｜Uniワークス — 予約・問い合わせにつながるホームページ</title>
+<title>店舗・会社・個人事業主向けWeb制作｜Uniワークス — 予約・問い合わせにつながるホームページ</title>
 <meta name="description" content="料金・空き・場所が見つからず離脱される店舗ホームページを、相談・予約まで運ぶ形に作り替えます。お試し1ページ¥9,800、標準¥29,800〜49,800、月額管理¥4,980〜。掲載サンプル全18件は架空店舗の制作見本です。">
 <link rel="canonical" href="https://tanakashota10-wq.github.io/samples/">
-<meta property="og:title" content="店舗向けWeb制作｜Uniワークス">
+<meta property="og:title" content="店舗・会社・個人事業主向けWeb制作｜Uniワークス">
 <meta property="og:description" content="見られているのに予約につながらない。その理由を直すホームページ制作。お試し1ページ¥9,800〜。">
 <meta property="og:type" content="website">
 <meta property="og:url" content="https://tanakashota10-wq.github.io/samples/">
@@ -18,13 +18,22 @@ a{color:inherit}img{display:block;max-width:100%}
 .mono{font-family:"IBM Plex Mono",monospace}
 .wrap{max-width:1240px;margin:0 auto;padding:0 24px}
 /* opening: one bold, short */
-#opening{position:fixed;inset:0;z-index:200;background:var(--ink);color:var(--paper);display:grid;place-items:center;cursor:pointer;animation:openUp .5s cubic-bezier(.76,0,.24,1) .45s forwards}
+#opening{position:fixed;inset:0;z-index:200;background:var(--ink);color:var(--paper);cursor:pointer;overflow:hidden;animation:openUp .55s cubic-bezier(.76,0,.24,1) 1.25s forwards}
 #opening.done{animation:none;transform:translateY(-100%);transition:transform .45s cubic-bezier(.76,0,.24,1)}
-#opening .oin{text-align:left;padding:0 22px;max-width:100%}
-#opening .obig{font-family:"Shippori Mincho B1","Hiragino Mincho ProN","Yu Mincho",serif;font-weight:800;font-size:clamp(44px,11vw,120px);line-height:1.05;letter-spacing:.02em}
+#opening .op-red{position:absolute;inset:0;background:var(--aka);transform-origin:left;animation:opRed .5s cubic-bezier(.76,0,.24,1) .55s forwards}
+@keyframes opRed{to{transform:scaleX(0)}}
+#opening .oin{position:absolute;left:clamp(20px,6vw,84px);bottom:clamp(64px,12vh,120px);text-align:left;max-width:92vw}
+#opening .obig{font-family:"Shippori Mincho B1","Hiragino Mincho ProN","Yu Mincho",serif;font-weight:700;font-size:clamp(58px,13vw,168px);line-height:1.02;letter-spacing:.01em;overflow:hidden}
+#opening .obig span{display:block;animation:opRise .7s cubic-bezier(.215,.61,.355,1) both}
 #opening .obig i{font-style:normal;color:var(--aka)}
-#opening .osub{font-family:"IBM Plex Mono",monospace;font-size:11px;letter-spacing:.1em;line-height:1.9;margin-top:14px;color:#B9B2A4}
+#opening .o18{position:absolute;right:-.08em;top:-.22em;font-family:"IBM Plex Mono",monospace;font-size:clamp(160px,34vw,460px);line-height:1;color:transparent;-webkit-text-stroke:1px rgba(246,245,241,.4);animation:opRise .8s cubic-bezier(.215,.61,.355,1) .12s both}
+#opening .osub{font-family:"IBM Plex Mono",monospace;font-size:11px;letter-spacing:.12em;line-height:1.9;margin-top:18px;color:#CFC8B8;animation:opRise .6s ease .35s both}
+#opening .oskip{position:absolute;right:22px;bottom:20px;font-family:"IBM Plex Mono",monospace;font-size:10px;letter-spacing:.24em;color:#B9B2A4}
+#opening .obar{position:absolute;left:0;bottom:0;height:4px;background:var(--aka);width:100%;transform-origin:left;animation:opBar 1.25s linear forwards}
+@keyframes opRise{from{transform:translateY(60%);opacity:0}to{transform:none;opacity:1}}
+@keyframes opBar{from{transform:scaleX(0)}to{transform:scaleX(1)}}
 @keyframes openUp{to{transform:translateY(-100%);visibility:hidden}}
+@media(prefers-reduced-motion:reduce){#opening{animation-delay:.1s}#opening *{animation-duration:.01s!important}}
 header{position:sticky;top:0;z-index:50;background:rgba(246,245,241,.94);border-bottom:1px solid var(--ink)}
 .hbar{display:flex;align-items:center;gap:22px;height:58px}
 .logo{text-decoration:none;font-family:"IBM Plex Mono",monospace;font-weight:500;font-size:16px;letter-spacing:.04em;display:flex;align-items:center;gap:9px}
@@ -273,11 +282,8 @@ body::after{content:"";position:fixed;inset:0;z-index:9000;pointer-events:none;o
 /* ANTI-AI-A QC fix mobile */
 @media(max-width:640px){.hero h1{font-size:11.2vw;white-space:nowrap}.hero-sub{font-size:18px}.lead{display:block;-webkit-line-clamp:unset;overflow:visible}.circle-cta{width:112px;height:112px}}
 
-</style></head><body>
-<div id="opening" role="button" aria-label="オープニングを閉じる"><div class="oin">
-<div class="obig">Uni<i>ワークス</i></div>
-<div class="o18" aria-hidden="true">18</div><div class="osub">FUKUOKA — 店舗向けWeb制作＋月額管理 — 見本 全18件</div>
-</div></div>
+</style><style>html.op-seen #opening,html.op-seen .opening,html.op-seen #intro{display:none!important}</style><script>try{var _k='uni-op:'+location.pathname;if(sessionStorage.getItem(_k))document.documentElement.classList.add('op-seen');else sessionStorage.setItem(_k,'1')}catch(e){}</script></head><body>
+<div id="opening" role="button" aria-label="オープニングを閉じる（タップでスキップ）"><div class="op-red" aria-hidden="true"></div><div class="o18" aria-hidden="true">18</div><div class="oin"><div class="obig"><span>Uni<i>ワークス</i></span></div><div class="osub">料金・空き・アクセスを、先に出す。<br>FUKUOKA — 店舗・会社・個人事業主向けWeb制作＋月額管理 — 見本 全18件（架空）</div></div><div class="oskip">TAP TO SKIP</div><div class="obar" aria-hidden="true"></div></div>
 <header><div class="wrap hbar">
 <a class="logo" href="./"><span class="seal">U</span>Uniワークス</a>
 <nav><a href="#works">代表作</a><a href="#new">型違いの5本</a><a href="#all">全18件</a><a href="#pricing">料金と範囲</a><a href="#flow">流れ</a><a href="#faq">よくある質問</a><a class="hcta" href="#contact">相談する</a></nav>
@@ -286,7 +292,7 @@ body::after{content:"";position:fixed;inset:0;z-index:9000;pointer-events:none;o
 <div class="hero"><div class="hero-in">
 <div class="databar"><span>福岡県拠点</span><span>相談は文章で</span><span>返信目安 2営業日</span><span class="r">2026.12.23 更新／見本 全18件（架空）</span></div>
 <p class="vband">料金と空きを、先に出す。</p>
-<p class="hero-kicker">見られているのに、予約につながらない店へ。</p><h1>福岡の店舗向け<br><span class="u">ホームページ制作</span></h1><p class="hero-sub">料金・空き・アクセスを見やすくして、予約につなげる。</p>
+<p class="hero-kicker">見られているのに、予約・問い合わせにつながらない店・会社へ。</p><h1><span style="font-size:.5em;white-space:nowrap">福岡の店舗・会社・個人事業主向け</span><br><span class="u">ホームページ制作</span></h1><p class="hero-sub">料金・空き・アクセスを見やすくして、予約につなげる。</p>
 <p class="lead">料金がない、空きが分からない、駐車場が見つからない——これだけで閉じます。検索やマップから来た人が「料金・空き・場所」を確認し、相談文面まで作れる受け皿です。※順位保証・広告運用は含みません</p>
 <div class="hero-cta">
 <a class="circle-cta" href="#contact">無料診断を<br>受ける</a>
@@ -312,7 +318,7 @@ body::after{content:"";position:fixed;inset:0;z-index:9000;pointer-events:none;o
 </ul>
 </div></section>
 
-<section id="works"><div class="wrap">
+<section aria-label="おすすめの見順" style="border-top:2px solid var(--ink);border-bottom:1px solid var(--line)"><div class="wrap" style="padding-top:26px;padding-bottom:26px"><p style="font-family:'IBM Plex Mono',monospace;font-size:11px;letter-spacing:.18em;margin:0 0 10px">まず見る順 — 営業で先に見せる5件</p><p style="font-size:clamp(17px,2.6vw,26px);line-height:1.7;margin:0"><a href="02-cafe-restaurant.html"><b>02 食堂</b></a> → <a href="03-nail-beauty.html"><b>03 ネイル</b></a> → <a href="04-koumuten.html"><b>04 工務店</b></a> → <a href="14-tax-advisory-signal.html"><b>14 税務</b></a> → <a href="18-florist-hibi.html"><b>18 花屋</b></a></p><p style="font-size:13px;color:var(--sub);margin:8px 0 0">パン屋（07）も含め、02・04・07・14・18を営業の優先順にしています。いずれも架空店舗の見本です。</p></div></section><section id="works"><div class="wrap">
 <div class="sechead"><div><p class="kakko">【代表作】</p><h2>まず、この3件を<br>触ってください。</h2></div>
 <p class="secdata">代表作 3件／全18件中<br>ボタン・フォームは実際に動きます<br>送信先は未接続のデモです</p></div>
 <p class="sub">来店前に何を確認し、どう相談するかまで作った見本です。※架空の店です。</p>
@@ -529,7 +535,7 @@ body::after{content:"";position:fixed;inset:0;z-index:9000;pointer-events:none;o
 </div></section>
 
 <footer><div class="wrap">
-<span>Uniワークス｜店舗向けWeb制作＋月額管理｜福岡県拠点</span>
+<span>Uniワークス｜店舗・会社・個人事業主向けWeb制作＋月額管理｜福岡県拠点</span>
 <span>掲載サンプル全18件は架空店舗の制作見本です。実績・口コミではありません。</span>
 </div><p class="update-log">更新履歴：2026.12.23 料金表・無料診断の案内を更新／2026.12 サンプル全18件を公開</p></footer>
 <div class="dock"><a class="d1" href="#works">代表作を見る</a><a class="d2" href="#contact">無料診断を受ける</a></div>
