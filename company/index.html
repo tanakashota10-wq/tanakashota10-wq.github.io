@@ -1,0 +1,738 @@
+<!DOCTYPE html>
+<html lang="ja">
+<head>
+<meta charset="utf-8">
+<meta name="viewport" content="width=device-width,initial-scale=1">
+<title>Uniワークス｜店舗向けWeb制作＋月額管理 — 福岡県拠点</title>
+<meta name="description" content="Uniワークスは福岡県拠点の店舗向けWeb制作＋月額管理。お試し1ページ¥9,800、標準¥29,800〜49,800、月額管理¥4,980〜。業種サンプル12、無料診断、料金、流れ、FAQ、全リンクを掲載。サンプルは架空店舗の制作見本です。">
+<link rel="canonical" href="https://tanakashota10-wq.github.io/company/">
+<link rel="preconnect" href="https://fonts.googleapis.com">
+<link rel="preconnect" href="https://fonts.gstatic.com" crossorigin>
+<link href="https://fonts.googleapis.com/css2?family=Syne:wght@700;800&family=Inter:wght@400;600;800&family=Noto+Sans+JP:wght@400;500;700&family=JetBrains+Mono:wght@400;700&display=swap" rel="stylesheet">
+<style>
+:root{
+  --bone:#F4F1EA; --bone2:#EAE4D8; --ink:#161513; --muted:#6E675C;
+  --accent:#E63A2E; --line:rgba(22,21,19,.16);
+  --dark:#121110; --dark2:#1C1A17;
+}
+*{box-sizing:border-box;margin:0;padding:0}
+html{scroll-behavior:auto}
+html,body{overflow-x:hidden}
+body{background:var(--bone);color:var(--ink);font-family:"Noto Sans JP",sans-serif;line-height:1.8;-webkit-font-smoothing:antialiased}
+a{color:inherit;text-decoration:none}
+.en{font-family:"Syne","Inter",sans-serif}
+.mono{font-family:"JetBrains Mono",monospace;text-transform:uppercase;letter-spacing:.14em;font-size:11px}
+.wrap{width:min(1200px,100% - 48px);margin-inline:auto}
+@media(max-width:640px){.wrap{width:calc(100% - 40px)}}
+
+/* ===== fullscreen intro ===== */
+#intro{position:fixed;inset:0;z-index:200;background:var(--dark);color:var(--bone);
+  display:flex;flex-direction:column;align-items:center;justify-content:center;gap:24px;
+  clip-path:inset(0 0 0 0);cursor:pointer}
+#intro .ilogo{overflow:hidden;line-height:.95;text-align:center}
+#intro .ilogo span{display:block;font-family:"Syne",sans-serif;font-weight:800;
+  font-size:clamp(56px,14vw,168px);letter-spacing:-.02em;transform:translateY(115%)}
+#intro .ilogo .dot{color:var(--accent)}
+#intro .isub{opacity:0;font-family:"JetBrains Mono",monospace;font-size:11px;letter-spacing:.3em;text-transform:uppercase;color:#B9B0A0}
+#intro .ibar{width:min(320px,64vw);height:2px;background:rgba(244,241,234,.18);overflow:hidden}
+#intro .ibar i{display:block;height:100%;width:0;background:var(--accent)}
+#intro .iskip{position:absolute;bottom:32px;right:32px;font-family:"JetBrains Mono",monospace;font-size:11px;letter-spacing:.2em;color:#B9B0A0}
+#introWave{position:absolute;left:0;right:0;bottom:-2px;width:100%;height:22vh;pointer-events:none}
+.no-intro #intro{display:none}
+
+/* ===== header ===== */
+header{position:fixed;top:0;left:0;right:0;z-index:100;mix-blend-mode:difference;color:#fff}
+header .wrap{display:flex;align-items:center;justify-content:space-between;padding:20px 0}
+.logo{font-family:"Syne",sans-serif;font-weight:800;font-size:20px;letter-spacing:.02em}
+.logo b{color:var(--accent)}
+nav{display:flex;gap:32px;font-size:13px;font-weight:500}
+nav a{opacity:.85}nav a:hover{opacity:1}
+@media(max-width:820px){nav a:not(.nav-cta){display:none}}
+.nav-cta{border:1px solid #fff;border-radius:999px;padding:8px 20px}
+#progress{position:fixed;top:0;left:0;height:3px;width:0;background:var(--accent);z-index:150}
+
+/* ===== hero ===== */
+.hero{position:relative;min-height:100svh;background:var(--dark);color:var(--bone);overflow:hidden;
+  display:flex;flex-direction:column;justify-content:flex-end;padding:104px 0 0}
+#blob{position:absolute;inset:0;width:100%;height:100%;opacity:.9}
+.orbit{position:absolute;right:-12vw;top:8vh;width:56vw;height:56vw;max-width:720px;max-height:720px;
+  border:1px solid rgba(244,241,234,.22);border-radius:50%;animation:spin 36s linear infinite;pointer-events:none}
+.orbit::before{content:"";position:absolute;top:-6px;left:50%;width:12px;height:12px;border-radius:50%;
+  background:var(--accent);box-shadow:0 0 24px rgba(230,58,46,.8)}
+.orbit::after{content:"";position:absolute;inset:14%;border:1px dashed rgba(244,241,234,.16);border-radius:50%}
+@keyframes spin{to{transform:rotate(360deg)}}
+.hero-in{position:relative;z-index:2}
+.hero-meta{display:flex;gap:32px;flex-wrap:wrap;color:#B9B0A0;margin-bottom:24px}
+.hero-meta .mono b{color:var(--bone)}
+h1{font-family:"Syne",sans-serif;font-weight:800;line-height:.92;letter-spacing:-.02em;
+  font-size:clamp(56px,10.5vw,148px);text-transform:uppercase}
+h1 .mask{display:block;overflow:hidden;padding-bottom:.06em;margin-bottom:-.06em}
+h1 .mask>span{display:block;will-change:transform}
+h1 .outline{color:transparent;-webkit-text-stroke:2px var(--bone)}
+h1 .dot{color:var(--accent);-webkit-text-stroke:0}
+.hero-jp{margin-top:24px;font-size:clamp(18px,2.6vw,28px);font-weight:700;line-height:1.6;max-width:760px}
+.hero-jp em{font-style:normal;color:var(--accent)}
+.hero-sub{margin-top:16px;color:#CFC7B8;max-width:640px;font-size:15px}
+.hero-cta{display:flex;gap:16px;flex-wrap:wrap;margin-top:32px}
+.btn{display:inline-flex;align-items:center;gap:8px;border-radius:999px;padding:16px 32px;
+  font-weight:700;font-size:15px;min-height:52px;transition:transform .35s cubic-bezier(.22,1,.36,1),background .35s,color .35s}
+.btn:hover{transform:translateY(-2px)}
+.btn-accent{background:var(--accent);color:#fff}
+.btn-ghost{border:1px solid rgba(244,241,234,.5);color:var(--bone)}
+.btn-ghost:hover{background:var(--bone);color:var(--ink)}
+.btn-dark{background:var(--ink);color:var(--bone)}
+.btn-line{border:1px solid var(--ink);color:var(--ink)}
+.btn-line:hover{background:var(--ink);color:var(--bone)}
+.hero-stats{display:grid;grid-template-columns:repeat(4,1fr);gap:32px;margin-top:40px;
+  border-top:1px solid rgba(244,241,234,.18);padding:24px 0 32px;position:relative;z-index:2}
+.hero-stats .num{font-family:"Inter",sans-serif;font-weight:800;font-size:clamp(24px,3.4vw,40px);line-height:1.1}
+.hero-stats .num small{font-size:.5em;font-weight:600}
+.hero-stats .lab{color:#B9B0A0;font-size:12px;margin-top:8px}
+@media(max-width:640px){.hero-stats{grid-template-columns:1fr 1fr;gap:24px}.orbit{right:-40vw;top:4vh;width:110vw;height:110vw}}
+.marquee{position:relative;z-index:2;border-top:1px solid rgba(244,241,234,.18);overflow:hidden;padding:16px 0;background:rgba(18,17,16,.55)}
+.marquee-track{display:flex;gap:48px;width:max-content;animation:mq 26s linear infinite;
+  font-family:"Syne",sans-serif;font-weight:700;font-size:18px;letter-spacing:.06em;white-space:nowrap}
+.marquee-track span i{color:var(--accent);font-style:normal;margin-right:48px}
+@keyframes mq{to{transform:translateX(-50%)}}
+.scroll-cue{position:absolute;right:32px;bottom:120px;z-index:3;color:#B9B0A0;writing-mode:vertical-rl;
+  font-family:"JetBrains Mono",monospace;font-size:11px;letter-spacing:.3em;animation:cue 2.2s ease-in-out infinite}
+@keyframes cue{0%,100%{transform:translateY(0);opacity:.6}50%{transform:translateY(10px);opacity:1}}
+@media(max-width:640px){.scroll-cue{display:none}}
+
+/* ===== sections ===== */
+section{padding:128px 0}
+@media(max-width:640px){section{padding:80px 0}}
+.sec-head{display:flex;align-items:baseline;gap:24px;margin-bottom:56px;flex-wrap:wrap}
+.sec-head .no{font-family:"JetBrains Mono",monospace;color:var(--accent);font-size:13px;font-weight:700}
+.sec-head h2{font-size:clamp(30px,4.6vw,54px);font-weight:700;line-height:1.25;letter-spacing:-.01em}
+.sec-head .en-sub{font-family:"Syne",sans-serif;font-weight:700;color:var(--muted);letter-spacing:.08em;text-transform:uppercase;font-size:14px}
+.lead{max-width:760px;color:#3E3931;font-size:16px}
+
+/* statement text scrub */
+.statement{background:var(--bone)}
+.statement p{font-size:clamp(26px,4.4vw,52px);font-weight:700;line-height:1.55;letter-spacing:.01em}
+.statement .w{opacity:.14}
+.statement .hl{color:var(--accent)}
+
+/* services stacking */
+.services{background:var(--bone2)}
+.stack{display:flex;flex-direction:column;gap:32px}
+.scard{position:sticky;top:96px;background:var(--bone);border:1px solid var(--line);border-radius:16px;
+  padding:48px;display:grid;grid-template-columns:120px 1fr 1fr;gap:32px;min-height:280px}
+.scard:nth-child(2){top:112px}.scard:nth-child(3){top:128px}.scard:nth-child(4){top:144px}
+.scard .sno{font-family:"Syne",sans-serif;font-weight:800;font-size:56px;color:transparent;-webkit-text-stroke:1.5px var(--ink);line-height:1}
+.scard h3{font-size:26px;line-height:1.4;margin-bottom:16px}
+.scard p{color:#3E3931;font-size:15px}
+.scard ul{list-style:none}
+.scard li{padding:8px 0;border-bottom:1px solid var(--line);font-size:14px;display:flex;gap:8px}
+.scard li::before{content:"—";color:var(--accent);font-weight:700}
+.scard.dark{background:var(--dark);color:var(--bone);border-color:var(--dark)}
+.scard.dark .sno{-webkit-text-stroke-color:var(--bone)}
+.scard.dark p{color:#CFC7B8}.scard.dark li{border-color:rgba(244,241,234,.18)}
+@media(max-width:820px){.scard{grid-template-columns:1fr;padding:32px;gap:16px;top:72px}}
+
+/* works */
+.works{background:var(--dark);color:var(--bone);overflow:hidden}
+.works .sec-head .en-sub{color:#B9B0A0}
+.works-note{color:#B9B0A0;max-width:760px;margin-bottom:48px;font-size:15px}
+.hwrap{overflow:hidden}
+.htrack{display:flex;gap:32px;width:max-content;padding:8px 0 32px}
+.wcard{flex:0 0 min(520px,84vw);border-radius:16px;overflow:hidden;background:var(--dark2);
+  border:1px solid rgba(244,241,234,.14);display:flex;flex-direction:column;transition:transform .4s cubic-bezier(.22,1,.36,1)}
+.wcard:hover{transform:translateY(-6px)}
+.wface{height:280px;position:relative;display:flex;align-items:flex-end;padding:32px;overflow:hidden}
+.wface .big{font-family:"Syne",sans-serif;font-weight:800;font-size:clamp(44px,6vw,72px);line-height:.95;letter-spacing:-.01em;position:relative;z-index:2}
+.wface .tag{position:absolute;top:24px;left:32px;font-family:"JetBrains Mono",monospace;font-size:11px;letter-spacing:.2em;z-index:2}
+.wface::after{content:"";position:absolute;right:-70px;top:-70px;width:240px;height:240px;border-radius:50%;
+  border:1px solid rgba(255,255,255,.35);animation:spin 30s linear infinite}
+.wface.cafe{background:#2B3F33;color:#F7F4EE}
+.wface.seitai{background:#E9EDE6;color:#1E3A5F}
+.wface.gym{background:#0D0D0D;color:#C6F24E}
+.wbody{padding:32px;display:flex;flex-direction:column;gap:8px;flex:1}
+.wbody h3{font-size:22px}
+.wbody p{color:#CFC7B8;font-size:14px;flex:1}
+.wbody .go{font-weight:700;color:var(--accent);margin-top:16px}
+.sample-grid{display:grid;grid-template-columns:repeat(3,1fr);gap:16px;margin-top:48px}
+.sample-grid a{border:1px solid rgba(244,241,234,.18);border-radius:12px;padding:20px 24px;
+  display:flex;justify-content:space-between;align-items:center;gap:16px;font-size:15px;font-weight:500;
+  transition:background .3s,color .3s}
+.sample-grid a:hover{background:var(--bone);color:var(--ink)}
+.sample-grid .mono{color:#B9B0A0}
+.sample-grid a:hover .mono{color:var(--accent)}
+@media(max-width:820px){.sample-grid{grid-template-columns:1fr 1fr}}
+@media(max-width:520px){.sample-grid{grid-template-columns:1fr}.wface{height:220px}}
+
+/* pricing */
+.price-grid{display:grid;grid-template-columns:repeat(3,1fr);gap:32px;margin-top:16px}
+.pcard{border:1px solid var(--line);border-radius:16px;padding:40px 32px;background:#FBF9F4;display:flex;flex-direction:column}
+.pcard.feature{background:var(--ink);color:var(--bone);border-color:var(--ink)}
+.pcard .pname{font-weight:700;font-size:17px}
+.pcard .pprice{font-family:"Inter",sans-serif;font-weight:800;font-size:clamp(30px,3.6vw,44px);line-height:1.15;margin:16px 0 8px}
+.pcard .pprice small{font-size:14px;font-weight:600;color:var(--muted)}
+.pcard.feature .pprice small{color:#B9B0A0}
+.pcard ul{list-style:none;margin:24px 0 32px;flex:1}
+.pcard li{padding:8px 0;border-bottom:1px solid var(--line);font-size:14px}
+.pcard.feature li{border-color:rgba(244,241,234,.18)}
+@media(max-width:900px){.price-grid{grid-template-columns:1fr}}
+.why{margin-top:64px;display:grid;grid-template-columns:1fr 1fr;gap:32px}
+.why-box{border-top:2px solid var(--ink);padding-top:24px}
+.why-box h3{font-size:20px;margin-bottom:16px}
+.why-box p,.why-box li{color:#3E3931;font-size:15px}
+.why-box ul{list-style:none}.why-box li{padding:8px 0;border-bottom:1px solid var(--line)}
+@media(max-width:820px){.why{grid-template-columns:1fr}}
+
+/* flow */
+.flow{background:var(--bone2)}
+.flow-grid{display:grid;grid-template-columns:repeat(5,1fr);gap:16px}
+.fstep{background:var(--bone);border:1px solid var(--line);border-radius:12px;padding:32px 24px}
+.fstep .fno{font-family:"JetBrains Mono",monospace;color:var(--accent);font-weight:700;font-size:13px}
+.fstep h3{font-size:17px;margin:16px 0 8px;line-height:1.5}
+.fstep p{font-size:13.5px;color:#3E3931}
+@media(max-width:1000px){.flow-grid{grid-template-columns:1fr 1fr}}
+@media(max-width:520px){.flow-grid{grid-template-columns:1fr}}
+
+/* faq */
+.faq-item{border-bottom:1px solid var(--line)}
+.faq-item button{width:100%;background:none;border:0;text-align:left;padding:28px 8px;cursor:pointer;
+  font-family:inherit;font-size:17px;font-weight:700;color:var(--ink);display:flex;justify-content:space-between;gap:24px;align-items:center;min-height:52px}
+.faq-item .plus{font-family:"Syne",sans-serif;color:var(--accent);font-size:24px;transition:transform .35s}
+.faq-item.open .plus{transform:rotate(45deg)}
+.faq-a{max-height:0;overflow:hidden;transition:max-height .5s cubic-bezier(.22,1,.36,1)}
+.faq-a p{padding:0 8px 28px;color:#3E3931;font-size:15px;max-width:820px}
+
+/* links */
+.links-sec{background:var(--dark);color:var(--bone)}
+.links-sec .sec-head .en-sub{color:#B9B0A0}
+.link-group{margin-bottom:56px}
+.link-group h3{font-family:"JetBrains Mono",monospace;font-size:12px;letter-spacing:.24em;text-transform:uppercase;color:#B9B0A0;margin-bottom:16px}
+.link-list{border-top:1px solid rgba(244,241,234,.16)}
+.link-list a{display:flex;align-items:center;gap:24px;padding:20px 8px;border-bottom:1px solid rgba(244,241,234,.16);
+  transition:background .3s,padding-left .3s;min-height:64px}
+.link-list a:hover{background:rgba(244,241,234,.06);padding-left:20px}
+.link-list .lname{font-weight:700;font-size:17px;min-width:220px}
+.link-list .ldesc{color:#B9B0A0;font-size:13.5px;flex:1}
+.link-list .larrow{font-family:"Syne",sans-serif;color:var(--accent);font-weight:800}
+.pr{display:inline-block;border:1px solid var(--accent);color:var(--accent);border-radius:4px;
+  font-size:10px;font-weight:700;padding:1px 6px;margin-left:8px;vertical-align:2px;letter-spacing:.08em}
+@media(max-width:640px){.link-list a{flex-wrap:wrap;gap:8px}.link-list .lname{min-width:0}.link-list .ldesc{flex-basis:100%}}
+
+/* contact / footer */
+.contact{position:relative;overflow:hidden}
+.contact h2.big{font-family:"Syne",sans-serif;font-weight:800;text-transform:uppercase;line-height:.95;
+  font-size:clamp(48px,9vw,128px);letter-spacing:-.02em}
+.contact h2.big .dot{color:var(--accent)}
+.contact p{max-width:720px;color:#3E3931;margin:32px 0 40px}
+footer{background:var(--dark);color:#B9B0A0;padding:64px 0 120px;font-size:13.5px}
+footer .wrap{display:flex;justify-content:space-between;gap:32px;flex-wrap:wrap}
+footer .flogo{font-family:"Syne",sans-serif;font-weight:800;color:var(--bone);font-size:24px}
+footer .flogo b{color:var(--accent)}
+.mobile-bar{position:fixed;left:16px;right:16px;bottom:16px;z-index:120;display:none;gap:8px}
+.mobile-bar a{flex:1;text-align:center;border-radius:999px;padding:16px 8px;font-weight:700;font-size:14px;min-height:52px;
+  display:flex;align-items:center;justify-content:center;box-shadow:0 12px 32px rgba(0,0,0,.25)}
+.mobile-bar .mb1{background:var(--accent);color:#fff}
+.mobile-bar .mb2{background:var(--ink);color:var(--bone)}
+@media(max-width:640px){.mobile-bar{display:flex}footer{padding-bottom:140px}}
+.rv{will-change:transform,opacity}
+
+/* intro CSS fallback (when CDN unavailable) */
+body.no-gsap #intro{animation:introOut .8s cubic-bezier(.76,0,.24,1) 1.9s forwards}
+body.no-gsap #intro .ilogo span{animation:ilogoUp .85s cubic-bezier(.22,1,.36,1) forwards}
+body.no-gsap #intro .ilogo span:nth-child(2){animation-delay:.1s}
+body.no-gsap #intro .isub{animation:ifade .5s ease .45s forwards}
+body.no-gsap #introBar{animation:ibarFill 1.5s cubic-bezier(.65,0,.35,1) forwards}
+@keyframes ilogoUp{to{transform:translateY(0)}}
+@keyframes ifade{to{opacity:1}}
+@keyframes ibarFill{to{width:100%}}
+@keyframes introOut{to{clip-path:inset(0 0 100% 0);visibility:hidden}}
+@media(prefers-reduced-motion:reduce){
+  .orbit,.marquee-track,.scroll-cue,.wface::after{animation:none}
+}
+</style>
+</head>
+<body>
+
+<div id="intro" role="button" aria-label="イントロをスキップ">
+  <div class="ilogo"><span>UNI<b class="dot">.</b></span><span>WORKS</span></div>
+  <div class="isub">Web Design &amp; Monthly Care — Fukuoka</div>
+  <div class="ibar"><i id="introBar"></i></div>
+  <svg id="introWave" viewBox="0 0 1440 220" preserveAspectRatio="none" aria-hidden="true">
+    <path id="wavePath" fill="#E63A2E" opacity="0.9" d="M0,140 C240,80 480,200 720,140 C960,80 1200,200 1440,140 L1440,220 L0,220 Z"/>
+  </svg>
+  <div class="iskip">TAP TO SKIP</div>
+</div>
+
+<div id="progress"></div>
+<header>
+  <div class="wrap">
+    <a class="logo" href="#top">UNI<b>.</b>WORKS</a>
+    <nav>
+      <a href="#services">できること</a>
+      <a href="#works">サンプル</a>
+      <a href="#price">料金</a>
+      <a href="#links">全リンク</a>
+      <a class="nav-cta" href="#contact">無料相談</a>
+    </nav>
+  </div>
+</header>
+
+<main id="top">
+  <!-- HERO -->
+  <div class="hero">
+    <canvas id="blob" aria-hidden="true"></canvas>
+    <div class="orbit" aria-hidden="true"></div>
+    <div class="scroll-cue">SCROLL ↓</div>
+    <div class="wrap hero-in">
+      <div class="hero-meta">
+        <span class="mono"><b>Uniワークス</b></span>
+        <span class="mono">Fukuoka, Japan</span>
+        <span class="mono">店舗向けWeb制作＋月額管理</span>
+      </div>
+      <h1>
+        <span class="mask"><span>UNI</span></span>
+        <span class="mask"><span class="outline">WORKS</span></span>
+        <span class="mask"><span>STUDIO<span class="dot">.</span></span></span>
+      </h1>
+      <p class="hero-jp">見られているのに、予約につながらない。<br>その<em>最後のひと押し</em>を作るWeb制作です。</p>
+      <p class="hero-sub">料金・空き・場所がすぐ分かり、選んだ内容をそのまま相談・予約の文面にできる。福岡県拠点、相談から公開後の更新までテキストで完結します。</p>
+      <div class="hero-cta">
+        <a class="btn btn-accent" href="#contact">無料相談する</a>
+        <a class="btn btn-ghost" href="#works">サンプル12業種を見る</a>
+      </div>
+      <div class="hero-stats">
+        <div><div class="num">¥9,800<small>〜</small></div><div class="lab">お試し1ページ（修正1回）</div></div>
+        <div><div class="num">12<small>業種</small></div><div class="lab">触って確かめられる制作サンプル</div></div>
+        <div><div class="num">¥4,980<small>〜/月</small></div><div class="lab">月額管理（月2回までの軽微更新込み）</div></div>
+        <div><div class="num">2<small>営業日</small></div><div class="lab">無料相談の返信目安</div></div>
+      </div>
+    </div>
+    <div class="marquee" aria-hidden="true">
+      <div class="marquee-track" id="mqTrack"></div>
+    </div>
+  </div>
+
+  <!-- STATEMENT -->
+  <section class="statement">
+    <div class="wrap">
+      <div class="sec-head"><span class="no">01</span><h2>やっていること</h2><span class="en-sub">What we do</span></div>
+      <p id="scrubText">店舗のホームページ制作と、公開後の月額管理。料金が書いていない、空きが分からない、場所が見つからない。お客さんが離れる理由を先に潰して、検索とGoogleマップから来た人を相談・予約まで運ぶ受け皿を作ります。</p>
+    </div>
+  </section>
+
+  <!-- SERVICES -->
+  <section class="services" id="services">
+    <div class="wrap">
+      <div class="sec-head"><span class="no">02</span><h2>できること</h2><span class="en-sub">Services</span></div>
+      <div class="stack">
+        <article class="scard rv">
+          <div class="sno">01</div>
+          <div><h3>1ページLP制作</h3><p>スマホで見やすく、迷わず予約・問い合わせへ。業種ごとに「お客さんが確認したいこと」が違うため、構成も機能も変えて作ります。</p></div>
+          <ul><li>料金・営業時間・アクセス掲載</li><li>相談／予約フォーム＋LINE文面化</li><li>基本SEO（タイトル・説明文・構造化データ）</li><li>スマホ固定ボタン（LINE／電話／予約）</li></ul>
+        </article>
+        <article class="scard rv">
+          <div class="sno">02</div>
+          <div><h3>月額更新管理</h3><p>作って終わりにしない。営業時間やメニューの変更、臨時休業のお知らせまで、連絡をもらえばこちらで更新します。</p></div>
+          <ul><li>営業時間・定休日・価格の更新</li><li>お知らせ・臨時休業の掲載</li><li>軽微な文章・写真の差し替え</li><li>SNS投稿込みプランも対応</li></ul>
+        </article>
+        <article class="scard rv">
+          <div class="sno">03</div>
+          <div><h3>無料診断</h3><p>今のホームページ／SNSのURLを送るだけで、不足している項目と合うプランをまとめて返します。相談だけで終わっても構いません。</p></div>
+          <ul><li>料金・空き・場所の見え方チェック</li><li>載せる項目の一覧化</li><li>お試し／標準／月額のプラン判定</li><li>返信は通常2営業日以内が目安</li></ul>
+        </article>
+        <article class="scard dark rv">
+          <div class="sno">04</div>
+          <div><h3>導線の整理</h3><p>Instagram、Googleマップ、検索。入口がバラバラでも、最後に着く場所を1つに整えると、比べる前に離れられにくくなります。</p></div>
+          <ul><li>Googleビジネスプロフィールからの導線</li><li>SNSプロフィールリンクの受け皿</li><li>検索からの来訪者向けの情報配置</li><li>対応しない範囲も先に明記します</li></ul>
+        </article>
+      </div>
+    </div>
+  </section>
+
+  <!-- WORKS -->
+  <section class="works" id="works">
+    <div class="wrap">
+      <div class="sec-head"><span class="no">03</span><h2>業種サンプル</h2><span class="en-sub">Samples — 12 industries</span></div>
+      <p class="works-note">見た目の見本ではなく、「お客さんが来店前に何を確認し、どう相談するか」まで作ったサンプルです。ボタンもフォームも実際に動きます（送信先は未接続のデモ）。掲載サンプルは全て架空店舗の制作見本で、実在店舗の実績・口コミではありません。</p>
+    </div>
+    <div class="hwrap"><div class="htrack wrap" id="htrack" style="width:max-content">
+      <a class="wcard" href="https://tanakashota10-wq.github.io/samples/02-cafe-restaurant.html">
+        <div class="wface cafe"><span class="tag">FOOD / CAFE</span><div class="big">HINATA</div></div>
+        <div class="wbody"><h3>食堂ひなた（飲食・カフェ）</h3><p>暖簾と湯気の没入から、メニュー・価格・席の予約UIへ。来る前に全部見える飲食店LP。</p><span class="go">サンプルを触る →</span></div>
+      </a>
+      <a class="wcard" href="https://tanakashota10-wq.github.io/samples/01-seitai-salon.html">
+        <div class="wface seitai"><span class="tag">SEITAI / SALON</span><div class="big">KOMOREBI</div></div>
+        <div class="wbody"><h3>こもれび整骨院（整骨院・整体）</h3><p>症状を選ぶと料金と時間が決まり、直近の空き枠からそのまま申し込み文面へ。</p><span class="go">サンプルを触る →</span></div>
+      </a>
+      <a class="wcard" href="https://tanakashota10-wq.github.io/samples/06-personal-gym.html">
+        <div class="wface gym"><span class="tag">PERSONAL GYM</span><div class="big">FORGE</div></div>
+        <div class="wbody"><h3>KITA FORGE GYM（ジム）</h3><p>誰向けか、何が得られるか、体験予約までを数秒で。総額シミュレーター付き。</p><span class="go">サンプルを触る →</span></div>
+      </a>
+      <a class="wcard" href="https://tanakashota10-wq.github.io/samples/">
+        <div class="wface" style="background:#E63A2E;color:#fff"><span class="tag">ALL SAMPLES</span><div class="big">12<br>BRANDS</div></div>
+        <div class="wbody"><h3>サンプル集トップ</h3><p>12業種すべてのサンプルと、料金・含まれる範囲・無料相談の案内をまとめた営業ページ。</p><span class="go">一覧を見る →</span></div>
+      </a>
+    </div></div>
+    <div class="wrap">
+      <div class="sample-grid">
+        <a href="https://tanakashota10-wq.github.io/samples/01-seitai-salon.html">整骨院・整体<span class="mono">01</span></a>
+        <a href="https://tanakashota10-wq.github.io/samples/02-cafe-restaurant.html">飲食・カフェ<span class="mono">02</span></a>
+        <a href="https://tanakashota10-wq.github.io/samples/03-nail-beauty.html">ネイル・美容<span class="mono">03</span></a>
+        <a href="https://tanakashota10-wq.github.io/samples/04-koumuten.html">工務店・住宅<span class="mono">04</span></a>
+        <a href="https://tanakashota10-wq.github.io/samples/05-hair-salon.html">美容室<span class="mono">05</span></a>
+        <a href="https://tanakashota10-wq.github.io/samples/06-personal-gym.html">パーソナルジム<span class="mono">06</span></a>
+        <a href="https://tanakashota10-wq.github.io/samples/07-bakery.html">ベーカリー<span class="mono">07</span></a>
+        <a href="https://tanakashota10-wq.github.io/samples/08-cooking-class.html">料理教室<span class="mono">08</span></a>
+        <a href="https://tanakashota10-wq.github.io/samples/09-cosme-shop.html">コスメEC<span class="mono">09</span></a>
+        <a href="https://tanakashota10-wq.github.io/samples/10-photo-studio.html">フォトスタジオ<span class="mono">10</span></a>
+        <a href="https://tanakashota10-wq.github.io/samples/11-dental-clinic.html">歯科医院<span class="mono">11</span></a>
+        <a href="https://tanakashota10-wq.github.io/samples/12-juku.html">学習塾<span class="mono">12</span></a>
+      </div>
+    </div>
+  </section>
+
+  <!-- PRICE -->
+  <section id="price">
+    <div class="wrap">
+      <div class="sec-head"><span class="no">04</span><h2>料金</h2><span class="en-sub">Pricing</span></div>
+      <p class="lead" style="margin-bottom:48px">相談前に判断できるよう、含まれる作業と含まれない作業を先に書きます。最終金額は内容を確認したうえで見積もりとして提示します。</p>
+      <div class="price-grid">
+        <article class="pcard rv">
+          <div class="pname">お試し1ページ</div>
+          <div class="pprice">¥9,800<small>（税込目安）</small></div>
+          <ul><li>1ページ完結のホームページ</li><li>スマホ表示対応</li><li>料金・営業時間・アクセス掲載</li><li>相談／予約フォーム＋LINE文面化</li><li>基本SEO（タイトル・説明文）</li><li>修正1回まで</li><li>写真撮影・ロゴ制作は含みません</li></ul>
+          <a class="btn btn-line" href="#contact">お試しで相談する</a>
+        </article>
+        <article class="pcard feature rv">
+          <div class="pname">標準制作</div>
+          <div class="pprice">¥29,800〜49,800</div>
+          <ul><li>業種に合わせた構成設計</li><li>料金シミュレーター等の業種別機能</li><li>FAQ・店舗情報・Googleマップ導線</li><li>スマホ固定ボタン（LINE／電話／予約）</li><li>SEO・OGP・構造化データ</li><li>修正2回まで</li><li>予約・決済システムの本接続は別途</li></ul>
+          <a class="btn btn-accent" href="#contact">標準制作を相談する</a>
+        </article>
+        <article class="pcard rv">
+          <div class="pname">月額管理</div>
+          <div class="pprice">¥4,980〜<small>／月</small></div>
+          <ul><li>営業時間・定休日・メニュー価格の更新</li><li>お知らせ・臨時休業の掲載</li><li>軽微な文章・写真の差し替え</li><li>月2回までの軽微な更新を含みます</li><li>SNS投稿込みは¥9,800〜／月</li><li>無制限の更新・常時監視は含みません</li></ul>
+          <a class="btn btn-line" href="#contact">月額管理を相談する</a>
+        </article>
+      </div>
+      <div class="why">
+        <div class="why-box rv">
+          <h3>なぜこの価格なのか</h3>
+          <p>現在は実績作りのフェーズのため、制作価格を抑えています。あわせて、店舗に必要な構成を絞り込み、広告費や営業経費をかけずに直接受けている分を価格に反映しています。安さの代わりに範囲を曖昧にはしません。含まれる作業は料金欄に明記しています。</p>
+        </div>
+        <div class="why-box rv">
+          <h3>先に伝えておくこと</h3>
+          <ul>
+            <li>ドメイン・サーバー等の実費は別途（目安：ドメイン年¥1,000〜3,000、サーバー月¥0〜1,500）。取得前に必ず金額を提示し、勝手に契約しません。名義はお店側が基本です。</li>
+            <li>LINE公式アカウント・予約サービス・決済との本接続、写真撮影、ロゴ制作は別途見積もりです。</li>
+            <li>サンプルのフォームはデモで送信されません。実店舗では相談内容がLINE・メールへ届く形に接続します。</li>
+            <li>検索順位の保証や広告運用は含みません。</li>
+          </ul>
+        </div>
+      </div>
+    </div>
+  </section>
+
+  <!-- FLOW -->
+  <section class="flow" id="flow">
+    <div class="wrap">
+      <div class="sec-head"><span class="no">05</span><h2>相談から公開までの流れ</h2><span class="en-sub">Flow</span></div>
+      <div class="flow-grid">
+        <div class="fstep rv"><div class="fno">STEP 01</div><h3>テキストで相談</h3><p>メール／Instagram DMで業種と困っていることを送ってください。今のSNSやホームページのURLがあれば十分です。</p></div>
+        <div class="fstep rv"><div class="fno">STEP 02</div><h3>現状確認と見積もり</h3><p>不足点を確認し、作る範囲と金額を提示します。合わなければここで終了で構いません。</p></div>
+        <div class="fstep rv"><div class="fno">STEP 03</div><h3>制作・確認</h3><p>料金・営業時間・写真などの素材をもとに制作します。文章のたたき台はこちらで用意します。</p></div>
+        <div class="fstep rv"><div class="fno">STEP 04</div><h3>公開</h3><p>スマホで実際に押して確認し、相談導線が動くことを確かめてから納品します。</p></div>
+        <div class="fstep rv"><div class="fno">STEP 05</div><h3>月額管理（任意）</h3><p>営業時間やメニューの変更をこちらで更新します。不要なら制作のみで終了できます。</p></div>
+      </div>
+    </div>
+  </section>
+
+  <!-- FAQ -->
+  <section id="faq">
+    <div class="wrap">
+      <div class="sec-head"><span class="no">06</span><h2>よくある質問</h2><span class="en-sub">FAQ</span></div>
+      <div class="faq-item"><button type="button">写真や文章が用意できていません<span class="plus">+</span></button>
+        <div class="faq-a"><p>今あるスマホ写真と、料金・営業時間などの事実情報があれば始められます。文章のたたき台はこちらで書き、内容の確認だけお願いします。写真撮影が必要な場合は別途ご相談ください。</p></div></div>
+      <div class="faq-item"><button type="button">今のホームページがあるのですが<span class="plus">+</span></button>
+        <div class="faq-a"><p>作り直しでなくても、料金・空き・予約導線など不足している部分だけの追加も可能です。URLを送っていただければ、直すべき箇所を具体的に提示します。</p></div></div>
+      <div class="faq-item"><button type="button">予約システムやLINEとつなげられますか<span class="plus">+</span></button>
+        <div class="faq-a"><p>LINE公式アカウントへの誘導、Googleマップ経路、フォーム内容のLINE文面化は標準範囲です。予約台帳との自動連携や決済の本接続は、使うサービスを確認したうえで別途見積もりします。</p></div></div>
+      <div class="faq-item"><button type="button">サンプルの店舗は実在しますか<span class="plus">+</span></button>
+        <div class="faq-a"><p>全て架空店舗の制作見本です。掲載の料金・空き状況・施工事例もサンプル表示で、実在店舗の実績や口コミではありません。</p></div></div>
+      <div class="faq-item"><button type="button">電話や対面での打ち合わせは必要ですか<span class="plus">+</span></button>
+        <div class="faq-a"><p>必須ではありません。相談から見積もりまでテキストで進められます。必要な段階になったら、その都度確認します。</p></div></div>
+      <div class="faq-item"><button type="button">運営者は誰ですか<span class="plus">+</span></button>
+        <div class="faq-a"><p>福岡県を拠点に、店舗向けのホームページ制作と月額管理を行うUniワークスです。相談・見積もり・納品後の連絡はメール／Instagram DMのテキスト中心で、公開後も同じ連絡先で相談できます。</p></div></div>
+    </div>
+  </section>
+
+  <!-- LINKS -->
+  <section class="links-sec" id="links">
+    <div class="wrap">
+      <div class="sec-head"><span class="no">07</span><h2>Uniの全リンク</h2><span class="en-sub">All links</span></div>
+
+      <div class="link-group">
+        <h3>Work — 仕事・相談窓口</h3>
+        <div class="link-list">
+          <a href="https://tanakashota10-wq.github.io/samples/"><span class="lname">Webサンプル集</span><span class="ldesc">業種サンプル12・料金・無料相談の営業ページ</span><span class="larrow">→</span></a>
+          <a href="https://www.instagram.com/unikurasilabo/"><span class="lname">Instagram</span><span class="ldesc">@unikurasilabo — 相談DMの窓口</span><span class="larrow">→</span></a>
+          <a href="mailto:uniclipslab@gmail.com"><span class="lname">メール</span><span class="ldesc">uniclipslab@gmail.com — URLを送るだけで無料診断</span><span class="larrow">→</span></a>
+          <a href="https://coconala.com/services/4532576"><span class="lname">ココナラ</span><span class="ldesc">小規模HP・LP制作の出品ページ</span><span class="larrow">→</span></a>
+          <a href="https://note.com/unikurasilabo"><span class="lname">note</span><span class="ldesc">日報・仕事依頼・記事</span><span class="larrow">→</span></a>
+        </div>
+      </div>
+
+      <div class="link-group">
+        <h3>Social — 発信</h3>
+        <div class="link-list">
+          <a href="https://www.youtube.com/@UniOtasukeTai"><span class="lname">YouTube</span><span class="ldesc">Uniのなぜ?おたすけ隊 — 日常の「なぜ」を仕組みから解決</span><span class="larrow">→</span></a>
+          <a href="https://www.youtube.com/@UniClipsLab"><span class="lname">YouTube 切り抜き</span><span class="ldesc">Uni | 切り抜きラボ — 許可のある配信の切り抜き</span><span class="larrow">→</span></a>
+          <a href="https://www.tiktok.com/@uni96893"><span class="lname">TikTok</span><span class="ldesc">@uni96893 — 就活の型・家電の仕組み</span><span class="larrow">→</span></a>
+          <a href="https://x.com/unikurasilabo"><span class="lname">X</span><span class="ldesc">@unikurasilabo — 日報・速報</span><span class="larrow">→</span></a>
+          <a href="https://www.threads.net/@unikurasilabo"><span class="lname">Threads</span><span class="ldesc">@unikurasilabo</span><span class="larrow">→</span></a>
+          <a href="https://www.facebook.com/profile.php?id=61597706197638"><span class="lname">Facebook</span><span class="ldesc">Uniワークス ページ</span><span class="larrow">→</span></a>
+          <a href="https://unikurasilabo.hatenablog.com/"><span class="lname">はてなブログ</span><span class="ldesc">仕組み解説記事</span><span class="larrow">→</span></a>
+        </div>
+      </div>
+
+      <div class="link-group">
+        <h3>Shop — 紹介・グッズ</h3>
+        <div class="link-list">
+          <a href="https://room.rakuten.co.jp/room_f6ec5ef53f"><span class="lname">楽天ROOM<span class="pr">PR</span></span><span class="ldesc">紹介商品の棚（アフィリエイトリンクを含みます）</span><span class="larrow">→</span></a>
+          <a href="https://tanakashota10-wq.github.io/links/"><span class="lname">紹介商品リンク集<span class="pr">PR</span></span><span class="ldesc">動画で紹介した商品のリンク集（プロモーションを含みます）</span><span class="larrow">→</span></a>
+          <a href="https://suzuri.jp/unikurasilabo"><span class="lname">SUZURI</span><span class="ldesc">オリジナルグッズ</span><span class="larrow">→</span></a>
+          <a href="https://line.me/S/shop/sticker/author/6890586"><span class="lname">LINEスタンプ</span><span class="ldesc">UNI WORKS のスタンプ一覧</span><span class="larrow">→</span></a>
+        </div>
+      </div>
+    </div>
+  </section>
+
+  <!-- CONTACT -->
+  <section class="contact" id="contact">
+    <div class="wrap">
+      <div class="sec-head"><span class="no">08</span><span class="en-sub">Free consultation</span></div>
+      <h2 class="big rv">Send<br>your URL<span class="dot">.</span></h2>
+      <p>今のホームページ／SNSのURLを送るだけで、「料金が載っていない」「予約が電話だけ」など不足している項目を一覧にし、お試し・標準・月額管理のどれが合うかまでまとめて返します。作るかどうかは、その返信を見てから決めてください。相談だけで終わっても構いません。返信は通常2営業日以内を目安にしています。</p>
+      <div class="hero-cta" style="margin-top:0">
+        <a class="btn btn-accent" href="https://www.instagram.com/unikurasilabo/">Instagram DMで相談</a>
+        <a class="btn btn-dark" href="mailto:uniclipslab@gmail.com?subject=%E7%84%A1%E6%96%99%E7%9B%B8%E8%AB%87%EF%BC%88URL%E9%80%81%E4%BB%98%EF%BC%89">メールで相談</a>
+        <a class="btn btn-line" href="https://tanakashota10-wq.github.io/samples/">サンプル集を見る</a>
+      </div>
+    </div>
+  </section>
+</main>
+
+<footer>
+  <div class="wrap">
+    <div>
+      <div class="flogo">UNI<b>.</b>WORKS</div>
+      <p style="margin-top:16px">Uniワークス｜福岡県拠点<br>店舗向けWeb制作＋月額管理</p>
+    </div>
+    <div>
+      <p>相談窓口：Instagram <a href="https://www.instagram.com/unikurasilabo/" style="text-decoration:underline">@unikurasilabo</a> ／ <a href="mailto:uniclipslab@gmail.com" style="text-decoration:underline">uniclipslab@gmail.com</a></p>
+      <p style="margin-top:8px">掲載サンプルは全て架空店舗の制作見本です。実在店舗の実績・口コミではありません。</p>
+      <p style="margin-top:8px">© 2026 Uniワークス</p>
+    </div>
+  </div>
+</footer>
+
+<div class="mobile-bar">
+  <a class="mb1" href="#contact">無料相談</a>
+  <a class="mb2" href="#works">サンプル12業種</a>
+</div>
+
+<script src="https://cdn.jsdelivr.net/npm/gsap@3.12.5/dist/gsap.min.js"></script>
+<script src="https://cdn.jsdelivr.net/npm/gsap@3.12.5/dist/ScrollTrigger.min.js"></script>
+<script src="https://cdn.jsdelivr.net/npm/lenis@1.1.14/dist/lenis.min.js"></script>
+<script>
+(function(){
+  "use strict";
+  var reduced = window.matchMedia("(prefers-reduced-motion: reduce)").matches;
+  var intro = document.getElementById("intro");
+
+  /* marquee content */
+  var words = ["WEB DESIGN","MONTHLY CARE","FREE DIAGNOSIS","12 SAMPLES","FUKUOKA","LP ¥9,800〜"];
+  var track = document.getElementById("mqTrack");
+  var seq = words.map(function(w){return "<span>"+w+"<i>●</i></span>";}).join("");
+  track.innerHTML = seq + seq + seq + seq;
+
+  /* liquid blob canvas (auto-moving hero) */
+  var canvas = document.getElementById("blob"), ctx = canvas.getContext("2d");
+  var W=0,H=0,blobs=[],mx=.5,my=.5,t=0;
+  function resize(){
+    var r = canvas.parentElement.getBoundingClientRect();
+    W = canvas.width = Math.floor(r.width/2); H = canvas.height = Math.floor(r.height/2);
+  }
+  resize(); window.addEventListener("resize", resize);
+  for(var i=0;i<7;i++){
+    blobs.push({a:Math.random()*Math.PI*2, s:.0006+Math.random()*.0012,
+      r:.16+Math.random()*.2, o:.05+Math.random()*.1, ph:Math.random()*Math.PI*2});
+  }
+  window.addEventListener("pointermove",function(e){mx=e.clientX/innerWidth;my=e.clientY/innerHeight;},{passive:true});
+  function drawBlob(){
+    t+=1; ctx.clearRect(0,0,W,H);
+    for(var i=0;i<blobs.length;i++){
+      var b=blobs[i]; b.a+=b.s;
+      var cx=W*(.68+Math.cos(b.a)*.22)+(mx-.5)*W*.06;
+      var cy=H*(.38+Math.sin(b.a*1.3)*.2)+(my-.5)*H*.06;
+      var rad=Math.min(W,H)*b.r*(1+Math.sin(t*.012+b.ph)*.14);
+      var g=ctx.createRadialGradient(cx,cy,0,cx,cy,rad);
+      var col = i%3===0 ? "230,58,46" : "244,241,234";
+      g.addColorStop(0,"rgba("+col+","+b.o+")");
+      g.addColorStop(1,"rgba("+col+",0)");
+      ctx.fillStyle=g; ctx.beginPath();
+      for(var k=0;k<=28;k++){
+        var ang=k/28*Math.PI*2;
+        var rr=rad*(1+Math.sin(ang*3+t*.02+b.ph)*.12);
+        var x=cx+Math.cos(ang)*rr, y=cy+Math.sin(ang)*rr;
+        if(k===0)ctx.moveTo(x,y);else ctx.lineTo(x,y);
+      }
+      ctx.closePath(); ctx.fill();
+    }
+    if(!reduced) requestAnimationFrame(drawBlob);
+  }
+  drawBlob();
+
+  /* FAQ */
+  document.querySelectorAll(".faq-item").forEach(function(item){
+    var btn=item.querySelector("button"), ans=item.querySelector(".faq-a");
+    btn.addEventListener("click",function(){
+      var open=item.classList.toggle("open");
+      ans.style.maxHeight = open ? ans.scrollHeight+"px" : "0px";
+    });
+  });
+
+  function killIntro(){
+    if(!intro) return;
+    intro.style.display="none";
+    document.body.style.overflow="";
+  }
+
+  if(reduced){
+    killIntro();
+    document.querySelectorAll(".statement .w").forEach(function(w){w.style.opacity=1;});
+    return;
+  }
+  if(!window.gsap){
+    document.body.classList.add("no-gsap");
+    intro.addEventListener("click",killIntro);
+    setTimeout(killIntro,2900);
+    return;
+  }
+
+  gsap.registerPlugin(ScrollTrigger);
+
+  /* Lenis inertia scroll */
+  var lenis=null;
+  if(window.Lenis){
+    lenis=new Lenis({duration:1.2,easing:function(x){return Math.min(1,1.001-Math.pow(2,-10*x));}});
+    lenis.on("scroll",ScrollTrigger.update);
+    gsap.ticker.add(function(time){lenis.raf(time*1000);});
+    gsap.ticker.lagSmoothing(0);
+  }
+  document.querySelectorAll('a[href^="#"]').forEach(function(a){
+    a.addEventListener("click",function(e){
+      var target=document.querySelector(a.getAttribute("href"));
+      if(!target)return;
+      e.preventDefault();
+      if(lenis)lenis.scrollTo(target,{offset:-64,duration:1.2});
+      else target.scrollIntoView({behavior:"smooth"});
+    });
+  });
+
+  /* progress bar */
+  gsap.to("#progress",{width:"100%",ease:"none",
+    scrollTrigger:{trigger:document.body,start:"top top",end:"bottom bottom",scrub:.3}});
+
+  /* ===== fullscreen intro -> hero ===== */
+  document.body.style.overflow="hidden";
+  var wave=document.getElementById("wavePath"), wt=0, waveOn=true;
+  (function waveLoop(){
+    if(!waveOn)return;
+    wt+=.05;
+    var y1=140+Math.sin(wt)*36, y2=140+Math.cos(wt*1.2)*36;
+    wave.setAttribute("d","M0,"+y1+" C240,"+(y1-70)+" 480,"+(y2+70)+" 720,"+y2+
+      " C960,"+(y2-70)+" 1200,"+(y1+70)+" 1440,"+y1+" L1440,220 L0,220 Z");
+    requestAnimationFrame(waveLoop);
+  })();
+
+  var heroTl=gsap.timeline({paused:true});
+  heroTl.from("h1 .mask>span",{yPercent:115,duration:1.1,ease:"power4.out",stagger:.12})
+    .from(".hero-meta,.hero-jp,.hero-sub,.hero-cta,.hero-stats",
+      {y:32,opacity:0,duration:.9,ease:"power3.out",stagger:.08},"-=.6");
+
+  var introDone=false;
+  function finishIntro(fast){
+    if(introDone)return; introDone=true;
+    gsap.to(intro,{clipPath:"inset(0 0 100% 0)",duration:fast?.45:.8,ease:"power4.inOut",
+      onComplete:function(){waveOn=false;killIntro();}});
+    heroTl.play();
+  }
+  var introTl=gsap.timeline();
+  introTl.to("#intro .ilogo span",{y:0,duration:.85,ease:"power4.out",stagger:.1})
+    .to("#intro .isub",{opacity:1,duration:.5,ease:"power3.out"},"-=.4")
+    .to("#introBar",{width:"100%",duration:1.15,ease:"power3.inOut"},0)
+    .add(function(){finishIntro(false);},1.55);
+  intro.addEventListener("click",function(){introTl.kill();finishIntro(true);});
+  setTimeout(function(){finishIntro(true);},3200); /* safety */
+
+  /* hero parallax on scroll */
+  gsap.to(".hero-in",{yPercent:-8,opacity:.25,ease:"none",
+    scrollTrigger:{trigger:".hero",start:"top top",end:"bottom top",scrub:true}});
+  gsap.to(".orbit",{yPercent:24,ease:"none",
+    scrollTrigger:{trigger:".hero",start:"top top",end:"bottom top",scrub:true}});
+
+  /* statement text scrub */
+  var st=document.getElementById("scrubText");
+  var chars=st.textContent.split("");
+  st.innerHTML=chars.map(function(c){
+    var hl="予約・相談".indexOf(c)>=0;
+    return '<span class="w'+(hl?" hl":"")+'">'+c+"</span>";
+  }).join("");
+  gsap.to(".statement .w",{opacity:1,stagger:.02,ease:"none",
+    scrollTrigger:{trigger:".statement",start:"top 72%",end:"bottom 55%",scrub:true}});
+
+  /* section heads clip reveal */
+  document.querySelectorAll(".sec-head").forEach(function(h){
+    gsap.from(h,{clipPath:"inset(0 100% 0 0)",x:-24,opacity:0,duration:.9,ease:"power3.out",
+      scrollTrigger:{trigger:h,start:"top 86%"}});
+  });
+
+  /* reveal cards */
+  document.querySelectorAll(".rv").forEach(function(el){
+    gsap.from(el,{y:40,opacity:0,duration:.85,ease:"power3.out",
+      scrollTrigger:{trigger:el,start:"top 90%"}});
+  });
+
+  /* stacking cards depth */
+  var cards=gsap.utils.toArray(".scard");
+  cards.forEach(function(card,i){
+    if(i===cards.length-1)return;
+    gsap.to(card,{scale:.94,opacity:.6,filter:"brightness(.92)",ease:"none",
+      scrollTrigger:{trigger:cards[i+1],start:"top bottom",end:"top top+=140",scrub:true}});
+  });
+
+  /* works horizontal scroll (desktop pin) */
+  var mm=gsap.matchMedia();
+  mm.add("(min-width: 821px)",function(){
+    var trackEl=document.getElementById("htrack");
+    var getX=function(){return -(trackEl.scrollWidth - window.innerWidth + 48);};
+    gsap.to(trackEl,{x:getX,ease:"none",
+      scrollTrigger:{trigger:".works",start:"top top",end:function(){return "+="+(trackEl.scrollWidth-window.innerWidth+200);},
+        pin:true,scrub:1,invalidateOnRefresh:true}});
+  });
+  mm.add("(max-width: 820px)",function(){
+    var trackEl=document.getElementById("htrack");
+    trackEl.parentElement.style.overflowX="auto";
+    trackEl.parentElement.style.webkitOverflowScrolling="touch";
+    trackEl.style.paddingLeft="20px";trackEl.style.paddingRight="20px";
+  });
+
+  /* link rows stagger */
+  document.querySelectorAll(".link-group").forEach(function(g){
+    gsap.from(g.querySelectorAll(".link-list a"),{y:24,opacity:0,duration:.7,ease:"power3.out",stagger:.05,
+      scrollTrigger:{trigger:g,start:"top 85%"}});
+  });
+})();
+</script>
+</body>
+</html>
