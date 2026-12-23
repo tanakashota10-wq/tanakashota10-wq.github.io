@@ -625,6 +625,14 @@ header{background:#F6F5F1}
  .pcard .btn{display:block;text-align:center}
 }
 </style>
+<style id="faq-fix-2026-12-23">
+/* FAQ質問文の文節散らばり修正: flex space-betweenで文節spanが散っていた */
+.faq-item button{display:block;position:relative;text-align:left;padding-right:52px}
+.faq-item button .lb{display:inline-block}
+.faq-item .plus{position:absolute;right:6px;top:50%;transform:translateY(-50%)}
+.faq-item.open .plus{transform:translateY(-50%) rotate(45deg)}
+section[id]{scroll-margin-top:96px}
+</style>
 </head>
 <body>
 <div aria-label="イントロをスキップ" id="intro" role="button">
