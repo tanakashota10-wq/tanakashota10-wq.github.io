@@ -1,202 +1,190 @@
 <!DOCTYPE html><html lang="ja"><head><meta charset="utf-8"><meta name="viewport" content="width=device-width,initial-scale=1">
 <title>KAZE ATELIER｜2026 AW COLLECTION（架空ブランドの制作サンプル）</title>
-<meta name="description" content="架空アパレルブランドのECサイト制作サンプル。大きなモデル写真、商品グリッド、商品ページ、カートまでの導線デモ。">
-<link rel="preconnect" href="https://fonts.googleapis.com"><link href="https://fonts.googleapis.com/css2?family=Inter:wght@400;500;600;700;800&family=Noto+Sans+JP:wght@400;500;700&display=swap" rel="stylesheet">
+<meta name="description" content="架空アパレルブランドのECサイト制作サンプル。商品一覧、商品ページ、カートまでの導線デモ。">
+<!-- Google Fonts: Playfair Display / Zen Kaku Gothic New / IBM Plex Mono (SIL OFL 1.1, 商用可)。写真: Unsplash (Unsplash License, 商用可・帰属不要) -->
+<link rel="preconnect" href="https://fonts.googleapis.com"><link rel="preconnect" href="https://fonts.gstatic.com" crossorigin>
+<link href="https://fonts.googleapis.com/css2?family=Playfair+Display:ital,wght@0,600;1,500;1,700&family=Zen+Kaku+Gothic+New:wght@400;500;700&family=IBM+Plex+Mono:wght@400;500&display=swap" rel="stylesheet">
 <style>
-:root{--bg:#f4f1ec;--ink:#161616;--mut:#6f6a63;--acc:#c75b39;--line:#ddd6cc;--card:#fff}
-*{box-sizing:border-box}html{scroll-behavior:smooth}body{margin:0;background:var(--bg);color:var(--ink);font-family:"Noto Sans JP",Inter,sans-serif;overflow-x:hidden}
-img{display:block;max-width:100%}button{font:inherit;cursor:pointer}a{color:inherit;text-decoration:none}
-.sample{background:var(--ink);color:#f4f1ec;text-align:center;padding:9px 16px;font-size:12.5px;letter-spacing:.08em}
-header{position:sticky;top:0;z-index:60;background:rgba(244,241,236,.88);backdrop-filter:blur(14px);border-bottom:1px solid var(--line);display:flex;align-items:center;justify-content:space-between;padding:16px 28px}
-.logo{font-family:Inter;font-weight:800;letter-spacing:.34em;font-size:19px}.logo span{color:var(--acc)}
-nav{display:flex;gap:26px;font-size:13px;letter-spacing:.14em;font-family:Inter;font-weight:600}
-.cartBtn{background:var(--ink);color:#fff;border:0;border-radius:999px;padding:10px 18px;font-size:13px;letter-spacing:.06em}
-.hero{position:relative;min-height:92vh;display:flex;align-items:flex-end;color:#fff}
-.hero>img{position:absolute;inset:0;width:100%;height:100%;object-fit:cover;object-position:center 28%}
-.hero::after{content:"";position:absolute;inset:0;background:linear-gradient(180deg,rgba(10,10,10,.18),rgba(10,10,10,0) 40%,rgba(10,10,10,.62))}
-.heroIn{position:relative;z-index:2;padding:0 28px 64px;max-width:1280px;margin:0 auto;width:100%}
-.hero small{font-family:Inter;letter-spacing:.42em;font-size:12px;font-weight:700}
-.hero h1{font-family:Inter;font-weight:800;font-size:clamp(52px,10vw,132px);line-height:.98;letter-spacing:-.02em;margin:18px 0 14px;text-transform:uppercase}
-.hero p{font-size:16px;line-height:1.9;max-width:520px;margin:0 0 28px;color:#f0ece5}
-.cta{display:inline-block;background:#fff;color:var(--ink);border:0;padding:16px 34px;font-weight:700;letter-spacing:.1em;font-size:14px}
-.cta:hover{background:var(--acc);color:#fff}
-.marquee{background:var(--ink);color:#f4f1ec;overflow:hidden;padding:14px 0;font-family:Inter;font-weight:700;letter-spacing:.3em;font-size:13px;white-space:nowrap}
-.marquee div{display:inline-block;animation:mq 26s linear infinite}@keyframes mq{to{transform:translateX(-50%)}}
-section{padding:104px 28px}.wrap{max-width:1280px;margin:0 auto}
-.eyebrow{font-family:Inter;letter-spacing:.38em;font-size:12px;color:var(--acc);font-weight:700}
-h2{font-family:Inter;font-weight:800;font-size:clamp(34px,5.4vw,62px);letter-spacing:-.01em;margin:14px 0 12px;text-transform:uppercase}
-.lead{color:var(--mut);line-height:2;max-width:620px;margin:0 0 40px}
-.filters{display:flex;gap:10px;flex-wrap:wrap;margin-bottom:34px}
-.fbtn{border:1px solid var(--ink);background:transparent;border-radius:999px;padding:10px 22px;font-size:13px;letter-spacing:.08em}
-.fbtn.on{background:var(--ink);color:#fff}
-.grid{display:grid;grid-template-columns:repeat(4,1fr);gap:22px}
-.pcard{background:var(--card);border:1px solid var(--line);text-align:left;padding:0;overflow:hidden;transition:transform .45s ease,box-shadow .45s ease}
-.pcard:hover{transform:translateY(-6px);box-shadow:0 24px 48px rgba(22,22,22,.14)}
-.pcard .ph{aspect-ratio:3/4;overflow:hidden;background:#e9e3da}.pcard img{width:100%;height:100%;object-fit:cover;transition:transform .8s ease}
-.pcard:hover img{transform:scale(1.06)}
-.pbody{padding:16px 18px 20px}.pbody small{font-family:Inter;letter-spacing:.24em;color:var(--mut);font-size:11px}
-.pbody h3{margin:6px 0 4px;font-size:16px}.price{font-family:Inter;font-weight:700}.price s{color:var(--mut);font-weight:400;margin-right:8px}
-.tag{display:inline-block;background:var(--acc);color:#fff;font-size:11px;letter-spacing:.12em;padding:3px 10px;margin-bottom:8px;font-family:Inter;font-weight:700}
-.look{display:grid;grid-template-columns:1.2fr .8fr;gap:22px}
-.look figure{margin:0;position:relative;overflow:hidden}.look img{width:100%;height:100%;min-height:420px;object-fit:cover}
-.look figcaption{position:absolute;left:22px;bottom:20px;color:#fff;font-family:Inter;font-weight:800;letter-spacing:.22em;font-size:14px;text-shadow:0 2px 14px rgba(0,0,0,.5)}
-.cols{display:grid;grid-template-columns:repeat(3,1fr);gap:22px}
-.col{border-top:2px solid var(--ink);padding-top:22px}.col h3{margin:0 0 10px;font-size:17px}.col p{color:var(--mut);line-height:1.95;margin:0;font-size:14.5px}
-.news{background:var(--ink);color:#f4f1ec;text-align:center}
-.news h2{color:#fff}.news p{color:#c9c2b8;line-height:2}
-.newsForm{display:flex;gap:10px;justify-content:center;flex-wrap:wrap;margin-top:28px}
-.newsForm input{padding:15px 20px;border:1px solid #444;background:transparent;color:#fff;min-width:min(340px,80vw);font:inherit}
-.newsForm button{background:var(--acc);color:#fff;border:0;padding:15px 30px;font-weight:700;letter-spacing:.08em}
-footer{padding:56px 28px 110px;border-top:1px solid var(--line);color:var(--mut);font-size:13px;line-height:2}
-footer .wrap{display:flex;justify-content:space-between;gap:24px;flex-wrap:wrap}
-.pill{position:fixed;right:18px;bottom:18px;z-index:70;background:var(--ink);color:#fff;border-radius:999px;padding:13px 22px;font-size:13px;letter-spacing:.05em;box-shadow:0 14px 34px rgba(0,0,0,.28)}
-.pill b{color:#ffb59d}
-/* product modal */
-.modal{position:fixed;inset:0;z-index:80;display:none}.modal.open{display:block}
-.modalBg{position:absolute;inset:0;background:rgba(14,14,14,.62);backdrop-filter:blur(4px)}
-.sheet{position:absolute;inset:auto 0 0 0;max-height:94vh;overflow:auto;background:var(--bg);border-radius:22px 22px 0 0;padding:26px 28px 40px;animation:up .45s ease both}
-@keyframes up{from{transform:translateY(40px);opacity:0}to{transform:none;opacity:1}}
-.sheetIn{max-width:1080px;margin:0 auto;display:grid;grid-template-columns:1fr 1fr;gap:36px}
-.sheet .main{aspect-ratio:3/4;object-fit:cover;width:100%}
+*{box-sizing:border-box}html{scroll-behavior:smooth}body{margin:0;background:#eef0e6;color:#1c2416;font-family:'Zen Kaku Gothic New',sans-serif;overflow-x:hidden}
+img{display:block;max-width:100%}a{color:inherit}button,input{font:inherit}
+.sample{background:#1c2416;color:#eef0e6;font-size:11.5px;letter-spacing:.06em;padding:8px 16px;text-align:center}
+
+#opening{position:fixed;inset:0;z-index:200;display:grid;place-items:center;cursor:pointer;animation:opAuto .01s linear 1.6s forwards}
+#opening.gone{transform:translateY(-100%);transition:transform .42s cubic-bezier(.76,0,.24,1)}
+@keyframes opAuto{to{opacity:0;visibility:hidden}}
+.op-in{text-align:left;padding:24px}
+.op-name{font-size:clamp(56px,14vw,168px);line-height:.95;margin:0;font-weight:600;letter-spacing:.01em;animation:opRise .7s cubic-bezier(.22,1,.36,1) both}
+.op-sub{font-family:'IBM Plex Mono',monospace;font-size:11px;letter-spacing:.28em;margin:0 0 14px}
+.op-tap{font-size:11px;opacity:.65;margin:18px 0 0;letter-spacing:.14em}
+@keyframes opRise{from{transform:translateY(46px);opacity:0}to{transform:none;opacity:1}}
+@media(prefers-reduced-motion:reduce){#opening{display:none}.op-name{animation:none}}
+
+.mono{font-family:'IBM Plex Mono',monospace;font-size:11.5px;letter-spacing:.1em}
+header{display:flex;justify-content:space-between;align-items:center;gap:18px;padding:18px clamp(18px,4vw,56px)}
+.logo{white-space:nowrap;font-family:'Playfair Display',serif;font-weight:700;letter-spacing:.22em;font-size:22px}
+nav{display:flex;gap:24px;font-size:13px}nav a{text-decoration:none}
+.cart-btn{white-space:nowrap;background:#1c2416;color:#eef0e6;border:0;padding:12px 20px;font-weight:700;cursor:pointer}
+.databar{display:flex;gap:28px;flex-wrap:wrap;padding:12px clamp(18px,4vw,56px);border-top:1px solid #1c2416;border-bottom:1px solid #1c2416}
+.hero{position:relative;padding:clamp(24px,4vw,56px) clamp(18px,4vw,56px) 0;display:grid;grid-template-columns:64px 1fr;gap:clamp(14px,3vw,40px)}
+.vertical{writing-mode:vertical-rl;font-size:15px;letter-spacing:.5em;font-weight:700;padding-top:12px}
+.hero-main{position:relative}
+.house{background:#33402a;clip-path:polygon(50% 0,100% 16%,100% 100%,0 100%,0 16%);margin:0}
+.house img{color:transparent;width:100%;height:min(78vh,760px);object-fit:cover;object-position:center 26%}
+h1{font-family:'Playfair Display',serif;font-style:italic;font-weight:700;font-size:clamp(58px,12.5vw,196px);line-height:.94;margin:0;position:absolute;left:-.06em;bottom:5%;color:#fff;text-shadow:0 4px 34px rgba(20,26,16,.45);pointer-events:none}
+.hero-under{display:flex;justify-content:space-between;align-items:flex-end;gap:28px;flex-wrap:wrap;padding:30px 0 8px}
+.lead{line-height:2.05;font-size:15px;max-width:36em;margin:0}
+.circle-cta{width:132px;height:132px;border-radius:50%;background:#f2c230;color:#1c2416;display:grid;place-items:center;text-align:center;text-decoration:none;font-weight:700;line-height:1.6;padding:16px;flex:none}
+section{padding:clamp(60px,8vw,112px) clamp(18px,4vw,56px)}
+h2{font-size:clamp(34px,5.2vw,72px);line-height:1.3;margin:14px 0 16px;font-weight:700}
+h2 em{font-family:'Playfair Display',serif;font-style:italic;font-weight:700}
+.note{color:#525c46;line-height:2;font-size:14px;max-width:44em}
+.filters{display:flex;gap:0;border:1px solid #1c2416;width:fit-content;max-width:100%;flex-wrap:wrap;margin:30px 0 40px}
+.filters button{background:transparent;border:0;border-right:1px solid #1c241655;padding:13px 22px;cursor:pointer;font-weight:700}
+.filters button:last-child{border-right:0}.filters button.on{background:#1c2416;color:#eef0e6}
+.grid{display:grid;grid-template-columns:repeat(4,1fr);gap:clamp(16px,2.6vw,36px);align-items:start}
+.pcard{background:none;border:0;padding:0;text-align:left;cursor:pointer;color:inherit}
+.pcard:nth-child(4n+2){margin-top:56px}.pcard:nth-child(4n+4){margin-top:28px}
+.pcard .ph{display:block;overflow:hidden;background:#dde2cf}
+.pcard img{color:transparent;width:100%;aspect-ratio:3/4;object-fit:cover}
+.pcard:nth-child(4n+1) img{aspect-ratio:3/4.6}
+.pbody{display:block;padding:14px 0 0;border-top:2px solid #1c2416;margin-top:14px}
+.pbody h3{margin:0 0 6px;font-size:16px}
+.price{font-family:'IBM Plex Mono',monospace;font-size:15px}.price s{color:#7a826c;margin-right:8px}
+.tag{display:inline-block;background:#f2c230;color:#1c2416;font-size:11px;font-weight:700;padding:3px 10px;margin-bottom:8px;letter-spacing:.08em}
+.look{display:grid;grid-template-columns:.58fr .42fr;gap:clamp(18px,3.4vw,48px);align-items:end;margin-top:40px}
+.look figure{margin:0}.look img{color:transparent;width:100%;object-fit:cover}
+.look .a img{aspect-ratio:4/3}.look .b img{aspect-ratio:3/4}
+.look figcaption{margin-top:10px}
+.rules{border-top:2px solid #1c2416;margin-top:40px}
+.rule{display:grid;grid-template-columns:minmax(180px,.36fr) 1fr;gap:28px;padding:26px 0;border-bottom:1px solid #1c241644}
+.rule h3{margin:0;font-size:20px}.rule p{margin:0;color:#525c46;line-height:2;font-size:14px}
+.news{background:#1c2416;color:#eef0e6}
+.news .note{color:#c9d2b8}
+.news form{display:flex;gap:12px;flex-wrap:wrap;margin-top:28px}
+.news input{padding:16px 18px;border:1px solid #eef0e688;background:transparent;color:#fff;min-width:min(340px,82vw)}
+.news button{background:#f2c230;color:#1c2416;border:0;padding:16px 30px;font-weight:700;cursor:pointer}
+footer{padding:44px clamp(18px,4vw,56px) 90px;display:flex;justify-content:space-between;gap:24px;flex-wrap:wrap;font-size:13px;line-height:2}
+.modal{position:fixed;inset:0;z-index:120;display:none}.modal.open{display:block}
+.modal-bg{position:absolute;inset:0;background:rgba(20,26,16,.66)}
+.sheet{position:absolute;inset:auto 0 0 0;max-height:94vh;overflow:auto;background:#eef0e6;padding:28px clamp(18px,4vw,48px) 44px}
+.sheet-in{max-width:1040px;margin:0 auto;display:grid;grid-template-columns:1fr 1fr;gap:36px}
+.sheet .main{width:100%;aspect-ratio:3/4;object-fit:cover}
 .thumbs{display:grid;grid-template-columns:repeat(3,1fr);gap:10px;margin-top:10px}
-.thumbs img{aspect-ratio:1;object-fit:cover;width:100%;cursor:pointer;border:2px solid transparent}
-.thumbs img.on{border-color:var(--acc)}
-.closeX{position:absolute;top:16px;right:20px;background:var(--ink);color:#fff;border:0;width:42px;height:42px;border-radius:50%;font-size:18px}
-.sizes{display:flex;gap:10px;margin:14px 0 22px}.size{border:1px solid var(--ink);background:#fff;padding:12px 20px;min-width:56px}
-.size.on{background:var(--ink);color:#fff}.size:disabled{opacity:.32;text-decoration:line-through;cursor:not-allowed}
-.addCart{width:100%;background:var(--acc);color:#fff;border:0;padding:18px;font-weight:700;letter-spacing:.12em;font-size:15px}
-.meta{color:var(--mut);line-height:2;font-size:14px;border-top:1px solid var(--line);margin-top:24px;padding-top:18px}
-/* cart drawer */
-.drawer{position:fixed;top:0;right:0;bottom:0;width:min(400px,92vw);background:#fff;z-index:90;transform:translateX(105%);transition:transform .45s ease;padding:26px;box-shadow:-20px 0 50px rgba(0,0,0,.2);overflow:auto}
-.drawer.open{transform:none}.drawer h3{font-family:Inter;letter-spacing:.24em;margin:0 0 20px}
-.citem{display:flex;justify-content:space-between;gap:12px;border-bottom:1px solid var(--line);padding:14px 0;font-size:14px}
+.thumbs img{aspect-ratio:1;object-fit:cover;width:100%;cursor:pointer;outline:2px solid transparent}
+.thumbs img.on{outline-color:#1c2416}
+.close-x{position:absolute;top:16px;right:18px;background:#1c2416;color:#eef0e6;border:0;width:44px;height:44px;border-radius:50%;font-size:18px;cursor:pointer}
+.sizes{display:flex;gap:10px;margin:14px 0 20px;flex-wrap:wrap}
+.size{border:1px solid #1c2416;background:#fff;padding:12px 20px;min-width:56px;cursor:pointer}
+.size.on{background:#1c2416;color:#eef0e6}.size:disabled{opacity:.32;text-decoration:line-through;cursor:not-allowed}
+.add-cart{width:100%;background:#1c2416;color:#eef0e6;border:0;padding:18px;font-weight:700;cursor:pointer}
+.meta{color:#525c46;line-height:2;font-size:14px;border-top:1px solid #1c241644;margin-top:24px;padding-top:18px}
+.drawer{position:fixed;top:0;right:0;bottom:0;width:min(400px,92vw);background:#fff;z-index:130;transform:translateX(105%);transition:transform .38s cubic-bezier(.22,1,.36,1);padding:26px;overflow:auto}
+.drawer.open{transform:none}
+.citem{display:flex;justify-content:space-between;gap:12px;border-bottom:1px solid #1c241633;padding:14px 0;font-size:14px}
 .total{display:flex;justify-content:space-between;font-weight:700;font-size:17px;padding:18px 0}
-.checkout{width:100%;background:var(--ink);color:#fff;border:0;padding:17px;font-weight:700;letter-spacing:.1em}
-.note{color:var(--mut);font-size:12.5px;line-height:1.9}
-.reveal{opacity:0;transform:translateY(26px);transition:opacity .6s ease,transform .6s ease}.reveal.in{opacity:1;transform:none}
-@media(max-width:900px){nav{display:none}.grid{grid-template-columns:repeat(2,1fr)}.look,.cols,.sheetIn{grid-template-columns:1fr}section{padding:72px 20px}.heroIn{padding:0 20px 48px}header{padding:14px 20px}}
+.checkout{width:100%;background:#1c2416;color:#eef0e6;border:0;padding:17px;font-weight:700;cursor:pointer}
+@media(max-width:860px){nav{display:none}.grid{grid-template-columns:repeat(2,1fr)}.pcard:nth-child(4n+2),.pcard:nth-child(4n+4){margin-top:0}.pcard:nth-child(even){margin-top:34px}.look,.sheet-in{grid-template-columns:1fr}.hero{grid-template-columns:40px 1fr}.house img{height:56vh}.rule{grid-template-columns:1fr}}
 </style></head><body>
 <div class="sample">制作サンプルです｜KAZE ATELIERは架空ブランドで、実際の販売は行っていません</div>
-<header><a class="logo" href="#">KAZE<span>.</span></a>
-<nav><a href="#shop">SHOP</a><a href="#look">LOOKBOOK</a><a href="#about">ABOUT</a><a href="#news">NEWSLETTER</a></nav>
-<button class="cartBtn" id="cartOpen">カート（<span id="cartCount">0</span>）</button></header>
+<div id="opening" role="button" aria-label="オープニングをスキップ" style="background:#eef0e6;color:#1c2416"><div class="op-in"><p class="op-sub">2026 AUTUMN / WINTER — 全24型</p><p class="op-name">KAZE</p><p class="op-tap">タップでスキップ</p></div></div>
+<header><span class="logo">KAZE ATELIER</span><nav><a href="#shop">商品</a><a href="#look">着こなし</a><a href="#about">配送・交換</a><a href="#news">お知らせ</a></nav>
+<button class="cart-btn" id="cartOpen">カート（<span id="cartCount">0</span>）</button></header>
+<div class="databar mono"><span>2026 秋冬</span><span>全24型</span><span>¥15,000以上で送料無料</span><span>通常配送 ¥660</span><span>サイズ交換 14日以内無料</span></div>
+<div class="hero"><p class="vertical">風を、着る。2026 秋冬</p>
+<div class="hero-main"><div style="position:relative"><figure class="house"><img src="https://images.unsplash.com/photo-1529139574466-a303027c1d8b?w=1800&amp;q=80&amp;auto=format&amp;fit=crop" alt="モデル着用イメージ（Unsplash）"></figure>
+<h1>Wear<br>the wind.</h1></div>
+<div class="hero-under"><p class="lead">軽さと構築感を両立した、今季のレイヤードコレクション。フーディー、ジャケット、ワイドパンツを中心に全24型。価格は税込、素材と産地は全商品に明記します。</p>
+<a class="circle-cta" href="#shop">コレクション<br>を見る ↓</a></div></div></div>
 
-<div class="hero">
-<img src="https://images.unsplash.com/photo-1529139574466-a303027c1d8b?w=1800&q=80&auto=format&fit=crop" alt="モデル着用イメージ">
-<div class="heroIn"><small>2026 AUTUMN / WINTER</small>
-<h1>Wear<br>the wind.</h1>
-<p>軽さと構築感を両立した、今季のレイヤードコレクション。フーディー、ジャケット、ワイドパンツを中心に、全24型を展開します。</p>
-<a class="cta" href="#shop">コレクションを見る</a></div></div>
+<section id="shop"><p class="mono">商品 8点表示 — 税込／素材・在庫は商品ページで確認</p><h2>今季の<em> 8型</em>から。</h2>
+<p class="note">商品を押すと、着用写真・サイズ・在庫・素材まで確認できる商品ページが開きます。</p>
+<div class="filters" id="filters"></div><div class="grid" id="grid"></div></section>
 
-<div class="marquee"><div>FREE SHIPPING OVER ¥15,000&nbsp;&nbsp;—&nbsp;&nbsp;NEW DROP EVERY FRIDAY&nbsp;&nbsp;—&nbsp;&nbsp;FREE SHIPPING OVER ¥15,000&nbsp;&nbsp;—&nbsp;&nbsp;NEW DROP EVERY FRIDAY&nbsp;&nbsp;—&nbsp;&nbsp;</div></div>
+<section id="look" style="padding-top:0"><p class="mono">着こなし 2点</p><h2>街で、<em>重ねる。</em></h2>
+<div class="look"><figure class="a"><img src="https://images.unsplash.com/photo-1483985988355-763728e1935b?w=1400&amp;q=80&amp;auto=format&amp;fit=crop" alt="着こなしイメージ1（Unsplash）"><figcaption class="mono">着こなし 01 — 街のレイヤード</figcaption></figure>
+<figure class="b"><img src="https://images.unsplash.com/photo-1515886657613-9f3515b0c78f?w=1200&amp;q=80&amp;auto=format&amp;fit=crop" alt="着こなしイメージ2（Unsplash）"><figcaption class="mono">着こなし 02 — 休日の一着</figcaption></figure></div></section>
 
-<section id="shop"><div class="wrap">
-<p class="eyebrow reveal">SHOP ALL</p><h2 class="reveal">New arrivals</h2>
-<p class="lead reveal">商品をタップすると、着用写真・サイズ・在庫・素材まで確認できる商品ページが開きます。価格は税込表示です。</p>
-<div class="filters" id="filters"></div>
-<div class="grid" id="grid"></div>
+<section id="about" style="padding-top:0"><p class="mono">配送・交換・素材</p><h2>買う前に、<em>全部。</em></h2>
+<div class="rules">
+<div class="rule"><h3>サイズ交換は無料</h3><p>到着後14日以内、未使用品のサイズ交換の送料はこちらで負担します。サイズ表は商品ページに実寸で掲載しています。</p></div>
+<div class="rule"><h3>¥15,000以上で送料無料</h3><p>通常配送は全国一律660円。注文から2営業日以内に発送し、追跡番号をメールでお知らせします。</p></div>
+<div class="rule"><h3>素材と産地を明記</h3><p>混率・原産国・ケア方法を全商品に表示します。</p></div>
 </div></section>
 
-<section id="look" style="padding-top:0"><div class="wrap">
-<p class="eyebrow reveal">LOOKBOOK</p><h2 class="reveal">Styled by you</h2>
-<div class="look">
-<figure class="reveal"><img src="https://images.unsplash.com/photo-1483985988355-763728e1935b?w=1400&q=80&auto=format&fit=crop" alt="ルック1"><figcaption>LOOK 01 — CITY LAYER</figcaption></figure>
-<figure class="reveal"><img src="https://images.unsplash.com/photo-1515886657613-9f3515b0c78f?w=1200&q=80&auto=format&fit=crop" alt="ルック2"><figcaption>LOOK 02 — OFF DUTY</figcaption></figure>
-</div></div></section>
+<section class="news" id="news"><p class="mono">お知らせ — 発売前日にメール</p><h2>新作を、<em>先に。</em></h2>
+<p class="note">新作と再入荷のお知らせを、発売の前日にメールでお届けします（サンプルのため送信されません）。</p>
+<form id="newsForm"><input type="email" required placeholder="メールアドレス" aria-label="メールアドレス"><button type="submit">登録する</button></form>
+<p class="note" id="newsMsg" role="status"></p></section>
+<footer><span>KAZE ATELIER — 架空ブランドの制作サンプル<br>実在の店舗・商品とは関係ありません。写真はUnsplashのイメージです。</span>
+<span>特定商取引法に基づく表記（サンプル）<br>配送・返品について（サンプル）<br><a href="./index.html">サンプル一覧へ</a>　<a href="./index.html#contact">自分の店用に相談する</a></span></footer>
 
-<section id="about" style="padding-top:0"><div class="wrap">
-<p class="eyebrow reveal">WHY KAZE</p><h2 class="reveal">Built to move</h2>
-<div class="cols">
-<div class="col reveal"><h3>サイズ交換は無料</h3><p>到着後14日以内、未使用品のサイズ交換の送料はこちらで負担します。サイズ表は商品ページに実寸で掲載しています。</p></div>
-<div class="col reveal"><h3>15,000円以上で送料無料</h3><p>通常配送は全国一律660円。注文から2営業日以内に発送し、追跡番号をメールでお知らせします。</p></div>
-<div class="col reveal"><h3>素材と産地を明記</h3><p>混率・原産国・ケア方法を全商品に表示。長く着られる縫製仕様を、価格の内訳とあわせて公開しています。</p></div>
-</div></div></section>
-
-<section class="news" id="news"><div class="wrap">
-<p class="eyebrow">NEWSLETTER</p><h2>First access</h2>
-<p>新作ドロップと再入荷のお知らせを、発売の前日にメールでお届けします。</p>
-<form class="newsForm" id="newsForm"><input type="email" required placeholder="メールアドレス" aria-label="メールアドレス"><button type="submit">登録する</button></form>
-<p class="note" id="newsMsg" style="color:#c9c2b8"></p>
-</div></section>
-
-<footer><div class="wrap">
-<div><b style="color:var(--ink);font-family:Inter;letter-spacing:.3em">KAZE ATELIER</b><br>架空ブランドの制作サンプルです。実在の店舗・商品とは関係ありません。</div>
-<div>特定商取引法に基づく表記（サンプル）<br>配送・返品について（サンプル）<br>プライバシーポリシー（サンプル）</div>
-</div></footer>
-
-<a class="pill" href="./index.html#contact">制作サンプルです｜<b>相談する →</b></a>
-
-<div class="modal" id="modal" role="dialog" aria-modal="true"><div class="modalBg" id="modalBg"></div>
-<div class="sheet"><button class="closeX" id="closeX" aria-label="閉じる">×</button><div class="sheetIn" id="sheetIn"></div></div></div>
-
-<aside class="drawer" id="drawer"><h3>YOUR CART</h3><div id="cartItems"></div>
+<div class="modal" id="modal" role="dialog" aria-modal="true"><div class="modal-bg" id="modalBg"></div>
+<div class="sheet"><button class="close-x" id="closeX" aria-label="閉じる">×</button><div class="sheet-in" id="sheetIn"></div></div></div>
+<aside class="drawer" id="drawer"><h3 style="margin:0 0 18px">カート</h3><div id="cartItems"></div>
 <div class="total"><span>合計（税込）</span><span id="cartTotal">¥0</span></div>
 <button class="checkout" id="checkoutBtn">購入手続きへ（デモ）</button>
-<p class="note">※制作サンプルのため、実際の注文・決済は行われません。実店舗版では決済・在庫・配送と接続します。</p>
-<button class="fbtn" id="drawerClose" style="margin-top:8px">閉じる</button></aside>
-
+<p class="note">制作サンプルのため、実際の注文・決済は行われません。実店舗版では決済・在庫・配送と接続します。</p>
+<button class="size" id="drawerClose" style="margin-top:8px">閉じる</button></aside>
 <script>
-const U=id=>`https://images.unsplash.com/photo-${id}?w=900&q=80&auto=format&fit=crop`;
+const U=id=>'https://images.unsplash.com/photo-'+id+'?w=900&q=80&auto=format&fit=crop';
 const PRODUCTS=[
-{id:1,name:"ヘビーウェイト フーディー",cat:"tops",price:14800,was:18500,tag:"NEW",img:"1556821840-3a63f95609a7",sub:["1523381210434-271e8be1f52b","1445205170230-053b83016050"],desc:"480gの裏起毛スウェット。フードは二重仕立てで、洗濯後も形が崩れにくい仕様です。",mat:"綿80%・ポリエステル20%／日本製"},
-{id:2,name:"レザーライダース ジャケット",cat:"outer",price:49800,tag:"LIMITED",img:"1551028719-00167b16eac5",sub:["1529139574466-a303027c1d8b","1483985988355-763728e1935b"],desc:"しなやかなラムレザーを使ったシングルライダース。裏地は滑りのよいキュプラです。",mat:"表地：羊革／裏地：キュプラ100%"},
-{id:3,name:"グラフィック Tシャツ",cat:"tops",price:6800,img:"1521572163474-6864f9cf17ab",sub:["1576566588028-4147f3842f27","1523381210434-271e8be1f52b"],desc:"220gの天竺素材。首回りは伸びにくいバインダーネック仕様です。",mat:"綿100%／ポルトガル製"},
-{id:4,name:"テーラード コート",cat:"outer",price:42800,was:52000,img:"1496747611176-843222e1e57c",sub:["1509631179647-0177331693ae","1515886657613-9f3515b0c78f"],desc:"ウール混のロングコート。肩のラインを落とし、厚手のニットの上からも羽織れます。",mat:"毛70%・ポリエステル30%"},
-{id:5,name:"ワイド デニムパンツ",cat:"bottoms",price:16800,tag:"NEW",img:"1542272604-787c3835535d",sub:["1445205170230-053b83016050","1523381210434-271e8be1f52b"],desc:"14ozセルビッチデニム。裾上げは無料で承ります。",mat:"綿100%／岡山デニム"},
-{id:6,name:"ミリタリー フィールドジャケット",cat:"outer",price:29800,img:"1591047139829-d91aecb6caea",sub:["1552374196-c4e7ffc6e126","1441986300917-64674bd600d8"],desc:"撥水加工のコットンナイロン。ポケットは内側を含め6つ配置しています。",mat:"綿65%・ナイロン35%／撥水加工"},
-{id:7,name:"プリント スウェット",cat:"tops",price:11800,img:"1576566588028-4147f3842f27",sub:["1556821840-3a63f95609a7","1521572163474-6864f9cf17ab"],desc:"胸元に小さく刺繍を入れたクルーネック。裏毛で春秋に着回せます。",mat:"綿85%・ポリエステル15%"},
-{id:8,name:"ストレート スラックス",cat:"bottoms",price:15800,was:19800,img:"1552374196-c4e7ffc6e126",sub:["1591047139829-d91aecb6caea","1542272604-787c3835535d"],desc:"センタープレス入りのウールライク素材。家庭洗濯が可能です。",mat:"ポリエステル100%／家庭洗濯可"}];
-const CATS=[["all","すべて"],["outer","アウター"],["tops","トップス"],["bottoms","ボトムス"]];
-const yen=n=>"¥"+n.toLocaleString("ja-JP");
-let filter="all",cart=[],cur=null,curSize=null;
-const filtersEl=document.getElementById("filters"),grid=document.getElementById("grid");
-filtersEl.innerHTML=CATS.map(([k,l])=>`<button class="fbtn${k==="all"?" on":""}" data-k="${k}">${l}</button>`).join("");
-filtersEl.onclick=e=>{const b=e.target.closest("[data-k]");if(!b)return;filter=b.dataset.k;
-[...filtersEl.children].forEach(x=>x.classList.toggle("on",x===b));render();};
-function render(){grid.innerHTML=PRODUCTS.filter(p=>filter==="all"||p.cat===filter).map(p=>`
-<button class="pcard" data-id="${p.id}"><span class="ph" style="display:block"><img src="${U(p.img)}" alt="${p.name}" loading="lazy"></span>
-<span class="pbody" style="display:block">${p.tag?`<span class="tag">${p.tag}</span><br>`:""}<small>${p.cat.toUpperCase()}</small>
-<h3>${p.name}</h3><span class="price">${p.was?`<s>${yen(p.was)}</s>`:""}${yen(p.price)}</span></span></button>`).join("");}
+{id:1,name:'ヘビーウェイト フーディー',cat:'tops',catJ:'トップス',price:14800,was:18500,tag:'新作',img:'1556821840-3a63f95609a7',sub:['1523381210434-271e8be1f52b','1445205170230-053b83016050'],desc:'480gの裏起毛スウェット。フードは二重仕立てで、洗濯後も形が崩れにくい仕様です。',mat:'綿80%・ポリエステル20%／日本製'},
+{id:2,name:'レザーライダース ジャケット',cat:'outer',catJ:'アウター',price:49800,tag:'数量限定',img:'1551028719-00167b16eac5',sub:['1529139574466-a303027c1d8b','1483985988355-763728e1935b'],desc:'しなやかなラムレザーを使ったシングルライダース。裏地は滑りのよいキュプラです。',mat:'表地：羊革／裏地：キュプラ100%'},
+{id:3,name:'グラフィック Tシャツ',cat:'tops',catJ:'トップス',price:6800,img:'1521572163474-6864f9cf17ab',sub:['1576566588028-4147f3842f27','1523381210434-271e8be1f52b'],desc:'220gの天竺素材。首回りは伸びにくいバインダーネック仕様です。',mat:'綿100%／ポルトガル製'},
+{id:4,name:'テーラード コート',cat:'outer',catJ:'アウター',price:42800,was:52000,img:'1496747611176-843222e1e57c',sub:['1509631179647-0177331693ae','1515886657613-9f3515b0c78f'],desc:'ウール混のロングコート。肩のラインを落とし、厚手のニットの上からも羽織れます。',mat:'毛70%・ポリエステル30%'},
+{id:5,name:'ワイド デニムパンツ',cat:'bottoms',catJ:'ボトムス',price:16800,tag:'新作',img:'1542272604-787c3835535d',sub:['1445205170230-053b83016050','1523381210434-271e8be1f52b'],desc:'14ozセルビッチデニム。裾上げは無料で承ります。',mat:'綿100%／岡山デニム'},
+{id:6,name:'ミリタリー フィールドジャケット',cat:'outer',catJ:'アウター',price:29800,img:'1591047139829-d91aecb6caea',sub:['1552374196-c4e7ffc6e126','1441986300917-64674bd600d8'],desc:'撥水加工のコットンナイロン。ポケットは内側を含め6つ配置しています。',mat:'綿65%・ナイロン35%／撥水加工'},
+{id:7,name:'プリント スウェット',cat:'tops',catJ:'トップス',price:11800,img:'1576566588028-4147f3842f27',sub:['1556821840-3a63f95609a7','1521572163474-6864f9cf17ab'],desc:'胸元に小さく刺繍を入れたクルーネック。裏毛で春秋に着回せます。',mat:'綿85%・ポリエステル15%'},
+{id:8,name:'ストレート スラックス',cat:'bottoms',catJ:'ボトムス',price:15800,was:19800,img:'1552374196-c4e7ffc6e126',sub:['1591047139829-d91aecb6caea','1542272604-787c3835535d'],desc:'センタープレス入りのウールライク素材。家庭洗濯が可能です。',mat:'ポリエステル100%／家庭洗濯可'}];
+const CATS=[['all','すべて'],['outer','アウター'],['tops','トップス'],['bottoms','ボトムス']];
+const yen=n=>'¥'+n.toLocaleString('ja-JP');
+let filter='all',cart=[],cur=null,curSize=null;
+const filtersEl=document.getElementById('filters'),grid=document.getElementById('grid');
+filtersEl.innerHTML=CATS.map(c=>'<button class="'+(c[0]==='all'?'on':'')+'" data-k="'+c[0]+'">'+c[1]+'</button>').join('');
+filtersEl.onclick=e=>{const b=e.target.closest('[data-k]');if(!b)return;filter=b.dataset.k;
+[...filtersEl.children].forEach(x=>x.classList.toggle('on',x===b));render();};
+function render(){grid.innerHTML=PRODUCTS.filter(p=>filter==='all'||p.cat===filter).map(p=>
+'<button class="pcard" data-id="'+p.id+'"><span class="ph"><img src="'+U(p.img)+'" alt="'+p.name+'（イメージ写真）" loading="lazy"></span>'+
+'<span class="pbody">'+(p.tag?'<span class="tag">'+p.tag+'</span><br>':'')+'<span class="mono">'+p.catJ+'／2026 秋冬</span><h3>'+p.name+'</h3>'+
+'<span class="price">'+(p.was?'<s>'+yen(p.was)+'</s>':'')+yen(p.price)+'</span></span></button>').join('');}
 render();
-grid.onclick=e=>{const c=e.target.closest("[data-id]");if(c)openProduct(+c.dataset.id);};
-const modal=document.getElementById("modal"),sheetIn=document.getElementById("sheetIn");
-function openProduct(id){cur=PRODUCTS.find(p=>p.id===id);curSize=null;
-const imgs=[cur.img,...cur.sub];
-sheetIn.innerHTML=`<div><img class="main" id="mainImg" src="${U(cur.img)}" alt="${cur.name}">
-<div class="thumbs">${imgs.map((im,i)=>`<img src="${U(im)}" data-im="${im}" class="${i===0?"on":""}" alt="着用写真${i+1}">`).join("")}</div></div>
-<div><p class="eyebrow">${cur.cat.toUpperCase()} / 2026 AW</p>
-<h2 style="font-family:'Noto Sans JP';text-transform:none;font-size:clamp(26px,4vw,38px)">${cur.name}</h2>
-<p class="price" style="font-size:22px">${cur.was?`<s>${yen(cur.was)}</s>`:""}${yen(cur.price)}<small style="color:var(--mut);font-weight:400">（税込）</small></p>
-<p style="line-height:2;color:var(--mut)">${cur.desc}</p>
-<p style="font-weight:700;margin:20px 0 0">サイズを選ぶ</p>
-<div class="sizes">${["S","M","L","XL"].map(s=>`<button class="size" data-s="${s}" ${s==="XL"&&cur.id===2?"disabled":""}>${s}</button>`).join("")}</div>
-<p class="note" id="sizeMsg">在庫：M・Lは残りわずかです（サンプル表示）</p>
-<button class="addCart" id="addCart">カートに入れる</button>
-<div class="meta">素材：${cur.mat}<br>配送：2営業日以内に発送／15,000円以上で送料無料<br>返品：到着後14日以内、サイズ交換は無料</div></div>`;
-modal.classList.add("open");document.body.style.overflow="hidden";
-sheetIn.querySelector(".thumbs").onclick=e=>{const t=e.target.closest("[data-im]");if(!t)return;
-document.getElementById("mainImg").src=U(t.dataset.im);
-[...sheetIn.querySelectorAll(".thumbs img")].forEach(x=>x.classList.toggle("on",x===t));};
-sheetIn.querySelector(".sizes").onclick=e=>{const b=e.target.closest("[data-s]");if(!b||b.disabled)return;curSize=b.dataset.s;
-[...sheetIn.querySelectorAll(".size")].forEach(x=>x.classList.toggle("on",x===b));
-document.getElementById("sizeMsg").textContent=`サイズ ${curSize} を選択中です。`;};
-document.getElementById("addCart").onclick=()=>{if(!curSize){document.getElementById("sizeMsg").textContent="先にサイズを選んでください。";return;}
+grid.onclick=e=>{const c=e.target.closest('[data-id]');if(c)openProduct(+c.dataset.id);};
+const modal=document.getElementById('modal'),sheetIn=document.getElementById('sheetIn');
+function openProduct(id){cur=PRODUCTS.find(p=>p.id===id);curSize=null;const imgs=[cur.img,...cur.sub];
+sheetIn.innerHTML='<div><img class="main" id="mainImg" src="'+U(cur.img)+'" alt="'+cur.name+'（イメージ写真）">'+
+'<div class="thumbs">'+imgs.map((im,i)=>'<img src="'+U(im)+'" data-im="'+im+'" class="'+(i===0?'on':'')+'" alt="着用写真'+(i+1)+'">').join('')+'</div></div>'+
+'<div><p class="mono">'+cur.catJ+'／2026 秋冬</p><h2 style="font-size:clamp(26px,4vw,40px)">'+cur.name+'</h2>'+
+'<p class="price" style="font-size:22px">'+(cur.was?'<s>'+yen(cur.was)+'</s>':'')+yen(cur.price)+'（税込）</p>'+
+'<p class="note">'+cur.desc+'</p><p style="font-weight:700;margin:20px 0 0">サイズを選ぶ</p>'+
+'<div class="sizes">'+['S','M','L','XL'].map(s=>'<button class="size" data-s="'+s+'" '+(s==='XL'&&cur.id===2?'disabled':'')+'>'+s+'</button>').join('')+'</div>'+
+'<p class="note" id="sizeMsg">在庫：M・Lは残りわずかです（サンプル表示）</p>'+
+'<button class="add-cart" id="addCart">カートに入れる</button>'+
+'<div class="meta">素材：'+cur.mat+'<br>配送：2営業日以内に発送／¥15,000以上で送料無料（通常¥660）<br>返品：到着後14日以内、サイズ交換は無料</div></div>';
+modal.classList.add('open');document.body.style.overflow='hidden';
+sheetIn.querySelector('.thumbs').onclick=e=>{const t=e.target.closest('[data-im]');if(!t)return;
+document.getElementById('mainImg').src=U(t.dataset.im);
+[...sheetIn.querySelectorAll('.thumbs img')].forEach(x=>x.classList.toggle('on',x===t));};
+sheetIn.querySelector('.sizes').onclick=e=>{const b=e.target.closest('[data-s]');if(!b||b.disabled)return;curSize=b.dataset.s;
+[...sheetIn.querySelectorAll('.size')].forEach(x=>x.classList.toggle('on',x===b));
+document.getElementById('sizeMsg').textContent='サイズ '+curSize+' を選択中です。';};
+document.getElementById('addCart').onclick=()=>{if(!curSize){document.getElementById('sizeMsg').textContent='先にサイズを選んでください。';return;}
 cart.push({name:cur.name,size:curSize,price:cur.price});updateCart();closeModal();openDrawer();};}
-function closeModal(){modal.classList.remove("open");document.body.style.overflow="";}
-document.getElementById("closeX").onclick=closeModal;
-document.getElementById("modalBg").onclick=closeModal;
-const drawer=document.getElementById("drawer");
-function updateCart(){document.getElementById("cartCount").textContent=cart.length;
-document.getElementById("cartItems").innerHTML=cart.length?cart.map((c,i)=>`<div class="citem"><span>${c.name}<br><small style="color:var(--mut)">サイズ ${c.size}</small></span><span>${yen(c.price)} <button data-del="${i}" style="border:0;background:none;color:var(--acc)">削除</button></span></div>`).join(""):'<p class="note">カートは空です。商品ページからサイズを選んで追加してください。</p>';
-document.getElementById("cartTotal").textContent=yen(cart.reduce((a,c)=>a+c.price,0));}
+function closeModal(){modal.classList.remove('open');document.body.style.overflow='';}
+document.getElementById('closeX').onclick=closeModal;document.getElementById('modalBg').onclick=closeModal;
+const drawer=document.getElementById('drawer');
+function updateCart(){document.getElementById('cartCount').textContent=cart.length;
+document.getElementById('cartItems').innerHTML=cart.length?cart.map((c,i)=>'<div class="citem"><span>'+c.name+'<br><small>サイズ '+c.size+'</small></span><span>'+yen(c.price)+' <button data-del="'+i+'" style="border:0;background:none;color:#8a2b12;cursor:pointer">削除</button></span></div>').join(''):'<p class="note">カートは空です。商品ページからサイズを選んで追加してください。</p>';
+document.getElementById('cartTotal').textContent=yen(cart.reduce((a,c)=>a+c.price,0));}
 updateCart();
-document.getElementById("cartItems").onclick=e=>{const b=e.target.closest("[data-del]");if(!b)return;cart.splice(+b.dataset.del,1);updateCart();};
-function openDrawer(){drawer.classList.add("open");}
-document.getElementById("cartOpen").onclick=openDrawer;
-document.getElementById("drawerClose").onclick=()=>drawer.classList.remove("open");
-document.getElementById("checkoutBtn").onclick=()=>{alert(cart.length?"デモのため購入は完了しません。実店舗版ではここから決済へ進みます。":"カートに商品が入っていません。");};
-document.getElementById("newsForm").onsubmit=e=>{e.preventDefault();
-document.getElementById("newsMsg").textContent="登録を受け付けました（サンプルのため実際には送信されません）。";e.target.reset();};
-const io=new IntersectionObserver(es=>es.forEach(x=>{if(x.isIntersecting)x.target.classList.add("in")}),{threshold:.12});
-document.querySelectorAll(".reveal").forEach(el=>io.observe(el));
+document.getElementById('cartItems').onclick=e=>{const b=e.target.closest('[data-del]');if(!b)return;cart.splice(+b.dataset.del,1);updateCart();};
+function openDrawer(){drawer.classList.add('open');}
+document.getElementById('cartOpen').onclick=openDrawer;
+document.getElementById('drawerClose').onclick=()=>drawer.classList.remove('open');
+document.getElementById('checkoutBtn').onclick=()=>{alert(cart.length?'デモのため購入は完了しません。実店舗版ではここから決済へ進みます。':'カートに商品が入っていません。');};
+document.getElementById('newsForm').onsubmit=e=>{e.preventDefault();
+document.getElementById('newsMsg').textContent='登録を受け付けました（サンプルのため実際には送信されません）。';e.target.reset();};
+</script><script>
+(function(){var o=document.getElementById('opening');if(!o)return;
+function kill(){o.classList.add('gone');setTimeout(function(){o.remove()},450)}
+o.addEventListener('click',kill);setTimeout(kill,950);})();
 </script></body></html>
