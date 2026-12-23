@@ -22,8 +22,7 @@ a{color:inherit;text-decoration:none}button{font:inherit;cursor:pointer}
 .hero{position:relative;min-height:calc(100svh - 37px);overflow:hidden;display:flex;flex-direction:column;justify-content:flex-end;isolation:isolate;background:#0E0E0E}
 /* 写真は斜めスラッシュ形状に切り抜く。巨大英字が黒地と写真の境界を跨ぐ */
 .hero-bg{position:absolute;inset:0;z-index:-2;clip-path:polygon(57% 0,100% 0,100% 100%,31% 100%)}
-.hero-bg img{filter:grayscale(.3) contrast(1.12) brightness(.82);animation:herodrift 16s ease-in-out infinite alternate}
-@keyframes herodrift{from{transform:scale(1.14) translateX(0)}to{transform:scale(1.14) translateX(-3%)}}
+.hero-bg img{filter:grayscale(.3) contrast(1.12) brightness(.82);transform:scale(1.08)}
 .hero-slash{position:absolute;inset:0;background:#F4F4F0;z-index:-1;clip-path:polygon(55.9% 0,56.6% 0,30.6% 100%,29.9% 100%)}
 /* 実情報バー: 料金・回数・条件を11pxで最上部に */
 .info-bar{position:relative;z-index:3;background:#F4F4F0;color:#0E0E0E;display:flex;flex-wrap:wrap;gap:2px 32px;padding:8px 32px 8px 76px;margin-bottom:auto}
@@ -35,9 +34,9 @@ a{color:inherit;text-decoration:none}button{font:inherit;cursor:pointer}
 .hero .kicker{color:#F4F4F0}
 .hero h1{margin:10px 0 0;font-family:Anton,sans-serif;font-size:clamp(58px,9.6vw,124px);line-height:1.02;text-transform:uppercase}
 .hero h1 .line{display:block;overflow:hidden}
-.hero h1 .line>span{display:block;padding:.04em 0;animation:maskup .75s cubic-bezier(.215,.61,.355,1) both}
-.hero h1 .line:nth-child(2)>span{animation-delay:.07s;margin-left:20vw}
-.hero h1 .line:nth-child(3)>span{animation-delay:.14s;margin-left:7vw}
+.hero h1 .line>span{display:block;padding:.04em 0;animation:maskup .9s cubic-bezier(.215,.61,.355,1) 1.05s both}
+.hero h1 .line:nth-child(2)>span{animation-delay:1.18s;margin-left:20vw}
+.hero h1 .line:nth-child(3)>span{animation-delay:1.31s;margin-left:7vw}
 @keyframes maskup{from{transform:translateY(110%)}to{transform:none}}
 .hero h1 .out{color:transparent;-webkit-text-stroke:2px #F4F4F0}
 .hero-lead{max-width:30em;font-size:clamp(16px,2vw,20px);font-weight:700;margin:14px 0 0 7vw;text-shadow:0 2px 18px #000}
@@ -47,7 +46,6 @@ a{color:inherit;text-decoration:none}button{font:inherit;cursor:pointer}
 /* CTAはライムの円1個。スラブ上辺と写真の境界を跨いで置く(ヒーローのライムはここだけ) */
 .cta-circle{position:absolute;right:56px;top:-74px;width:148px;height:148px;border-radius:50%;background:#C6F135;color:#0E0E0E;display:grid;place-items:center;text-align:center;font-weight:900;font-size:17px;line-height:1.45;z-index:4;transition:transform .45s cubic-bezier(.215,.61,.355,1)}
 .cta-circle small{display:block;font-family:Anton,sans-serif;font-size:22px;line-height:1;margin-top:2px}
-.cta-circle:hover{transform:translateY(-8px) rotate(-4deg)}
 .hero-price{display:flex;align-items:baseline;gap:8px 20px;flex-wrap:wrap}
 .hero-price .amt{font-family:Anton,sans-serif;font-size:clamp(48px,6.5vw,76px);line-height:1}
 .hero-price .spec{font-weight:900;line-height:1.5}
@@ -56,9 +54,8 @@ a{color:inherit;text-decoration:none}button{font:inherit;cursor:pointer}
 .cta-sub{display:inline-block;border:2px solid #0E0E0E;color:#0E0E0E;font-weight:900;padding:15px 26px}
 .hero-light{grid-column:1/-1;border-top:2px solid #0E0E0E;padding-top:8px;font-size:13px;font-weight:700;display:flex;flex-wrap:wrap;gap:4px 24px}
 .hero-light b{font-weight:900}
-.marquee{position:relative;z-index:2;background:#0E0E0E;color:#F4F4F0;overflow:hidden;border-top:1px solid #F4F4F033}
-.marquee-track{display:flex;width:max-content;padding:7px 0;font-family:Anton,"Noto Sans JP",sans-serif;font-weight:900;font-size:20px;text-transform:uppercase;white-space:nowrap;animation:run 18s linear infinite}
-@keyframes run{to{transform:translateX(-50%)}}
+.marquee{display:none;position:relative;z-index:2;background:#0E0E0E;color:#F4F4F0;overflow:hidden;border-top:1px solid #F4F4F033}
+.marquee-track{display:flex;width:max-content;padding:7px 0;font-family:Anton,"Noto Sans JP",sans-serif;font-weight:900;font-size:20px;text-transform:uppercase;white-space:nowrap;}
 /* --- 店の中を進む: スライス帯(署名の動き)。ライムは進捗バーのみ --- */
 .journey{position:relative;height:320vh;background:#0E0E0E}
 .stage{position:sticky;top:0;height:100svh;overflow:hidden}
@@ -88,7 +85,6 @@ a{color:inherit;text-decoration:none}button{font:inherit;cursor:pointer}
 .why-row p{margin:0;color:#F4F4F0CC}
 .why .cta-line{margin-top:40px}
 .btn-paper{display:inline-block;background:#F4F4F0;color:#0E0E0E;font-weight:900;padding:16px 30px;clip-path:polygon(0 0,100% 0,calc(100% - 16px) 100%,0 100%);transition:transform .45s cubic-bezier(.215,.61,.355,1)}
-.btn-paper:hover{transform:translateX(8px)}
 /* --- コース: 罫線の表。ライムは標準(月8回・週2回)の行だけ --- */
 .courses{padding:96px 32px 80px;background:#F4F4F0;color:#0E0E0E}
 .courses-in{max-width:1120px;margin:0 auto}
@@ -139,7 +135,6 @@ form{display:grid;gap:14px}
 form label{font-size:13px;font-weight:900;letter-spacing:.08em;display:grid;gap:6px}
 input[type=text],select{padding:15px 16px;border:2px solid #0E0E0E;background:#fff;color:#0E0E0E;font:inherit;width:100%;border-radius:0}
 .submit{margin-top:10px;background:#C6F135;color:#0E0E0E;border:0;padding:18px 32px;font-weight:900;font-size:17px;clip-path:polygon(0 0,100% 0,calc(100% - 16px) 100%,0 100%);transition:transform .45s cubic-bezier(.215,.61,.355,1)}
-.submit:hover{transform:translateX(8px)}
 .toast{font-weight:900;min-height:1.7em}
 .trial-photo{clip-path:polygon(0 14%,22% 0,100% 0,100% 86%,78% 100%,0 100%);min-height:420px}
 .trial-photo img{filter:grayscale(.35) contrast(1.12)}
@@ -149,7 +144,6 @@ input[type=text],select{padding:15px 16px;border:2px solid #0E0E0E;background:#f
 .cta .big{font-family:Anton,"Noto Sans JP",sans-serif;font-size:clamp(52px,9vw,116px);line-height:1;text-transform:uppercase}
 .cta p{margin:16px 0 0;font-weight:700;max-width:38em}
 .dm{display:inline-block;margin-top:28px;background:#0E0E0E;color:#F4F4F0;padding:17px 32px;font-weight:900;clip-path:polygon(0 0,100% 0,calc(100% - 16px) 100%,0 100%);transition:transform .45s cubic-bezier(.215,.61,.355,1)}
-.dm:hover{transform:translateX(8px)}
 footer{padding:56px 32px 32px;font-size:13px;color:#F4F4F099}
 .fixed-cta{position:fixed;left:16px;right:16px;bottom:16px;z-index:997;display:none;text-align:center;background:#F4F4F0;color:#0E0E0E;border:2px solid #0E0E0E;font-weight:900;padding:16px;box-shadow:0 12px 36px #0009}
 @media(max-width:820px){
@@ -196,9 +190,21 @@ footer{padding:56px 32px 32px;font-size:13px;color:#F4F4F099}
  .hero h1{font-size:clamp(54px,10vw,118px)}
  .hero-in{padding-top:20px}.hero-lead{margin-top:12px}
 }
+
+/* オープニング: AHKAHの色面振り切り＋かえるの巨大文字跨ぎ。ライム全面が斜めに大きく抜ける */
+.opening{position:fixed;inset:0;z-index:9999;background:#C6F135;color:#0E0E0E;display:grid;place-items:center;cursor:pointer;animation:openSlash .65s cubic-bezier(.76,0,.24,1) .95s forwards}
+@keyframes openSlash{to{transform:translateX(-102%) skewX(-6deg);visibility:hidden;pointer-events:none}}
+.opening .oname{font-family:Anton,sans-serif;font-size:clamp(64px,16vw,210px);line-height:.95;text-transform:uppercase;overflow:hidden;text-align:left}
+.opening .oname span{display:block;animation:orise .85s cubic-bezier(.215,.61,.355,1) both}
+.opening .oname span:last-child{margin-left:18vw;color:transparent;-webkit-text-stroke:3px #0E0E0E;animation-delay:.12s}
+@keyframes orise{from{transform:translateY(110%)}to{transform:none}}
+.opening .odata{position:absolute;left:28px;bottom:24px;font-family:"IBM Plex Mono",monospace;font-size:11px;font-weight:700;letter-spacing:.2em}
+.opening .ov{position:absolute;right:28px;top:24px;writing-mode:vertical-rl;font-weight:900;letter-spacing:.34em}
+.opening.skip{display:none}
+@media(prefers-reduced-motion:reduce){.opening{display:none}.hero h1 .line>span{animation:none}}
 @media(prefers-reduced-motion:reduce){*{animation:none!important;transition:none!important}html{scroll-behavior:auto}}
 </style></head><body>
-<div class="notice mono"><span>制作サンプルLP｜架空の店舗です</span><span>KITA FORGE GYM — SAMPLE</span></div>
+<div class="opening" aria-hidden="true"><div class="oname"><span>Forge</span><span>Body.</span></div><div class="ov">完全予約制 60 MIN</div><div class="odata">月8回・週2回 ¥34,800｜体験してから決める</div></div><div class="notice mono"><span>制作サンプルLP｜架空の店舗です</span><span>KITA FORGE GYM — SAMPLE</span></div>
 <header class="hero">
  <div class="info-bar mono"><span><b>スタンダード 月8回・週2回 ¥34,800</b></span><span>60分マンツーマン</span><span>入会金0円（サンプル表示）</span><span>体験してから決める</span></div>
  <div class="vband mono" aria-hidden="true"><span>パーソナル専門 — 完全予約制 — 60 MIN — KITA FORGE GYM</span></div>
@@ -399,4 +405,4 @@ addEventListener('scroll',function(){
  }
  addEventListener('scroll',u,{passive:true});u();
 })();
-</script></body></html>
+</script><script>(function(){var o=document.querySelector('.opening');if(!o)return;o.addEventListener('click',function(){o.classList.add('skip')});setTimeout(function(){o.classList.add('skip')},1750);})();</script></body></html>

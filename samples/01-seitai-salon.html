@@ -52,132 +52,13 @@ button{font:inherit;cursor:pointer;color:inherit}
 .infobar b{color:var(--navy);font-weight:700;margin-right:10px}
 .infobar .num{color:var(--navy);font-size:14px}
 .scrollhint i{display:block;width:1px;height:44px;background:var(--navy);
- transform-origin:top;animation:drop 2.8s ease-in-out infinite}
-@keyframes drop{0%{transform:scaleY(0)}55%{transform:scaleY(1)}100%{transform:scaleY(1);opacity:0}}
+}
 
 /* 署名の動きはこれ1つ: 呼吸する形 */
 .blobwrap{position:relative;aspect-ratio:1;width:112%;margin-right:-12%}
 .blob{position:absolute;inset:6%;overflow:hidden;background:var(--mist);
- animation:breathe 9s ease-in-out infinite alternate;
  border-radius:72% 28% 64% 36%/56% 44% 58% 42%}
-.blob img{animation:blobimg 14s ease-in-out infinite alternate}
-@keyframes breathe{
- 0%{border-radius:72% 28% 64% 36%/56% 44% 58% 42%;transform:scale(1)}
- 50%{border-radius:58% 42% 48% 52%/46% 58% 42% 56%;transform:scale(1.025)}
- 100%{border-radius:64% 36% 56% 44%/52% 48% 64% 36%;transform:scale(1)}}
-@keyframes blobimg{from{transform:scale(1.14) translate(-2%,0)}to{transform:scale(1.14) translate(2%,-2%)}}
-.ring{position:absolute;inset:6%;border:1px solid rgba(94,140,123,.55);pointer-events:none;
- border-radius:72% 28% 64% 36%/56% 44% 58% 42%;animation:ripple 5.2s ease-out infinite}
-.ring.r2{animation-delay:2.6s}
-@keyframes ripple{0%{transform:scale(1);opacity:.7}100%{transform:scale(1.2);opacity:0}}
-/* 縦書きの看板帯: 形の右縁を跨ぐ */
-.vband{position:absolute;right:13%;top:4%;z-index:3;background:var(--navy);color:var(--paper);
- writing-mode:vertical-rl;font-family:"Shippori Mincho B1",serif;font-size:15px;font-weight:500;
- letter-spacing:.34em;padding:22px 11px 18px}
-/* 円CTAはこの1個だけ。呼吸に合わせてわずかに膨らむ */
-.circle-cta{position:absolute;left:-4%;bottom:2%;z-index:4;width:118px;height:118px;border-radius:50%;
- background:var(--sage-dark);color:#FFFFFF;display:grid;place-items:center;text-align:center;
- font-size:13px;font-weight:700;letter-spacing:.1em;line-height:1.7;
- animation:ctabreathe 4.6s ease-in-out infinite alternate;transition:background .3s,color .3s}
-.circle-cta:hover,.circle-cta:focus-visible{background:var(--navy);color:#FFFFFF}
-@keyframes ctabreathe{from{transform:scale(1)}to{transform:scale(1.045)}}
-
-/* --- 節見出し: 【括弧ラベル】＋特大明朝＋右端に実データ --- */
-.sec-head{display:flex;justify-content:space-between;align-items:flex-end;gap:24px;flex-wrap:wrap;margin-bottom:16px}
-.sec-head h2{margin:10px 0 0;font-family:"Shippori Mincho B1",serif;font-weight:500;
- font-size:clamp(34px,4.6vw,52px);line-height:1.45;letter-spacing:.04em}
-.sec-head .data{color:var(--muted);text-align:right;padding-bottom:10px}
-
-/* --- 初回の流れ: カードでなく罫線の行。列幅は行ごとに変える --- */
-.journey{position:relative;padding:112px 0 96px;border-top:1px solid var(--line)}
-.journey .sec-head{margin-left:40px}
-.spine{position:absolute;left:0;top:112px;bottom:96px;width:1px;background:var(--line)}
-.spine i{position:absolute;left:-1px;top:0;width:3px;height:0;background:var(--sage)}
-.step{display:grid;align-items:center;gap:56px;padding:48px 0 48px 40px;border-top:1px solid var(--line)}
-.step:first-of-type{border-top:1px solid var(--navy)}
-.step:nth-of-type(1){grid-template-columns:1.35fr .85fr}
-.step:nth-of-type(2){grid-template-columns:.8fr 1.2fr}
-.step:nth-of-type(2) .step-img{order:2}
-.step:nth-of-type(3){grid-template-columns:1.1fr .9fr}
-.step:nth-of-type(3) .step-img{margin-left:10%}
-.step-img{aspect-ratio:4/3;overflow:hidden;background:var(--mist);will-change:border-radius;
- border-radius:56% 44% 52% 48%/46% 54% 46% 54%}
-.step h3{margin:12px 0 0;font-family:"Shippori Mincho B1",serif;font-weight:500;
- font-size:clamp(26px,3vw,34px);line-height:1.5;letter-spacing:.04em}
-.step p{margin:14px 0 0;max-width:26em}
-
-/* --- 症状→コース＋料金: セージの淡い地1面、部品はすべて罫線 --- */
-.care{background:var(--mist);padding-top:96px;padding-bottom:104px}
-.chips{display:flex;flex-wrap:wrap;gap:0;margin-top:32px;border-top:1px solid var(--navy)}
-.chip{border:0;border-bottom:1px solid var(--line);background:transparent;
- padding:14px 28px 14px 0;margin-right:28px;font-weight:500;letter-spacing:.06em;
- color:var(--muted);transition:color .3s,box-shadow .3s}
-.chip:hover{color:var(--navy)}
-.chip.on{color:var(--navy);box-shadow:inset 0 -3px 0 var(--navy)}
-.course{display:grid;grid-template-columns:1.4fr .6fr;gap:8px 48px;align-items:baseline;
- padding:36px 0 40px;border-bottom:1px solid var(--navy)}
-.course h3{margin:0;font-family:"Shippori Mincho B1",serif;font-weight:500;
- font-size:clamp(28px,3.6vw,40px);line-height:1.45}
-.course .price{text-align:right;font-size:30px;line-height:1.4}
-.course .price small{display:block;font-size:11px;letter-spacing:.14em;color:var(--muted);font-weight:500}
-.course p{margin:8px 0 0;max-width:32em}
-table{width:100%;border-collapse:collapse;margin-top:56px;font-size:15px}
-caption{text-align:left;padding:0 0 12px;font-size:11px;letter-spacing:.14em;font-weight:500;color:var(--muted)}
-th,td{padding:14px 12px 14px 0;border-bottom:1px solid var(--line);text-align:left;font-weight:300;vertical-align:top}
-thead th{border-top:1px solid var(--navy);border-bottom:1px solid var(--navy);
- font-size:11px;letter-spacing:.14em;font-weight:500;color:var(--muted)}
-td.r,th.r{text-align:right;padding-right:0}
-.insurance{margin-top:48px;border-top:1px solid var(--navy);padding-top:20px;
- display:grid;grid-template-columns:12em 1fr;gap:16px 48px}
-.insurance p{margin:0;max-width:38em}
-.legal{font-size:12px;color:var(--muted);margin-top:24px;line-height:1.9}
-
-/* --- 空き枠＋申込: 紺地1面に振り切る。文字色は全状態で明示 --- */
-.book{background:var(--navy);color:var(--paper);padding-top:96px;padding-bottom:104px}
-.book .sec-head .data{color:rgba(247,248,245,.66)}
-.slots{display:grid;grid-template-columns:repeat(4,1fr);margin-top:40px;
- border-top:1px solid rgba(247,248,245,.4);border-left:1px solid rgba(247,248,245,.4)}
-.slot{border:0;border-right:1px solid rgba(247,248,245,.4);border-bottom:1px solid rgba(247,248,245,.4);
- background:transparent;color:var(--paper);padding:20px 8px;text-align:center;transition:background .3s,color .3s}
-.slot .num{display:block;font-size:19px;line-height:1.5}
-.slot span{font-size:11px;letter-spacing:.14em;color:#B9D2C7}
-.slot:hover{background:rgba(247,248,245,.09);color:var(--paper)}
-.slot.on{background:var(--sage-pale);color:var(--navy)}
-.slot.on span{color:var(--sage-dark)}
-.slot.full{opacity:.34;pointer-events:none}
-.slot.full .num{text-decoration:line-through}
-.book-grid{display:grid;grid-template-columns:1fr 1fr;gap:32px 80px;margin-top:56px;align-items:start}
-.book-note p{margin:0;max-width:26em;color:rgba(247,248,245,.82)}
-form{display:grid;gap:20px}
-label{display:grid;gap:8px;font-size:11px;letter-spacing:.14em;font-weight:500;color:rgba(247,248,245,.75)}
-input{padding:15px 16px;border:1px solid rgba(247,248,245,.4);border-radius:2px;
- background:var(--paper);font:inherit;font-size:15px;width:100%;color:var(--navy)}
-input::placeholder{color:rgba(27,53,86,.42)}
-.submit{margin-top:8px;border:1px solid var(--paper);background:var(--paper);color:var(--navy);
- padding:17px 32px;font-weight:700;letter-spacing:.08em;transition:background .3s,color .3s,border-color .3s}
-.submit:hover,.submit:focus-visible{background:var(--sage-dark);border-color:var(--sage-dark);color:#FFFFFF}
-.toast{color:#B9D2C7;font-weight:500;min-height:2em;margin:0}
-
-/* --- 制作案内 --- */
-.cta{padding:112px 0 96px}
-.cta .big{margin:14px 0 0;font-family:"Shippori Mincho B1",serif;font-weight:500;
- font-size:clamp(36px,6vw,64px);line-height:1.4;letter-spacing:.03em}
-.cta .big .num{white-space:nowrap}
-.cta-data{margin:44px 0 0;border-top:1px solid var(--navy);max-width:640px}
-.cta-data div{display:grid;grid-template-columns:1fr auto;gap:24px;align-items:baseline;
- padding:12px 0;border-bottom:1px solid var(--line)}
-.cta-data dt{margin:0;white-space:nowrap}
-.cta-data dd{margin:0;font-size:19px}
-.dm{display:inline-block;margin-top:44px;border-bottom:2px solid var(--navy);
- padding-bottom:6px;font-weight:700;letter-spacing:.04em;transition:color .3s,border-color .3s}
-.dm:hover{color:var(--sage-dark);border-color:var(--sage-dark)}
-footer{padding:28px 0 56px;font-size:12px;color:var(--muted);border-top:1px solid var(--line);
- display:flex;justify-content:space-between;gap:16px;flex-wrap:wrap}
-
-@media(max-width:960px){
- .hero{grid-template-columns:1fr}
- .blobwrap{max-width:520px}
-}
+.blob img{transform:scale(1.08)}
 @media(max-width:820px){
  .wrap{padding:0 24px}
  .notice{padding:10px 24px}
@@ -212,12 +93,24 @@ footer{padding:28px 0 56px;font-size:12px;color:var(--muted);border-top:1px soli
  .cta{padding:80px 0 72px}
  .sec-head .data{text-align:left;padding-bottom:0}
 }
+
+/* オープニング: 'kinの余白＋Signal-Aの表組み感＋かえるの形状。紺の色面が円形に大きく開く */
+.opening{position:fixed;inset:0;z-index:9999;background:var(--navy);color:var(--paper);display:grid;place-items:center;cursor:pointer;clip-path:circle(78% at 68% 46%);animation:openCircle .7s cubic-bezier(.76,0,.24,1) .9s forwards}
+@keyframes openCircle{to{clip-path:circle(0% at 68% 46%);visibility:hidden;pointer-events:none}}
+.opening .oname{font-family:"Shippori Mincho B1",serif;font-size:clamp(40px,8vw,88px);letter-spacing:.18em;line-height:1.3;text-align:left;overflow:hidden}
+.opening .oname span{display:block;animation:orise .85s cubic-bezier(.215,.61,.355,1) both}
+.opening .oname span:last-child{margin-left:1em;animation-delay:.12s}
+@keyframes orise{from{transform:translateY(110%)}to{transform:none}}
+.opening .odata{position:absolute;left:28px;bottom:24px;font-family:"IBM Plex Mono",monospace;font-size:11px;letter-spacing:.2em;opacity:.85}
+.opening .ov{position:absolute;right:28px;top:24px;writing-mode:vertical-rl;font-family:"Shippori Mincho B1",serif;letter-spacing:.34em}
+.opening.skip{display:none}
+@media(prefers-reduced-motion:reduce){.opening{display:none}}
 @media(prefers-reduced-motion:reduce){
  *{animation:none!important;transition:none!important}
  html{scroll-behavior:auto}
 }
 </style></head><body>
-<div class="notice"><span><b>制作サンプルLP</b>｜架空の整骨院</span><span class="num">受付 9:00–19:30｜日曜定休</span></div>
+<div class="opening" aria-hidden="true"><div class="oname"><span>まず聞く。</span><span>次に触れる。</span></div><div class="ov">こもれび整骨院</div><div class="odata">受付 9:00–19:30｜日曜定休｜自費 ¥3,300〜</div></div><div class="notice"><span><b>制作サンプルLP</b>｜架空の整骨院</span><span class="num">受付 9:00–19:30｜日曜定休</span></div>
 <div class="wrap">
 <header class="hero">
  <div class="hero-copy">
@@ -315,8 +208,7 @@ footer{padding:28px 0 56px;font-size:12px;color:var(--muted);border-top:1px soli
 <script>
 // 背骨ライン＋施術写真の形が呼吸するように移る（署名の動きはこれだけ）
 (function(){
- var j=document.getElementById('journey'),fill=document.getElementById('spineFill'),
-     imgs=[].slice.call(document.querySelectorAll('[data-morph]'));
+ var j=document.getElementById('journey'),fill=document.getElementById('spineFill');
  function clamp(v,a,b){return Math.max(a,Math.min(b,v));}
  var tick=false;
  function upd(){
@@ -346,10 +238,6 @@ var chips=document.getElementById('chips'),course=document.getElementById('cours
 function show(name){
  var c=CARE[name];
  course.innerHTML='<h3>'+c[0]+'</h3><div class="price"><span class="num">'+c[2]+'</span><small>'+c[1]+'・自費・税込</small></div><p>'+c[3]+'</p>';
- if(!matchMedia('(prefers-reduced-motion: reduce)').matches){
-   course.animate([{opacity:0,transform:'translateY(10px)'},{opacity:1,transform:'none'}],
-                  {duration:520,easing:'cubic-bezier(.215,.61,.355,1)'});
- }
 }
 Object.keys(CARE).forEach(function(name,i){
  var b=document.createElement('button');b.type='button';b.className='chip'+(i===0?' on':'');b.textContent=name;
@@ -380,4 +268,4 @@ document.getElementById('bform').onsubmit=function(e){
   '先に空き枠を選んでください。';
 };
 </script>
-</body></html>
+<script>(function(){var o=document.querySelector('.opening');if(!o)return;o.addEventListener('click',function(){o.classList.add('skip')});setTimeout(function(){o.classList.add('skip')},1750);})();</script></body></html>

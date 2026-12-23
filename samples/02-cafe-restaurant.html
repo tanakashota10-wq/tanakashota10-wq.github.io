@@ -19,17 +19,15 @@ a{color:inherit;text-decoration:none}button{font:inherit;cursor:pointer}
    縦書きと実情報バーは補助。暖簾と湯気は食堂の自動演出として小さく維持。 --- */
 .hero{position:relative;min-height:calc(100svh - 37px);overflow:hidden;color:#F6EFE3;background:#2A2018}
 .hero-bg{position:absolute;inset:0}
-.hero-bg img{animation:slowpan 26s ease-in-out infinite alternate}
-@keyframes slowpan{from{transform:scale(1.08) translateX(0)}to{transform:scale(1.08) translateX(-2.5%)}}
+.hero-bg img{transform:scale(1.04)}
 .hero-veil{position:absolute;inset:0;background:linear-gradient(0deg,#2A2018b8,transparent 46%),linear-gradient(90deg,#2A201866,transparent 42%)}
 .noren{position:absolute;top:0;left:0;right:0;display:flex;gap:10px;padding:0 18%;z-index:3}
-.noren i{background:#2A2018e6;color:#F6EFE3;font-family:"Shippori Mincho",serif;font-style:normal;font-size:19px;display:flex;align-items:center;justify-content:center;transform-origin:50% 0;animation:sway 4.2s ease-in-out infinite alternate}
+.noren i{background:#2A2018e6;color:#F6EFE3;font-family:"Shippori Mincho",serif;font-style:normal;font-size:19px;display:flex;align-items:center;justify-content:center;}
 .noren i:nth-child(1){flex:1.3;height:96px}
-.noren i:nth-child(2){flex:.9;height:84px;animation-delay:-1s}
-.noren i:nth-child(3){flex:1.1;height:102px;animation-delay:-2s}
-.noren i:nth-child(4){flex:.8;height:80px;animation-delay:-3s}
-.noren i:nth-child(5){flex:1.2;height:90px;animation-delay:-1.5s}
-@keyframes sway{from{transform:translateY(0)}to{transform:translateY(5px)}}
+.noren i:nth-child(2){flex:.9;height:84px}
+.noren i:nth-child(3){flex:1.1;height:102px}
+.noren i:nth-child(4){flex:.8;height:80px}
+.noren i:nth-child(5){flex:1.2;height:90px}
 .hero-name{position:absolute;left:40px;bottom:128px;z-index:4;display:grid;gap:10px;text-shadow:0 1px 14px rgba(42,32,24,.75)}
 .hero-name .data{letter-spacing:.3em;opacity:.9}
 .hero-name h1{margin:0;font-family:"Shippori Mincho",serif;font-weight:500;font-size:30px;letter-spacing:.34em;line-height:1.4}
@@ -44,9 +42,7 @@ a{color:inherit;text-decoration:none}button{font:inherit;cursor:pointer}
 /* 補助：縦書きの細い文字カラム */
 .hero-vert{position:absolute;right:40px;top:150px;writing-mode:vertical-rl;border-left:1px solid #F6EFE355;padding-left:18px;line-height:2.1;font-family:"Shippori Mincho",serif;font-size:14px;letter-spacing:.44em;z-index:3;text-shadow:0 1px 12px rgba(42,32,24,.8)}
 .steam{position:absolute;left:54%;bottom:30%;width:56px;z-index:3;opacity:.7;pointer-events:none}
-.steam path{fill:none;stroke:#fff;stroke-width:5;stroke-linecap:round;stroke-dasharray:60 140;animation:rise 3.6s linear infinite}
-.steam path:nth-child(2){animation-delay:-1.2s}.steam path:nth-child(3){animation-delay:-2.4s}
-@keyframes rise{from{stroke-dashoffset:200;opacity:0}25%{opacity:.85}to{stroke-dashoffset:0;opacity:0}}
+.steam path{fill:none;stroke:#fff;stroke-width:5;stroke-linecap:round;stroke-dasharray:60 140;opacity:.55}
 /* 補助：実情報バー（写真の下端、細い罫1本） */
 .info-bar{position:absolute;left:40px;right:40px;bottom:0;z-index:4;display:flex;flex-wrap:wrap;gap:8px 52px;border-top:1px solid #F6EFE355;padding:16px 0 20px;margin:0;text-shadow:0 1px 10px rgba(42,32,24,.8)}
 .info-bar div{display:flex;gap:14px;align-items:baseline}
@@ -75,8 +71,7 @@ a{color:inherit;text-decoration:none}button{font:inherit;cursor:pointer}
 .tab small{font-family:"IBM Plex Mono",monospace;font-size:11px;font-weight:400;margin-left:6px;letter-spacing:.1em}
 .tab.on{opacity:1;border-bottom-color:#2A2018}
 .dish{border-top:1px solid #2A2018}
-.dish-row{display:grid;grid-template-columns:minmax(0,1fr) auto;align-items:baseline;gap:2px 20px;padding:18px 0 14px;border-bottom:1px solid #2A201833;transition:padding-left .4s cubic-bezier(.215,.61,.355,1)}
-.dish-row:hover{padding-left:14px}
+.dish-row{display:grid;grid-template-columns:minmax(0,1fr) auto;align-items:baseline;gap:2px 20px;padding:18px 0 14px;border-bottom:1px solid #2A201833}
 .dish-row h3{margin:0;font-family:"Shippori Mincho",serif;font-size:20px;font-weight:700}
 .dish-row p{margin:0;font-size:13px;opacity:.72;grid-column:1}
 .dish-row .price{grid-column:2;grid-row:1/3;font-family:"IBM Plex Mono",monospace;font-size:19px;letter-spacing:.02em}
@@ -141,9 +136,24 @@ footer{padding:28px 40px;font-size:12px;letter-spacing:.06em;display:flex;justif
  .dm{display:block;text-align:center}
  footer{padding:24px}
 }
+
+/* オープニング: 山龢の静けさ＋日日花の縦書き＋AHKAHの色面。暖簾が左右へ大胆に開く。細かい常時運動は置かない */
+.opening{position:fixed;inset:0;z-index:9999;display:grid;place-items:center;color:#F6EFE3;cursor:pointer;animation:openhide .01s linear 1.55s forwards}
+.opening .panel{position:absolute;top:0;bottom:0;width:50.5%;background:#2A2018;transition:none}
+.opening .panel.l{left:0;animation:openL .65s cubic-bezier(.76,0,.24,1) .9s forwards}
+.opening .panel.r{right:0;animation:openR .65s cubic-bezier(.76,0,.24,1) .9s forwards}
+@keyframes openL{to{transform:translateX(-102%)}}@keyframes openR{to{transform:translateX(102%)}}
+@keyframes openhide{to{visibility:hidden;pointer-events:none}}
+.opening .oname{position:relative;z-index:2;writing-mode:vertical-rl;font-family:"Shippori Mincho",serif;font-size:clamp(44px,9vw,92px);letter-spacing:.34em;line-height:1;overflow:hidden}
+.opening .oname span{display:block;animation:orise .8s cubic-bezier(.215,.61,.355,1) both}
+@keyframes orise{from{transform:translateY(60%);opacity:0}to{transform:none;opacity:1}}
+.opening .odata{position:absolute;left:28px;bottom:24px;z-index:2;font-family:"IBM Plex Mono",monospace;font-size:11px;letter-spacing:.24em;opacity:.8}
+.opening .ostamp{position:absolute;right:28px;top:24px;z-index:2;background:#C73E2C;padding:10px 8px;font-family:"Shippori Mincho",serif;font-weight:700;letter-spacing:.2em;writing-mode:vertical-rl}
+.opening.skip{visibility:hidden;pointer-events:none}
+@media(prefers-reduced-motion:reduce){.opening{display:none}}
 @media(prefers-reduced-motion:reduce){*{animation:none!important;transition:none!important}html{scroll-behavior:auto}}
 </style></head><body>
-<div class="notice">制作サンプルLP｜架空の店舗です</div>
+<div class="opening" aria-hidden="true"><div class="panel l"></div><div class="panel r"></div><div class="oname"><span>食堂ひなた</span></div><div class="ostamp">本日営業</div><div class="odata">11:30–14:30 / 17:30–21:00　火曜定休</div></div><div class="notice">制作サンプルLP｜架空の店舗です</div>
 <header class="hero">
  <div class="hero-bg"><img src="https://images.unsplash.com/photo-1557872943-16a5ac26437e?w=1800&q=80&auto=format&fit=crop" alt="湯気の立つ一杯"></div>
  <div class="hero-veil"></div>
@@ -253,7 +263,7 @@ footer{padding:28px 40px;font-size:12px;letter-spacing:.06em;display:flex;justif
    });
    caps.forEach((c,i)=>{
      const d=seg-i,o=clamp(1-Math.abs(d)*1.7,0,1);
-     c.style.opacity=o;c.style.transform='translateY('+((1-o)*32)+'px)';c.style.zIndex=5;
+     c.style.opacity=o;c.style.transform='translateY('+((1-o)*72)+'px)';c.style.zIndex=5;
    });
    if(pr>0&&pr<1)requestAnimationFrame(upd);
  }
@@ -291,4 +301,4 @@ document.getElementById('rform').onsubmit=e=>{
   '先に席札（時間）を選んでください。';
 };
 </script>
-</body></html>
+<script>(function(){var o=document.querySelector('.opening');if(!o)return;o.addEventListener('click',function(){o.classList.add('skip')});setTimeout(function(){o.classList.add('skip')},1750);})();</script></body></html>
