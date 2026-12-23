@@ -142,7 +142,7 @@ section.dark{padding-top:56px}
  .plans{grid-template-columns:1fr}
  .plan:nth-child(2),.plan:nth-child(3){margin-top:0}
 }
-</style></head><body><div id="opening" role="button" aria-label="オープニングをスキップ"><div class="o-big">Sora Mori</div><div class="o-sub">空と森キャンプ</div><div class="o-meta">CHECK-IN 15:00 — 定員6名</div><div class="o-skip">TAP TO SKIP</div></div><script>document.getElementById("opening").addEventListener("click",function(){this.classList.add("gone")});setTimeout(function(){var o=document.getElementById("opening");if(o)o.classList.add("gone")},1150);</script>
+</style></head><body><div id="opening" role="button" aria-label="オープニングをスキップ"><div class="o-big">Sora Mori</div><div class="o-sub">空と森キャンプ</div><div class="o-meta">チェックイン 15:00 — 定員2〜4名</div><div class="o-skip">タップで閉じる</div></div><script>(function(){var o=document.getElementById("opening"),k="opening-seen-"+location.pathname;try{if(sessionStorage.getItem(k)){o.classList.add("gone");return}sessionStorage.setItem(k,"1")}catch(e){}o.addEventListener("click",function(){o.classList.add("gone")});setTimeout(function(){o.classList.add("gone")},1000)})();</script>
 <div class="notice">架空見本ページです｜「SORA TO MORI CAMP（空と森キャンプ）」は実在しない宿の制作サンプルで、予約・宿泊はできません。</div>
 <header class="hero">
 <div class="vband"><span>空にほどける、森の夜。</span><small>SORA TO MORI</small></div>
@@ -152,7 +152,7 @@ section.dark{padding-top:56px}
 <img class="arch" src="https://images.unsplash.com/photo-1441974231531-c6227db76b6e?auto=format&fit=crop&w=800&q=80" alt="木漏れ日の森（イメージ写真）">
 <div class="copy"><p class="pop" aria-label="星を数える前に、深呼吸をひとつ。"><span>星</span><span>を</span><span>数</span><span>え</span><span>る</span><span>前</span><span>に</span><span>、</span><br><span>深</span><span>呼</span><span>吸</span><span>を</span><span>ひ</span><span>と</span><span>つ</span><span>。</span></p><small>全6棟、隣のテントとは約10m。シャワー棟まで徒歩1分、売店は7:00–21:00。手ぶらで来られますが、虫よけと上着だけは持ってきてください。</small></div>
 <div class="huge" aria-hidden="true">Sora<b>Mori</b></div>
-<a class="cta" href="#reserve"><span><small>RESERVE</small><br><strong>空室を<br>見る →</strong></span></a>
+<a class="cta" href="#reserve"><span><small>予約</small><br><strong>空室を<br>見る →</strong></span></a>
 </div>
 <div class="info" aria-label="宿泊情報の表示例"><span class="sample">表示例</span><span id="todayLabel">本日</span><span>晴れ・気温 <b>6℃</b>・風 <b>2m/s</b></span><span>チェックイン <b>15:00–18:00</b>（受付は管理棟）</span><span>1泊 <b>¥18,000〜</b>（夕朝食・焚き火セット込み）</span></div>
 </header>
@@ -187,24 +187,41 @@ section.dark{padding-top:56px}
 <form id="form">
 <label>チェックイン日<input type="date" id="date" value="2027-01-16" required></label>
 <label>泊数<select id="nights"><option value="1">1泊</option><option value="2">2泊</option><option value="3">3泊</option></select></label>
-<label>プラン<select id="plan"><option value="18000">森のツインテント ¥18,000</option><option value="26000">空見デッキテント ¥26,000</option><option value="34000">家族のロッジテント ¥34,000</option></select></label>
-<label>人数<select id="guests"><option>2名</option><option>3名</option><option>4名</option></select></label>
+<label>プラン<select id="plan"><option value="18000" data-cap="2">森のツインテント（定員2名）¥18,000</option><option value="26000" data-cap="3">空見デッキテント（定員3名）¥26,000</option><option value="34000" data-cap="4">家族のロッジテント（定員4名）¥34,000</option></select></label>
+<label>人数<select id="guests"><option value="1">1名</option><option value="2" selected>2名</option><option value="3">3名</option><option value="4">4名</option></select></label>
 <label class="full">お名前<input type="text" placeholder="例）山田 花子" autocomplete="name"></label>
 <div class="full total">料金の目安（表示例）<br><b id="total">¥18,000</b> <span id="detail"></span></div>
 <button class="submit full" type="submit">この内容で確認する</button>
 <div class="msg full" id="msg" role="status"></div>
 </form></div></section>
 
+<section aria-label="この見本の制作目安" style="background:#f7f3e8;color:#17352b;padding:56px 20px 64px;border-top:2px solid #17352b">
+<div style="max-width:920px;margin:0 auto">
+<p style="font-size:13px;letter-spacing:.18em;margin:0 0 10px">制作の目安（この見本について）</p>
+<h2 style="font-size:clamp(24px,4vw,38px);line-height:1.35;margin:0 0 14px">この機能まで含めた制作目安</h2>
+<p style="font-size:14px;line-height:1.9;margin:0 0 26px;max-width:44em">含まれる機能：宿泊プラン・空室カレンダー・定員チェック付き料金目安・予約フォーム。下の金額は制作側の目安で、店舗の料金ではありません。機能が多い見本なので、お試し価格で全部が入るわけではありません。</p>
+<div style="border-top:1px solid #17352b66">
+<p style="display:flex;flex-wrap:wrap;gap:6px 24px;justify-content:space-between;padding:16px 2px;margin:0;border-bottom:1px solid #17352b66;font-size:14px;line-height:1.8"><span>お試し1ページ（入口と連絡先だけの最小構成）</span><strong style="font-size:20px">¥9,800</strong></p>
+<p style="display:flex;flex-wrap:wrap;gap:6px 24px;justify-content:space-between;align-items:baseline;padding:20px 2px;margin:0;border-bottom:1px solid #17352b66;font-size:14px;line-height:1.8"><span>標準（この見本の機能一式は、範囲の上限寄りです）</span><strong style="font-size:clamp(26px,5vw,40px);line-height:1.1">¥29,800〜49,800</strong></p>
+<p style="display:flex;flex-wrap:wrap;gap:6px 24px;justify-content:space-between;padding:16px 2px;margin:0;border-bottom:1px solid #17352b66;font-size:14px;line-height:1.8"><span>月額管理（お知らせ・空き状況・料金の更新など）</span><strong style="font-size:20px">¥4,980〜／月</strong></p>
+</div>
+<p style="font-size:12.5px;line-height:1.8;margin:16px 0 0">写真撮影・原稿作成・外部予約システムの契約料は含みません。最終金額は、必要な機能を絞ってから提示します。</p>
+</div></section>
 <footer><div class="wrap"><div><strong>SORA TO MORI CAMP</strong><br>空と森キャンプ<br>チェックイン 15:00–18:00／チェックアウト 10:00</div>
 <div>※ 本ページは架空のグランピング宿を想定した制作見本です。<br>実在の施設・料金・空室・予約受付ではありません。<br>写真：Unsplash（商用利用可・クレジット任意のライセンス範囲で使用）</div></div></footer>
 <script>
 const _d=new Date();document.getElementById('todayLabel').textContent=(_d.getMonth()+1)+'月'+_d.getDate()+'日（'+'日月火水木金土'[_d.getDay()]+'）の表示例';
-const cal=document.getElementById('cal'),date=document.getElementById('date'),plan=document.getElementById('plan'),nights=document.getElementById('nights'),total=document.getElementById('total'),detail=document.getElementById('detail');
+const cal=document.getElementById('cal'),date=document.getElementById('date'),plan=document.getElementById('plan'),nights=document.getElementById('nights'),guests=document.getElementById('guests'),total=document.getElementById('total'),detail=document.getElementById('detail');
 ['日','月','火','水','木','金','土'].forEach(d=>{const s=document.createElement('strong');s.textContent=d;s.style.textAlign='center';cal.append(s)});
 for(let i=0;i<5;i++)cal.append(document.createElement('span'));
 for(let d=1;d<=31;d++){const b=document.createElement('button');b.type='button';b.className='day';const mark=d%9===0?'×':d%4===0?'△':'○';b.innerHTML=d+'<small>'+mark+'</small>';b.disabled=mark==='×';b.setAttribute('aria-label','2027年1月'+d+'日 '+mark);b.onclick=()=>{document.querySelectorAll('.day').forEach(x=>x.classList.remove('sel'));b.classList.add('sel');date.value='2027-01-'+String(d).padStart(2,'0');document.getElementById('calMsg').textContent='2027年1月'+d+'日を選択しました。予約フォームで内容を確認できます。';calc()};cal.append(b)}
-function calc(){const p=+plan.value,n=+nights.value;total.textContent='¥'+(p*n).toLocaleString();detail.textContent='（'+plan.options[plan.selectedIndex].text.split(' ¥')[0]+' × '+n+'泊・'+date.value+'チェックイン）'}
-[plan,nights,date].forEach(el=>el.addEventListener('change',calc));calc();
+function overCap(){return +guests.value>+plan.selectedOptions[0].dataset.cap}
+function calc(){const p=+plan.value,n=+nights.value,cap=+plan.selectedOptions[0].dataset.cap;
+if(overCap()){total.textContent='—';detail.textContent='定員超過：このプランの定員は'+cap+'名です。人数を減らすか、定員の大きいプランを選んでください。見積もりは表示しません。';return false}
+total.textContent='¥'+(p*n).toLocaleString();detail.textContent='（'+plan.options[plan.selectedIndex].text.split('（')[0]+' × '+n+'泊・'+guests.value+'名・'+date.value+'チェックイン）';return true}
+[plan,nights,date,guests].forEach(el=>el.addEventListener('change',calc));calc();
 document.querySelectorAll('[data-plan]').forEach(b=>b.onclick=()=>{plan.value=b.dataset.price;calc();document.getElementById('reserve').scrollIntoView({behavior:'smooth'})});
-document.getElementById('form').addEventListener('submit',e=>{e.preventDefault();const m=document.getElementById('msg');m.style.display='block';m.textContent='見本フォームのため送信はされていません。選択内容：'+date.value+'から'+nights.value+'泊、目安 '+total.textContent+' です。'});
+document.getElementById('form').addEventListener('submit',e=>{e.preventDefault();const m=document.getElementById('msg');m.style.display='block';
+if(!calc()){m.textContent='定員を超えているため、見積もりは出せません。人数かプランを変更してください（定員はプラン名に表示しています）。';return}
+m.textContent='見本フォームのため送信はされていません。選択内容：'+date.value+'から'+nights.value+'泊・'+guests.value+'名、目安 '+total.textContent+' です。'});
 </script></body></html>
