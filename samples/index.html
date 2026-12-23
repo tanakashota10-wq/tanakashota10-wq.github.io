@@ -301,7 +301,85 @@ h1,h2,h3{text-wrap:balance;line-break:strict}
 p,li,figcaption,summary{text-wrap:pretty;line-break:strict}
 
 @media(prefers-reduced-motion:reduce){*,*::before,*::after{animation:none!important;transition:none!important;scroll-behavior:auto!important}:where(button,a[href],summary,[role="button"]):hover,:where(button,a[href],summary,[role="button"]):active{transform:none}}
-</style></head><body>
+</style><style id="sp-pc-balance-2026-12-23">
+/* スマホ/PC両対応 2026-12-23: 文節改行(auto-phrase)+スマホ専用余白・文字。PCの見た目は維持 */
+html{-webkit-text-size-adjust:100%}
+body{overflow-x:clip}
+h1,h2,h3,h4,p,li,dd,dt,figcaption,summary,td,th,blockquote{word-break:auto-phrase;line-break:strict}
+.lb{display:inline}
+.nb{display:inline-block;white-space:nowrap}
+img{max-width:100%}
+.amt,.pprice,.priceline b,.hero-stats .num,.make-est b,.dish-row .price,.seat b,.cta .big .yen{font-variant-numeric:tabular-nums;letter-spacing:-.02em}
+.amt,.pprice{white-space:nowrap}
+
+header{background:#F6F5F1}
+@media(min-width:901px){.types18{flex-wrap:wrap;font-size:11px;gap:6px 11px;padding-inline:20px;white-space:normal}}
+@media(max-width:640px){
+ .wrap{padding:0 20px}
+ .hero-in{padding:20px 20px 0}
+ .databar{font-size:11px;gap:4px 14px;letter-spacing:.04em;line-height:1.7}
+ .databar .r{margin-left:0}
+ .hero-kicker{font-size:13px;letter-spacing:.1em;margin:20px 0 10px;line-height:1.7}
+ .hero h1{font-size:10.4vw;line-height:1.3;white-space:normal}
+ .hero-sub{font-size:17px;line-height:1.75;max-width:19em;margin-top:18px;text-shadow:0 1px 10px rgba(0,0,0,.65)}
+ .lead{font-size:14.5px;line-height:1.85;max-width:100%}
+ .hero-img{opacity:.42}
+ .priceline{font-size:12.5px;line-height:2.1}
+ .priceline b{font-size:17px;white-space:nowrap}
+ .hero-cta{gap:16px;align-items:center}
+ .circle-cta{width:104px;height:104px;font-size:13.5px}
+ .cta-note{font-size:12.5px;line-height:1.8}
+ .types18{margin-inline:-20px;padding:12px 20px 96px;font-size:11.5px;gap:6px 12px;line-height:1.7}
+ section{padding:56px 0}
+ h2{font-size:28px;line-height:1.4}
+ .sechead{gap:10px}
+ .secdata{text-align:left}
+ .sub{font-size:14.5px;line-height:1.9;margin:14px 0 32px}
+ .pains{padding:56px 0}
+ .pains b{font-size:18px;line-height:1.6}
+ .rep{gap:18px;padding:32px 0}
+ .rep h3{font-size:26px;line-height:1.45}
+ .rep p,.rep li{font-size:14.5px;line-height:1.85}
+ .rep-img,.rep.small .rep-img{height:240px}
+ .ttp-item{gap:14px;padding:30px 0}
+ .ttp-item img{height:220px}
+ .ttp-item h3{font-size:22px;line-height:1.5}
+ .row{grid-template-columns:32px 88px 1fr;gap:12px;padding:14px 0}
+ .row img{width:88px;height:64px}
+ .rname{font-size:18px}
+ .rdesc{font-size:13.5px;line-height:1.8}
+ .plan{padding:28px 22px}
+ .amt{font-size:34px}
+ .plan li{font-size:14px;line-height:1.75}
+ table{min-width:0}
+ th,td{padding:10px 8px 10px 0;font-size:13.5px;line-height:1.75}
+ td:last-child{white-space:normal}
+ .fact div{gap:4px;padding:16px 0}
+ .flowlist div{grid-template-columns:52px 1fr;gap:8px 16px;padding:20px 0}
+ summary{line-height:1.65;padding:8px 0;min-height:48px}
+ details p{font-size:14.5px;line-height:1.9}
+ .contact{padding:64px 0}
+ .contact h2{font-size:30px;line-height:1.45}
+ .contact p{font-size:14.5px;line-height:1.9}
+ .contact .btn{display:flex;align-items:center;justify-content:center;text-align:center;padding:16px 20px;min-height:54px;width:100%}
+ .contact .mono{overflow-wrap:anywhere;line-height:2}
+ .btn{min-height:50px;display:inline-flex;align-items:center;justify-content:center}
+ footer{padding:32px 0 132px;line-height:1.85}
+ footer .wrap{gap:10px 20px}
+ .dock a{min-height:50px;display:grid;place-items:center}
+}
+</style>
+<style id="sp-pc-balance2-2026-12-23">
+@media(max-width:640px){
+ .hero-cta{flex-direction:column;align-items:flex-start;gap:18px}
+ .priceline{line-height:2}
+ .contact .btn{display:block;text-align:center}
+ .dock a{display:flex;align-items:center;justify-content:center;white-space:nowrap;font-size:14px;min-height:52px}
+ footer>span{display:block;padding:14px 20px 0}
+ .update-log{padding:10px 20px 0}
+}
+</style>
+</head><body>
 <div aria-label="オープニングを閉じる（タップでスキップ）" id="opening" role="button"><div aria-hidden="true" class="op-red"></div><div aria-hidden="true" class="o18">18</div><div class="oin"><div class="obig"><span>Uni<i>ワークス</i></span></div><div class="osub"><span class="lb">料金も、</span><span class="lb">空きも、</span><span class="lb">場所も、</span><span class="lb">最初に分かるように。</span><br/><span class="lb">FUKUOKA — 店舗・</span><span class="lb">会社・</span><span class="lb">個人事業主向けWeb制作＋</span><span class="lb">月額管理 — 見本 全18件</span><span class="lb">（架空）</span></div></div><div class="oskip">TAP TO SKIP</div><div aria-hidden="true" class="obar"></div></div>
 <header><div class="wrap hbar">
 <a class="logo" href="./"><span class="seal">U</span>Uniワークス</a>
