@@ -84,7 +84,23 @@ footer{padding:44px clamp(18px,4vw,56px) 90px;display:flex;justify-content:space
 .total{display:flex;justify-content:space-between;font-weight:700;font-size:17px;padding:18px 0}
 .checkout{width:100%;background:#1c2416;color:#eef0e6;border:0;padding:17px;font-weight:700;cursor:pointer}
 @media(max-width:860px){nav{display:none}.grid{grid-template-columns:repeat(2,1fr)}.pcard:nth-child(4n+2),.pcard:nth-child(4n+4){margin-top:0}.pcard:nth-child(even){margin-top:34px}.look,.sheet-in{grid-template-columns:1fr}.hero{grid-template-columns:40px 1fr}.house img{height:56vh}.rule{grid-template-columns:1fr}}
-</style></head><body>
+</style><style id="impact-b">
+/* impact-restore B 2026-12-23: first-3-seconds, CSS-only (no CDN dependency) */
+#opening{animation:opAuto .01s linear .95s forwards!important}
+@keyframes impRise{from{transform:translateY(64px);clip-path:inset(0 0 100% 0)}to{transform:none;clip-path:inset(0 0 0 0)}}
+@keyframes impSlide{from{transform:translateX(12vw);opacity:0}to{transform:none;opacity:1}}
+@keyframes impZoom{from{transform:scale(1.14)}to{transform:scale(1)}}
+@media(prefers-reduced-motion:reduce){#opening{display:none!important}.hero h1,.heroPh img,.hero-ph img,.house img,.housePh img,.imp-giant{animation:none!important}}
+
+.hero{overflow:hidden}.house{clip-path:polygon(50% 0,100% 13%,100% 100%,0 100%,0 13%)}
+.house img{height:min(84vh,820px);animation:impZoom 1.1s .5s cubic-bezier(.22,1,.36,1) both}
+.hero h1{font-size:clamp(84px,15.5vw,238px);left:-.12em;bottom:-.08em;animation:impRise .75s .6s cubic-bezier(.22,1,.36,1) both}
+.vertical{font-size:19px;color:#1c2416}
+.databar{background:#1c2416;color:#eef0e6;font-weight:600}
+.circle-cta{width:146px;height:146px;background:#ff5a1f;color:#fff}
+.hero-under{padding-top:64px}
+@media(max-width:860px){.house img{height:62svh}.hero h1{font-size:21vw;bottom:-.05em}.hero-under{padding-top:52px}.circle-cta{width:122px;height:122px}.lead{font-size:14px;line-height:1.85}}
+/*r2*/@media(max-width:860px){.house img{height:54svh}}/*r3*/.circle-cta{background:#d63d00}</style></head><body>
 <div class="sample">制作サンプルです｜KAZE ATELIERは架空ブランドで、実際の販売は行っていません</div>
 <div id="opening" role="button" aria-label="オープニングをスキップ" style="background:#eef0e6;color:#1c2416"><div class="op-in"><p class="op-sub">2026 AUTUMN / WINTER — 全24型</p><p class="op-name">KAZE</p><p class="op-tap">タップでスキップ</p></div></div>
 <header><span class="logo">KAZE ATELIER</span><nav><a href="#shop">商品</a><a href="#look">着こなし</a><a href="#about">配送・交換</a><a href="#news">お知らせ</a></nav>

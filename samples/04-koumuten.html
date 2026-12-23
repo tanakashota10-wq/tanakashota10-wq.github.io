@@ -61,13 +61,29 @@ details{border-top:1px solid #141311;padding:20px 0;max-width:880px}summary{curs
 details p{color:#4c4942;line-height:2;font-size:14px}
 footer{padding:44px clamp(18px,4vw,56px) 90px;border-top:2px solid #141311;display:flex;justify-content:space-between;gap:24px;flex-wrap:wrap;font-size:13px;line-height:2}
 @media(max-width:860px){nav{display:none}.hero-grid,.est-grid,form{grid-template-columns:1fr}th:nth-child(4),td:nth-child(4),th:nth-child(5),td:nth-child(5){display:none}td.big{font-size:19px}.flow td:first-child{width:56px;font-size:26px}th,td{padding-right:8px}.frame{border-width:10px}}
-</style></head><body>
+</style><style id="impact-b">
+/* impact-restore B 2026-12-23: first-3-seconds, CSS-only (no CDN dependency) */
+#opening{animation:opAuto .01s linear .95s forwards!important}
+@keyframes impRise{from{transform:translateY(64px);clip-path:inset(0 0 100% 0)}to{transform:none;clip-path:inset(0 0 0 0)}}
+@keyframes impSlide{from{transform:translateX(12vw);opacity:0}to{transform:none;opacity:1}}
+@keyframes impZoom{from{transform:scale(1.14)}to{transform:scale(1)}}
+@media(prefers-reduced-motion:reduce){#opening{display:none!important}.hero h1,.heroPh img,.hero-ph img,.house img,.housePh img,.imp-giant{animation:none!important}}
+
+.hero{position:relative;overflow:hidden;padding-top:0}
+.hero-top{background:#141311;color:#f7f6f2;margin:0 clamp(-56px,-4vw,-18px);padding:12px clamp(18px,4vw,56px);border:0}
+.imp-giant{position:absolute;z-index:0;right:-.04em;top:64px;font-family:'Archivo',sans-serif;font-weight:700;font-size:clamp(90px,17vw,260px);line-height:.85;color:transparent;-webkit-text-stroke:1.5px #141311;opacity:.28;pointer-events:none;animation:impSlide .8s .55s cubic-bezier(.22,1,.36,1) both}
+.hero h1{position:relative;z-index:2;font-size:clamp(68px,11.5vw,176px);line-height:1.04;margin:26px 0 10px;animation:impRise .75s .6s cubic-bezier(.22,1,.36,1) both}
+.imp-spec{position:relative;z-index:2;display:grid;grid-template-columns:1.4fr 1fr .8fr;border-top:3px solid #141311;border-bottom:1px solid #141311;font-family:'IBM Plex Mono',monospace;font-size:12px}
+.imp-spec span{padding:12px 14px;border-right:1px solid #141311}.imp-spec span:last-child{border-right:0}.imp-spec b{display:block;font-size:clamp(20px,3vw,34px);font-weight:500}
+.hero-grid{position:relative;z-index:2}.frame{border-width:0;outline:0}.frame img{aspect-ratio:16/10;animation:impZoom 1.1s .5s cubic-bezier(.22,1,.36,1) both}
+@media(max-width:860px){.hero h1{font-size:17.5vw}.imp-giant{top:118px;font-size:24vw}.imp-spec{grid-template-columns:1fr 1fr}.imp-spec span:nth-child(3){display:none}.lead{line-height:1.85;font-size:14px;margin-bottom:18px}.frame img{aspect-ratio:4/3}}
+/*r2*/.imp-giant{opacity:.38}/*r3*/.imp-giant{top:168px;opacity:.22}@media(max-width:860px){.imp-giant{top:206px}}</style></head><body>
 <div class="sample">制作サンプル｜架空店舗のデザイン見本です。表示の料金・空きはサンプルで、フォームは送信されません。</div>
 <div id="opening" role="button" aria-label="オープニングをスキップ" style="background:#f7f6f2;color:#141311"><div class="op-in"><p class="op-sub">KITAKYUSHU / FUKUOKA — 9:00–18:00</p><p class="op-name">匠建工務店</p><p class="op-tap">タップでスキップ</p></div></div>
 <header><span class="logo">匠建工務店</span><nav><a href="#works">施工事例</a><a href="#estimate">概算</a><a href="#flow">流れ</a><a href="#faq">質問</a></nav><a class="cta" style="padding:12px 20px" href="#contact">無料相談</a></header>
-<div class="hero">
+<div class="hero"><span class="imp-giant" aria-hidden="true">TAKUMI</span>
  <div class="hero-top mono"><span>北九州・福岡エリア（サンプル）</span><span>9:00–18:00／日曜定休</span><span>相談・現地調査 無料</span><span>新築・リフォーム・修繕</span></div>
- <h1>家は、一生の器。</h1>
+ <div class="imp-spec"><span>新築（サンプル単価）<b>75–95万円/㎡</b></span><span>リフォーム<b>18–32万円/㎡</b></span><span>相談・現地調査<b>無料</b></span></div><h1>家は、一生の器。</h1>
  <div class="hero-grid"><div>
   <p class="lead">見積もりの目安も、工事の流れも、相談する前に全部見える。間取り図の前に、朝の光と帰宅の動線、10年後の家族を聞くことから設計します。</p>
   <a class="cta" href="#contact">無料相談・現地調査 <svg width="15" height="15" viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="2" stroke-linecap="round" stroke-linejoin="round" aria-hidden="true"><path d="M7 7h10v10"/><path d="M7 17 17 7"/></svg></a><a class="cta-sub" href="#estimate">概算を試す ↓</a>
