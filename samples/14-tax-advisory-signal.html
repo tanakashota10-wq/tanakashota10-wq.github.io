@@ -102,7 +102,30 @@ footer .big{font-family:var(--serif);font-size:clamp(30px,6vw,84px);line-height:
 /* calm small motion, keep bold signature */
 *{scroll-behavior:auto}
 a,button{transition:none!important}
-</style></head><body><div id="opening" role="button" aria-label="オープニングをスキップ"><div class="o-big">KOGANE</div><div class="o-sub">黄金 税務 相談室</div><div class="o-meta">MONTHLY NUMBERS — CLEAR DECISIONS</div><div class="o-skip">TAP TO SKIP</div></div><script>document.getElementById("opening").addEventListener("click",function(){this.classList.add("gone")});setTimeout(function(){var o=document.getElementById("opening");if(o)o.classList.add("gone")},1250);</script>
+</style><style id="impact-c-20261223">/* impact restore C: opening ~1s, giant type crossing boundaries; tools: Google Fonts(OFL)/Unsplash/Lucide(ISC) */
+#opening{animation:openOut .4s cubic-bezier(.76,0,.24,1) .62s forwards}
+#opening .o-big{animation:openIn .55s cubic-bezier(.22,1,.36,1) both}
+#opening .o-sub{animation:openIn .55s .07s cubic-bezier(.22,1,.36,1) both}
+#opening .o-meta{animation:openIn .55s .13s cubic-bezier(.22,1,.36,1) both}
+@media(prefers-reduced-motion:reduce){#opening{display:none!important}}
+@keyframes impactSlide{from{transform:translateX(-9%)}to{transform:none}}
+.hero-name,.hero::before,.hero-photo::after,.stage,.line span{animation-fill-mode:forwards}
+@keyframes impactClip{from{clip-path:inset(0 0 100% 0)}to{clip-path:inset(0 0 0 0)}}
+@keyframes impactZoom{from{transform:scale(1.13)}to{transform:scale(1.02)}}
+
+#opening .o-big{font-family:Inter,"Noto Sans JP",sans-serif;font-weight:900;font-size:clamp(64px,16.5vw,250px);letter-spacing:-.03em}
+.hero{padding-top:30px}
+.l1,.l2{font-size:clamp(38px,7.6vw,116px)}
+.l3{font-size:clamp(36px,7.6vw,116px)}
+.line span{animation-duration:.45s;animation-delay:.62s}
+.line:nth-child(2) span{animation-delay:.7s}.line:nth-child(3) span{animation-delay:.78s}
+.spaced{font-size:clamp(13px,2vw,22px);margin:28px 0 12px}
+.meta b{font-size:18px}
+.heroimg{height:clamp(330px,58vh,620px);background:#111}.heroimg img{color:transparent}
+.heroimg::after{content:"(K)";position:absolute;right:.04em;bottom:-.14em;font-family:var(--mono);font-size:clamp(110px,17vw,260px);line-height:1;color:#fff;mix-blend-mode:difference;pointer-events:none}
+.heroimg figcaption{background:#000;color:#fff;font-size:12px;padding:10px 14px;z-index:2}
+@media(max-width:760px){.l1,.l2{font-size:6.3vw}.l3{font-size:6.6vw}.heroimg{height:46vh}}
+</style></head><body><div id="opening" role="button" aria-label="オープニングをスキップ"><div class="o-big">KOGANE</div><div class="o-sub">黄金 税務 相談室</div><div class="o-meta">MONTHLY NUMBERS — CLEAR DECISIONS</div><div class="o-skip">TAP TO SKIP</div></div><script>document.getElementById("opening").addEventListener("click",function(){this.classList.add("gone")});setTimeout(function(){var o=document.getElementById("opening");if(o)o.classList.add("gone")},1150);</script>
 <div class="samplebar"><span>● SAMPLE — 架空見本</span><span>実在の事務所・資格者ではありません</span><span>( K—TAX )</span></div>
 <header><nav aria-label="主要">
 <a href="#top"><span class="dot"></span>Home</a><a href="#cases" data-decode>Cases</a><a href="#scope" data-decode>Scope</a><a href="#price" data-decode>Price</a><a href="#flow" data-decode>Flow</a><a href="#contact" data-decode>Contact ↗</a>
@@ -218,7 +241,7 @@ const clock=document.getElementById('clock');const tick=()=>{clock.textContent=n
 
 // one-shot decode of the signal line: 550ms, once, no loop
 (function(){if(reduced)return;var el=document.querySelector('.sig');if(!el)return;
-var orig=el.textContent,chars='ABCDEFGHIJKLMNOPQRSTUVWXYZ0123456789#%&/—',start=null,DUR=550,DELAY=820;
+var orig=el.textContent,chars='ABCDEFGHIJKLMNOPQRSTUVWXYZ0123456789#%&/—',start=null,DUR=420,DELAY=680;
 function frame(t){if(start===null)start=t;var p=Math.min(1,(t-start)/DUR),done=Math.floor(p*orig.length),out='';
 for(var i=0;i<orig.length;i++){var c=orig[i];out+=(i<done||c===' '||c==='('||c===')')?c:chars[Math.floor(Math.random()*chars.length)]}
 el.textContent=out;if(p<1)requestAnimationFrame(frame);else el.textContent=orig}
