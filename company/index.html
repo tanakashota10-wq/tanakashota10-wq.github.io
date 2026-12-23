@@ -554,7 +554,78 @@ p,li,figcaption,summary{text-wrap:pretty;line-break:strict}
 .hero-cap{left:138px;bottom:10px}
 }
 @media(prefers-reduced-motion:reduce){*,*::before,*::after{animation:none!important;transition:none!important;scroll-behavior:auto!important}:where(button,a[href],summary,[role="button"]):hover,:where(button,a[href],summary,[role="button"]):active{transform:none}}
-</style></head>
+</style><style id="sp-pc-balance-2026-12-23">
+/* スマホ/PC両対応 2026-12-23: 文節改行(auto-phrase)+スマホ専用余白・文字。PCの見た目は維持 */
+html{-webkit-text-size-adjust:100%}
+body{overflow-x:clip}
+h1,h2,h3,h4,p,li,dd,dt,figcaption,summary,td,th,blockquote{word-break:auto-phrase;line-break:strict}
+.lb{display:inline}
+.nb{display:inline-block;white-space:nowrap}
+img{max-width:100%}
+.amt,.pprice,.priceline b,.hero-stats .num,.make-est b,.dish-row .price,.seat b,.cta .big .yen{font-variant-numeric:tabular-nums;letter-spacing:-.02em}
+.amt,.pprice{white-space:nowrap}
+
+header{background:#F6F5F1}
+.statement p{text-align:left}
+@media(max-width:640px){
+ .subnav{padding:6px 12px 10px;gap:3px}
+ .subnav a{font-size:12px;padding:8px 8px;min-height:44px;letter-spacing:0}
+ .hero{padding-top:168px;border-width:10px}
+ .hero-meta{gap:10px 16px;margin-bottom:22px}
+ .hero-meta .en{font-size:11px;letter-spacing:.04em}
+ h1{font-size:8.4vw;line-height:1.38}
+ .hero-sub{font-size:15px;line-height:1.9;margin-top:18px}
+ .hero-cta{gap:16px;margin-top:24px}
+ .hero-cta .btn-aka{width:108px;height:108px;font-size:14px}
+ .hero-cta .btn-line{width:100%;min-height:56px}
+ .hero-visual{min-height:380px;margin-top:28px}
+ .hero-latin{font-size:54px;top:36%;right:0}
+ .hero-vert{display:none}
+ .hero-cap{left:132px;bottom:8px;font-size:12px}
+ .hero-arch{width:112px}
+ .hero-stats{margin-top:56px}
+ .hero-stats>div{padding:18px 14px 24px}
+ .hero-stats>div:first-child .num{font-size:36px}
+ .hero-stats .num{font-size:28px;white-space:nowrap}
+ section{padding:64px 0}
+ .sec-head{margin-bottom:36px;gap:8px 16px}
+ .sec-head h2{font-size:30px;line-height:1.4}
+ .sec-head .en-sub{font-size:12px;line-height:1.8}
+ .statement{padding:72px 0 48px}
+ .statement p{font-size:24px;line-height:1.85}
+ .scard{gap:12px;padding:30px 0}
+ .scard h3{font-size:21px;line-height:1.55}
+ .scard p,.scard li{font-size:14.5px;line-height:1.85}
+ .wface{aspect-ratio:4/3}
+ .wbody h3{font-size:20px;line-height:1.55}
+ .wbody p{font-size:14px;line-height:1.85}
+ .sample-list a{padding:15px 4px;font-size:15px;line-height:1.6;gap:14px}
+ .lead{font-size:14.5px;line-height:1.9;margin-bottom:36px}
+ .pcard{padding:30px 2px}
+ .pcard.feature{padding:30px 20px}
+ .pprice{font-size:32px}
+ .pcard li{font-size:14px;line-height:1.75}
+ .detail{margin-top:56px}
+ .terms{margin-top:56px;gap:36px}
+ .fstep{grid-template-columns:52px 1fr;gap:6px 16px;padding:22px 0}
+ .fstep p{font-size:14px;line-height:1.85}
+ .faq-item button{font-size:16px;line-height:1.65;padding:20px 4px;gap:16px}
+ .faq-a p{font-size:14.5px;line-height:1.9}
+ .contact h2.big{font-size:32px;line-height:1.5;letter-spacing:.03em}
+ .contact p{font-size:14.5px;line-height:1.9;margin:24px 0 32px}
+ .contact .btn{width:100%;min-height:56px;text-align:center}
+ footer{padding:48px 0 56px;line-height:1.9}
+ footer a{overflow-wrap:anywhere}
+}
+</style>
+<style id="sp-pc-balance2-2026-12-23">
+.btn{gap:2px}
+@media(max-width:640px){
+ .contact .btn,.hero-cta .btn-line{display:block;text-align:center;padding:16px 20px;line-height:1.6}
+ .pcard .btn{display:block;text-align:center}
+}
+</style>
+</head>
 <body>
 <div aria-label="イントロをスキップ" id="intro" role="button">
 <div class="iv"><span class="lb">選ばれる</span><span class="lb">店へ。</span></div>
