@@ -134,7 +134,26 @@ h2{line-height:1.32!important}
 <style>@media(max-width:760px){.hero{min-height:auto!important}.heroPh{height:36svh!important}h1{writing-mode:horizontal-tb!important;max-height:none!important;font-size:38px!important;line-height:1.35!important}.heroCol{padding:20px 18px 28px!important}.circleCta{width:104px!important;height:104px!important}}</style>
 <style id="anti-ai-c-motion">.rv,.reveal,[data-reveal]{transition-duration:.22s!important;transition-timing-function:cubic-bezier(.2,.7,.2,1)!important}section:nth-of-type(2n) .rv,section:nth-of-type(2n) .reveal{transition-duration:.5s!important}@media(prefers-reduced-motion:reduce){*{animation:none!important;transition:none!important}}</style><style>@media(max-width:760px){.heroPh{height:29svh!important}}</style>
 <style></style>
-</head><body>
+<script>try{if(sessionStorage.getItem("deai-open-07"))document.documentElement.classList.add("deai-seen");else sessionStorage.setItem("deai-open-07","1")}catch(e){}</script><style id="deai-b-20261223">
+html.deai-seen #opening{display:none!important}
+#opening{animation-duration:.35s!important;animation-delay:.5s!important}
+.deai-note{max-width:880px;margin:28px 0 8px;border-top:2px solid currentColor;padding-top:16px;font-size:14px;line-height:1.9}
+.deai-note h3{font-size:20px;margin:0 0 12px;letter-spacing:.02em}
+.deai-note table{width:100%;min-width:0;border-collapse:collapse;font-size:14px}
+.deai-note th,.deai-note td{border-bottom:1px solid rgba(127,127,127,.45);padding:10px 8px;text-align:left;vertical-align:top}
+.deai-note th{width:34%;font-weight:700;white-space:nowrap}
+@media(max-width:640px){.deai-note th{white-space:normal;width:38%}.deai-note{font-size:13.5px}}
+.deai-price{margin:0;padding:56px clamp(18px,6vw,84px) 64px;border-top:1px solid rgba(127,127,127,.5);background:rgba(127,127,127,.07);font-size:14px;line-height:1.9}
+.deai-price .dp-in{max-width:880px}
+.deai-price p.dp-lab{font-size:12px;letter-spacing:.18em;margin:0 0 8px;opacity:.75}
+.deai-price h2{font-size:clamp(22px,3.4vw,32px);margin:0 0 12px;line-height:1.4}
+.deai-price table{width:100%;min-width:0;border-collapse:collapse;margin:16px 0}
+.deai-price th,.deai-price td{border-bottom:1px solid rgba(127,127,127,.45);padding:12px 8px;text-align:left;vertical-align:top}
+.deai-price th{width:36%;white-space:normal}
+.deai-price .dp-amt{font-size:18px;font-weight:700;white-space:nowrap}
+.deai-price small{display:block;opacity:.78;line-height:1.8}
+@media(max-width:640px){.deai-price{padding:44px 18px 52px}.deai-price table{table-layout:fixed}.deai-price th{width:30%}.deai-price td.dp-amt{width:34%;white-space:normal}.deai-price th,.deai-price td{padding:10px 4px;font-size:13px}.deai-price .dp-amt{font-size:15px}}
+</style></head><body>
 <div id="opening" role="button" aria-label="オープニングを閉じる"><b>こむぎ</b><small>7:00 — 18:00 / TAP TO SKIP</small></div>
 <div class="sample"><b>SAMPLE</b>これはWeb制作の架空店舗サンプルです。実在の店舗・商品・価格ではありません。</div>
 <header><div class="logo">こむぎ<small>BAKERY KOMUGI — SAMPLE</small></div>
@@ -168,7 +187,7 @@ h2{line-height:1.32!important}
 <p class="lead">写真をタップすると詳細が開きます。気になるパンはそのまま取り置きに追加できます。商品名・価格・原材料はデザインサンプルです。</p>
 <div class="filters" id="filters"></div><div id="productList"></div></section>
 
-<section id="order"><div class="secLab">【取り置き】前日18時まで受付（サンプル運用）</div><h2>取り置きのご予約</h2>
+<section id="order"><div class="secLab">【取り置き】前日18時まで受付（サンプル運用）</div><h2>取り置きのご予約</h2><div class="deai-note"><h3>取り置きの締切は、この3つだけです</h3><table><tr><th>Web取り置き</th><td>受け取り前日の18:00まで（サンプル運用）</td></tr><tr><th>当日の取り置き</th><td>Webでは受け付けていません。店頭・お電話で在庫を確認してください（サンプル運用）</td></tr><tr><th>受け取り</th><td>選んだ時間帯に店頭で。最終の受け取り枠は17:30、閉店は18:00です（サンプル）</td></tr></table><p>締切を過ぎた分は翌日分として扱います。売り切れたパンは取り置きできません。</p></div>
 <div class="orderWrap"><div><h3 class="mincho" style="font-size:24px;margin-bottom:8px">取り置きリスト</h3>
 <p style="font-size:13px;color:#7A6753">パン一覧や詳細画面から追加できます。個数はここでも変更できます。</p>
 <div id="cartArea"></div><div class="totalRow"><span>合計（サンプル価格・税込）</span><b class="mono" id="cartTotal">¥0</b></div>
@@ -197,7 +216,7 @@ h2{line-height:1.32!important}
 </table></div>
 <div style="margin-top:64px"><div class="secLab">【よくある質問】</div><div id="faqList"></div></div></section>
 
-<footer><div class="big">こむぎ</div>
+<section class="deai-price" aria-label="制作目安"><div class="dp-in"><p class="dp-lab">制作の目安（架空見本の案内）</p><h2>この機能まで含めた制作目安</h2><p>含む機能：焼き上がり時刻の表示／パン一覧と詳細／取り置きリストと申し込みフォーム（下書き保存）。下記は店舗の料金ではなく、Web制作費の目安です。実績の表示ではありません。</p><table><tr><th>お試し1ページ</th><td class="dp-amt">¥9,800</td><td>まず1ページで公開する形</td></tr><tr><th>標準（この見本の機能まで）</th><td class="dp-amt">¥29,800〜<wbr>49,800</td><td>内容・ページ数・連携で見積もり</td></tr><tr><th>月額管理</th><td class="dp-amt">¥4,980〜／月</td><td>更新・小さな修正の相談込み</td></tr></table><small>価格は目安で、写真撮影・決済連携・外部システム接続などは内容により別途見積もりになります。まずは無料相談で、必要な機能だけに絞って見積もりを出します。</small></div></section><footer><div class="big">こむぎ</div>
 <p style="margin:18px 0">焼き上がり時間／こだわり／パン一覧／取り置き予約／店舗情報</p>
 <p>【架空店舗サンプルについて】本ページはWebサイト制作のデザインサンプルです。店舗名「こむぎ」・住所・営業時間・商品・価格はすべて架空のもので、実在の店舗とは関係ありません。写真はイメージ素材です。取り置きフォームはブラウザ内での動作デモであり、外部へデータは送信されません。</p></footer>
 

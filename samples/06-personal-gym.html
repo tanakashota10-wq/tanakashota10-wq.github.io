@@ -243,7 +243,7 @@ body::after{content:"";position:fixed;inset:0;z-index:9000;pointer-events:none;o
 section.why{padding-top:104px}section.courses{padding-top:60px}section.trial{padding-top:92px}
 @media(max-width:820px){.jitsumu{grid-template-columns:1fr}}
 
-</style></head><body>
+</style><style>html.op-seen #opening,html.op-seen .opening,html.op-seen #intro{display:none!important}</style><script>try{var _k='uni-op:'+location.pathname;if(sessionStorage.getItem(_k))document.documentElement.classList.add('op-seen');else sessionStorage.setItem(_k,'1')}catch(e){}</script><style>.make-est{border-top:2px solid currentColor;padding:28px 24px 34px;font-size:14px;line-height:1.9}.make-est b{font-size:clamp(24px,4vw,40px)}.make-est .me-k{font-size:11px;letter-spacing:.18em;opacity:.75}</style></head><body>
 <div class="opening" aria-hidden="true"><div class="oname"><span>Forge</span><span>Body.</span></div><div class="ov">完全予約制 60 MIN</div><div class="odata">月8回・週2回 ¥34,800｜体験してから決める</div></div><div class="notice mono"><span>制作サンプルLP｜架空の店舗です</span><span>KITA FORGE GYM — SAMPLE</span></div>
 <header class="hero">
  <div class="info-bar mono"><span><b>スタンダード 月8回・週2回 ¥34,800</b></span><span>60分マンツーマン</span><span>入会金0円（サンプル表示）</span><span>体験してから決める</span></div>
@@ -360,7 +360,7 @@ section.why{padding-top:104px}section.courses{padding-top:60px}section.trial{pad
 </div></section>
 <div class="jitsumu"><div><b>体験当日</b>動きやすい服装・室内シューズ・タオルをお持ちください（見本表示）</div><div><b>所要時間</b>カウンセリング込み約60分</div><div><b>キャンセル</b>前日までに連絡いただければ変更できます（見本）</div><div><b>年末年始</b>12/30〜1/3は休みです（見本表示・2026.12.23更新）</div></div>
 <p class="hand-note">最初は、重さよりフォームです。きつさは、その日の体調で一緒に決めましょう。— トレーナー（架空）</p>
-<footer>KITA FORGE GYM（架空）｜制作サンプルLP｜写真はフリー素材（ぱくたそ）、実店舗版では店舗の実写に差し替えます</footer>
+<section class="make-est"><p class="me-k">この機能まで含めた制作目安</p><p>コース比較、総額シミュレーター、体験予約フォームまで含めて <b>標準制作 ¥29,800〜39,800</b>（修正2回）。料金と体験案内だけの1ページならお試し ¥9,800（修正1回）。空き・料金の更新は月額管理 ¥4,980〜。最終金額は見積もりで確定します。</p></section><footer>KITA FORGE GYM（架空）｜制作サンプルLP｜写真はフリー素材（ぱくたそ）、実店舗版では店舗の実写に差し替えます</footer>
 <a class="fixed-cta" href="#trial">体験トレーニングを予約する</a>
 <script>
 // マーキー: 空の英字でなく実データ(回数・料金・時間・条件)を流す
@@ -418,7 +418,7 @@ section.why{padding-top:104px}section.courses{padding-top:60px}section.trial{pad
  function calc(){
    const t=+rt.value,m=+rm.value,target=plans[t].price*m;
    ot.textContent=t+'回';om.textContent=m+'ヶ月';pn.textContent=plans[t].name;
-   note.textContent=plans[t].label+' × '+m+'ヶ月＝全'+(t*m)+'回（入会金0円・サンプル表示）';
+   note.textContent='月額 ¥'+plans[t].price.toLocaleString('ja-JP')+' × '+m+'ヶ月 ＋ 入会金 ¥0 ＝ 上の総額（全'+(t*m)+'回・1回あたり ¥'+Math.round(plans[t].price/t).toLocaleString('ja-JP')+'／サンプル表示）';
    cancelAnimationFrame(raf);
    const from=shown,start=performance.now();
    (function step(now){
