@@ -20,17 +20,15 @@ main{padding:0 var(--pad)}
 .sig{text-align:center;font-family:var(--mono);font-size:12px;letter-spacing:.35em;margin-bottom:28px}
 h1{font-family:var(--serif);font-weight:400;line-height:1.08;letter-spacing:.02em}
 .line{display:flex;justify-content:space-between;align-items:baseline;gap:.2em;white-space:nowrap;overflow:hidden}
-.line span{display:inline-block;transform:translateY(110%);animation:rise 1s cubic-bezier(.16,1,.3,1) forwards}
-.line:nth-child(2) span{animation-delay:.12s}.line:nth-child(3) span{animation-delay:.24s}.line:nth-child(4) span{animation-delay:.36s}
-@keyframes rise{to{transform:none}}
+.line span{display:inline-block;animation:rise 1.1s cubic-bezier(.16,1,.3,1) 1.7s both}
+.line:nth-child(2) span{animation-delay:1.82s}.line:nth-child(3) span{animation-delay:1.94s}
+@keyframes rise{from{transform:translateY(110%)}to{transform:none}}
 .l1{font-size:clamp(34px,7.2vw,104px)}.l2{font-size:clamp(34px,7.2vw,104px)}.l3{font-size:clamp(30px,6.4vw,92px)}
 .grot{font-family:var(--grot);font-weight:900;text-transform:uppercase;letter-spacing:-.02em}
-.bdot{width:.32em;height:.32em;border-radius:50%;background:#000;align-self:center;animation:roll 1.2s cubic-bezier(.16,1,.3,1) both}
-@keyframes roll{from{transform:translateX(-40px) scale(.4)}to{transform:none}}
+.bdot{width:.32em;height:.32em;border-radius:50%;background:#000;align-self:center}
 /* words spaced to grid cells — the signature */
 .spaced{display:flex;justify-content:space-between;gap:8px;flex-wrap:wrap;margin:34px 0 10px;font-family:var(--grot);font-weight:800;text-transform:uppercase;font-size:clamp(12px,1.6vw,18px);letter-spacing:.06em}
-.spaced i{font-style:normal;opacity:0;animation:fade .8s forwards}.spaced i:nth-child(2){animation-delay:.5s}.spaced i:nth-child(3){animation-delay:.65s}.spaced i:nth-child(4){animation-delay:.8s}.spaced i:nth-child(5){animation-delay:.95s}.spaced i:nth-child(6){animation-delay:1.1s}
-@keyframes fade{to{opacity:1}}
+.spaced i{font-style:normal}
 .meta{display:grid;grid-template-columns:repeat(6,1fr);border-top:1px solid #000;margin-top:18px}
 .meta div{padding:14px 10px 14px 0;border-bottom:1px solid #000;font-family:var(--mono);font-size:11px;letter-spacing:.08em;text-transform:uppercase;line-height:1.7}
 .meta b{display:block;font-size:15px;letter-spacing:0}
@@ -47,8 +45,7 @@ h2 .grot{font-size:.92em}
 .row{display:grid;grid-template-columns:70px 1.4fr 1fr 1fr 44px;gap:16px;align-items:center;padding:22px 4px;border-bottom:1px solid #000;min-height:64px;position:relative}
 .row:hover{background:#000;color:#fff}.row .no,.row .cat,.row .scope{font-family:var(--mono);font-size:11px;letter-spacing:.1em;text-transform:uppercase;line-height:1.8}
 .row .name{font-family:var(--serif);font-size:clamp(19px,2.6vw,30px)}
-.row .arr{font-size:22px;text-align:right;transition:transform .5s}.row:hover .arr{transform:rotate(180deg)}
-#cursorThumb{position:fixed;width:220px;height:150px;object-fit:cover;pointer-events:none;z-index:60;opacity:0;transform:translate(-50%,-50%);transition:opacity .18s}
+.row .arr{font-size:22px;text-align:right}
 .note{font-family:var(--mono);font-size:11px;letter-spacing:.06em;line-height:1.9;margin-top:14px;text-transform:uppercase}
 /* scope + price tables */
 table{width:100%;border-collapse:collapse;margin-top:36px}
@@ -79,10 +76,9 @@ input:focus,select:focus,textarea:focus{outline:2px solid #000;outline-offset:2p
 footer{background:#000;color:#fff;margin-top:110px;padding:56px var(--pad) 34px}
 footer .big{font-family:var(--serif);font-size:clamp(30px,6vw,84px);line-height:1.2;display:flex;justify-content:space-between;flex-wrap:wrap;gap:12px}
 .marquee{overflow:hidden;white-space:nowrap;border-top:1px solid #fff;border-bottom:1px solid #fff;padding:12px 0;margin:40px 0;font-family:var(--mono);font-size:12px;letter-spacing:.2em}
-.marquee span{display:inline-block;animation:mq 26s linear infinite}@keyframes mq{to{transform:translateX(-50%)}}
+.marquee span{display:inline-block}
 .fmeta{display:flex;justify-content:space-between;gap:20px;flex-wrap:wrap;font-family:var(--mono);font-size:11px;letter-spacing:.1em;line-height:2;text-transform:uppercase}
-.reveal{opacity:0;transform:translateY(26px);transition:opacity .9s cubic-bezier(.16,1,.3,1),transform .9s cubic-bezier(.16,1,.3,1)}
-.reveal.in{opacity:1;transform:none}
+.reveal{opacity:1;transform:none}
 @media(max-width:760px){
  nav{grid-template-columns:repeat(3,1fr)}nav a{font-size:10px;padding:10px 8px;min-height:48px}
  .meta{grid-template-columns:repeat(2,1fr)}
@@ -210,7 +206,6 @@ a,button{transition:none!important}
 </div>
 </section>
 </main>
-<img id="cursorThumb" alt="" aria-hidden="true">
 <footer>
 <div class="big"><span>KOGANE</span><span class="grot">Tax &amp;</span><span>Advisory</span></div>
 <div class="marquee"><span>MONTHLY CLOSE — CLEAR DECISIONS — FUKUOKA / KITAKYUSHU — FIRST 60 MIN FREE —&nbsp;MONTHLY CLOSE — CLEAR DECISIONS — FUKUOKA / KITAKYUSHU — FIRST 60 MIN FREE —&nbsp;</span></div>
@@ -219,27 +214,7 @@ a,button{transition:none!important}
 <script>
 const reduced=matchMedia('(prefers-reduced-motion: reduce)').matches;
 // live JST clock, blinking colon
-const clock=document.getElementById('clock');let blink=true;
-setInterval(()=>{const t=new Date().toLocaleTimeString('ja-JP',{hour12:false,timeZone:'Asia/Tokyo'});clock.textContent=blink?t:t.replaceAll(':',' ');blink=!blink},1000);
-// decode scramble: first char held, 20ms ticks, redo on re-enter
-const CH='ABCDEFGHIJKLMNOPQRSTUVWXYZ0123456789—/·';
-function decode(el){if(reduced||el.dataset.busy)return;const orig=el.dataset.text||el.textContent;el.dataset.text=orig;el.dataset.busy=1;let frame=0;
- const iv=setInterval(()=>{frame++;el.textContent=[...orig].map((c,i)=>{if(i===0||c===' '||frame>6+i*2)return c;return CH[Math.random()*CH.length|0]}).join('');
-  if(frame>6+orig.length*2){clearInterval(iv);el.textContent=orig;delete el.dataset.busy}},20)}
-const io=new IntersectionObserver(es=>es.forEach(e=>{if(e.isIntersecting){setTimeout(()=>decode(e.target),100);e.target.classList.add('in')}}),{threshold:.1});
-document.querySelectorAll('[data-decode],.reveal').forEach(el=>io.observe(el));
-// hero parallax
-const hi=document.getElementById('heroImg');
-if(!reduced)addEventListener('scroll',()=>{hi.style.transform=`translateY(${Math.min(scrollY*.12,70)}px)`},{passive:true});
-// index rows: thumbnail becomes cursor + cell scramble (desktop only)
-const thumb=document.getElementById('cursorThumb');
-if(matchMedia('(hover:hover)').matches&&!reduced){
- document.querySelectorAll('.row').forEach(r=>{
-  r.addEventListener('mouseenter',()=>{thumb.src=r.dataset.img;thumb.style.opacity=1;
-   r.querySelectorAll('.no,.cat,.scope').forEach(decode)});
-  r.addEventListener('mouseleave',()=>thumb.style.opacity=0)});
- addEventListener('mousemove',e=>{thumb.style.left=e.clientX+'px';thumb.style.top=e.clientY+'px'});
-}
+const clock=document.getElementById('clock');const tick=()=>{clock.textContent=new Date().toLocaleTimeString('ja-JP',{hour12:false,timeZone:'Asia/Tokyo'})};tick();setInterval(tick,1000);
 // estimate
 const plan=document.getElementById('plan'),est=document.getElementById('est');
 function calc(){let v=+plan.value;document.querySelectorAll('.opt:checked').forEach(o=>v+=+o.value);
