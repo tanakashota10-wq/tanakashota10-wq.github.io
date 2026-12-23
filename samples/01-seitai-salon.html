@@ -6,7 +6,7 @@
 <link href="https://fonts.googleapis.com/css2?family=Inter:wght@400;500;600&family=Noto+Sans+JP:wght@300;400;500;700&display=swap" rel="stylesheet">
 <style>
 /* 余白:8/16/24/32/48/64/96/128。同グループ8px、別グループ32px。文字:13/15/17/24/40、行間2.0 */
-*{box-sizing:border-box}html{scroll-behavior:smooth}
+*{box-sizing:border-box}html{scroll-behavior:smooth;overflow-x:clip}body{overflow-x:clip}
 body{margin:0;background:#F8F9F7;color:#1E3A5F;font-family:"Noto Sans JP",sans-serif;font-weight:300;font-size:15px;line-height:2;overflow-x:hidden;transition:background .2s linear}
 img{display:block;width:100%;height:100%;object-fit:cover}
 a{color:inherit;text-decoration:none}button{font:inherit;cursor:pointer}
@@ -16,7 +16,7 @@ a{color:inherit;text-decoration:none}button{font:inherit;cursor:pointer}
 /* --- ヒーロー：呼吸するブロブ --- */
 .hero{min-height:100svh;display:grid;grid-template-columns:1.05fr .95fr;align-items:center;gap:64px;padding:96px 0 64px}
 .hero .kicker{font-size:13px;letter-spacing:.32em;color:#5E8C7B;font-weight:500}
-.hero h1{margin:24px 0 0;font-size:clamp(40px,5.2vw,64px);font-weight:300;line-height:1.45;letter-spacing:.06em}
+.hero h1{margin:24px 0 0;padding-left:6px;font-size:clamp(40px,5.2vw,64px);font-weight:300;line-height:1.45;letter-spacing:.06em;overflow:visible}
 .hero h1 b{font-weight:700}
 .hero p{margin:32px 0 0;max-width:30em}
 .hero-stats{display:flex;gap:32px;margin-top:48px;border-top:1px solid #1E3A5F22;padding-top:24px}
@@ -87,9 +87,9 @@ td.r,th.r{text-align:right}
 form{display:grid;gap:8px;max-width:480px}
 label{font-size:13px;letter-spacing:.16em;font-weight:500}
 input{padding:16px;border:1px solid #1E3A5F33;border-radius:16px;background:#fff;font:inherit;width:100%;color:#1E3A5F}
-.submit{position:relative;overflow:hidden;isolation:isolate;margin-top:24px;border:1px solid #1E3A5F;background:transparent;color:#1E3A5F;border-radius:999px;padding:16px 32px;font-weight:500;transition:color .55s}
-.submit::before{content:"";position:absolute;left:-10%;right:-10%;bottom:-150%;height:230%;background:#1E3A5F;border-radius:44% 56% 0 0/100% 100% 0 0;transition:transform .7s cubic-bezier(.215,.61,.355,1);z-index:-1}
-.submit:hover{color:#F8F9F7}.submit:hover::before{transform:translateY(-60%)}
+.submit{position:relative;overflow:hidden;isolation:isolate;margin-top:24px;border:1px solid #1E3A5F;background:#1E3A5F;color:#FFFFFF;border-radius:999px;padding:16px 32px;font-weight:700;transition:background .4s,color .4s}
+.submit::before{content:none}
+.submit:hover,.submit:focus-visible{background:#5E8C7B;color:#FFFFFF}
 .toast{margin-top:16px;color:#5E8C7B;font-weight:500;min-height:2em}
 /* --- CTA --- */
 .cta{padding:128px 0;text-align:left;border-top:1px solid #1E3A5F1f}
@@ -122,7 +122,8 @@ footer{padding:32px 0 64px;font-size:13px;color:#1E3A5F99;border-top:1px solid #
 :root{--mx:#5E8C7B}
 #scrollProgress{position:fixed;left:0;top:0;height:6px;width:100%;background:var(--mx);transform-origin:0 50%;transform:scaleX(0);z-index:999;pointer-events:none}
 #liquidHero{position:absolute;inset:0;width:100%;height:100%;pointer-events:none;z-index:1;opacity:.62;mix-blend-mode:screen}
-.hero{isolation:isolate}
+.hero{isolation:isolate;overflow:visible}
+.hero>*:not(#liquidHero):not(.orbitRing){position:relative;z-index:2}
 .hero h1{will-change:transform}
 .giant,.hero-bg,.hero-photo,.blobwrap{will-change:transform}
 .orbitRing{position:absolute;width:min(72vmin,640px);aspect-ratio:1;border:2px dashed var(--mx);border-radius:50%;right:-14vmin;top:-18vmin;opacity:.5;pointer-events:none;z-index:1;animation:orbitSpin 26s linear infinite}
@@ -134,7 +135,8 @@ footer{padding:32px 0 64px;font-size:13px;color:#1E3A5F99;border-top:1px solid #
 #waveDock svg{width:200%;height:100%;display:block;animation:waveRun 3.2s linear infinite;transform-origin:50% 100%}
 @keyframes waveRun{to{transform:translateX(-50%)}}
 .rv{opacity:0;transform:translateY(72px) skewY(2deg);clip-path:inset(0 0 92% 0);transition:opacity .9s cubic-bezier(.215,.61,.355,1),transform 1.05s cubic-bezier(.215,.61,.355,1),clip-path 1.05s cubic-bezier(.215,.61,.355,1)}
-.rv.in{opacity:1;transform:none;clip-path:inset(0 0 0 0)}
+.rv.in{opacity:1!important;transform:none;clip-path:inset(0 0 0 0)}
+.sec-head h2{opacity:1;clip-path:none}
 .scrub-img{will-change:transform}
 @media(max-width:820px){#liquidHero{opacity:.5}.orbitRing{width:88vmin;right:-34vmin;top:-24vmin}}
 @media(prefers-reduced-motion:reduce){#liquidHero,#waveDock,.orbitRing{display:none}.rv{opacity:1;transform:none;clip-path:none}}
@@ -322,9 +324,15 @@ addEventListener('mousemove',function(e){c.classList.add('on');c.style.left=e.cl
  }
  requestAnimationFrame(draw);
  // reveal
- var targets=document.querySelectorAll('section .sec-head,section h2,.card,.step,.dish,.slots,.seats,.total,form');
- var io=new IntersectionObserver(function(es){es.forEach(function(e){if(e.isIntersecting){e.target.classList.add('in');io.unobserve(e.target);}});},{threshold:.12,rootMargin:'0px 0px -6% 0px'});
- targets.forEach(function(el,i){el.classList.add('rv');el.style.transitionDelay=((i%3)*70)+'ms';io.observe(el);});
+ var targets=[].slice.call(document.querySelectorAll('section .sec-head,.card,.step,.dish,.slots,.seats,.total,form'));
+ function revealEl(el){if(!el.classList.contains('in')){el.classList.add('in');}}
+ function revealCheck(){var vh=innerHeight||document.documentElement.clientHeight;targets.forEach(function(el){if(el.classList.contains('in'))return;var r=el.getBoundingClientRect();if(r.top<vh*1.08&&r.bottom>-80)revealEl(el);});}
+ var io=('IntersectionObserver' in window)?new IntersectionObserver(function(es){es.forEach(function(e){if(e.isIntersecting){revealEl(e.target);io.unobserve(e.target);}});},{threshold:0,rootMargin:'0px 0px 18% 0px'}):null;
+ targets.forEach(function(el,i){el.classList.add('rv');el.style.transitionDelay=((i%3)*70)+'ms';if(io)io.observe(el);});
+ revealCheck();requestAnimationFrame(revealCheck);
+ var rvTick=false;function rvScroll(){if(rvTick)return;rvTick=true;requestAnimationFrame(function(){rvTick=false;revealCheck();});}
+ addEventListener('scroll',rvScroll,{passive:true});addEventListener('resize',rvScroll);
+ setTimeout(revealCheck,400);setTimeout(revealCheck,1200);setTimeout(revealCheck,2500);
  var imgs=[].slice.call(document.querySelectorAll('section img'));
  imgs.forEach(function(im){im.classList.add('scrub-img');});
  var h1=document.querySelector('.hero h1'),giant=document.querySelector('.giant'),heroImg=document.querySelector('.hero-bg,.hero-photo,.blobwrap');
