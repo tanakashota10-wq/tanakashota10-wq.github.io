@@ -8,7 +8,7 @@
 <link rel="canonical" href="https://tanakashota10-wq.github.io/company/">
 <link rel="preconnect" href="https://fonts.googleapis.com">
 <link rel="preconnect" href="https://fonts.gstatic.com" crossorigin>
-<link href="https://fonts.googleapis.com/css2?family=IBM+Plex+Mono:wght@400;500&family=Jost:wght@400;500;600&family=Shippori+Mincho+B1:wght@500;700;800&family=Zen+Kaku+Gothic+New:wght@400;500;700;900&display=swap" rel="stylesheet">
+<link href="https://fonts.googleapis.com/css2?family=IBM+Plex+Mono:wght@400;500&family=Shippori+Mincho+B1:wght@500;700;800&family=Zen+Kaku+Gothic+New:wght@400;500;700;900&display=swap" rel="stylesheet">
 <style>
 /* v3 2026-12-23 font/color/shape redo.
    References actually opened (see ui-redo-references-2026-12-23.md):
@@ -496,6 +496,23 @@ h1{font-size:clamp(38px,5.4vw,70px);line-height:1.26}
 .paper-trace .hand{margin-top:18px;font-family:"Shippori Mincho B1",serif;
   font-style:italic;font-size:15px;line-height:1.9;transform:rotate(-1.5deg)}
 @media(max-width:640px){.paper-trace{margin-left:0}}
+
+/* ===== v7 owner top references: Signal-A / kin level =====
+   Cream paper + near-black ground dominates. Aka only: logo mark,
+   circular hero CTA, contact seal, hover. Type roles fixed to three:
+   mincho display / gothic body / mono data+logo. Hairline tables. */
+#intro{background:var(--ink)}
+.logo .mark,.logo .lname,footer .flogo .mark,footer .flogo .lname,
+#intro .ilogo,#intro .iskip{font-family:"IBM Plex Mono",monospace}
+.logo .lname,footer .flogo .lname{letter-spacing:.18em}
+.seal{display:none}
+.pcard.feature .btn-aka{background:var(--paper);color:var(--ink)}
+.pcard.feature .btn-aka:hover{background:#fff}
+.statement p{text-align:justify;text-justify:inter-character}
+.paper-trace svg{display:block;margin-top:10px;width:150px;height:14px}
+.paper-trace svg path{fill:none;stroke:var(--ink);stroke-width:1.6;stroke-linecap:round}
+.sample-list a:hover{color:#FF7A66}
+.link-list a:hover .lname{color:#FF7A66}
 </style>
 </head>
 <body>
@@ -582,6 +599,7 @@ h1{font-size:clamp(38px,5.4vw,70px);line-height:1.26}
       <div class="paper-trace" aria-hidden="true">
         <span class="stamp">2026.12.23 — FUKUOKA</span>
         <p class="hand">先に見てからで、大丈夫です。— Uniワークス</p>
+        <svg viewBox="0 0 150 14" aria-hidden="true"><path d="M2 9 C 28 3, 52 12, 78 7 S 128 4, 148 8"/></svg>
       </div>
     </div>
   </section>
