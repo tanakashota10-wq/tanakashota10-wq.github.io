@@ -161,6 +161,28 @@ h1,h2,h3{text-wrap:balance;line-break:strict}
 p,li,figcaption,summary{text-wrap:pretty;line-break:strict}
 .hero .ph,.scroll i{animation:none!important}
 @media(prefers-reduced-motion:reduce){*,*::before,*::after{animation:none!important;transition:none!important;scroll-behavior:auto!important}:where(button,a[href],summary,[role="button"]):hover,:where(button,a[href],summary,[role="button"]):active{transform:none}}
+</style><style id="sp-pc-balance-d">
+.nb{display:inline-block}
+h1,h2,h3{text-wrap:balance;line-break:strict}
+p,li,td,th,dd,figcaption,summary{text-wrap:pretty;line-break:strict}
+img{max-width:100%}
+section[aria-label="この見本の制作目安"] strong{white-space:nowrap}
+@media(max-width:640px){
+ section[aria-label="この見本の制作目安"]{padding:44px 20px 52px!important}
+ section[aria-label="この見本の制作目安"] p[style*="display:flex"]{flex-direction:column!important;align-items:flex-start!important;gap:2px!important}
+}
+
+#dayAvail{display:grid!important;grid-template-columns:repeat(7,1fr);max-width:620px}
+#dayAvail button{width:auto!important;min-width:0!important;flex:none!important}
+@media(max-width:760px){
+ nav a{font-size:12px;letter-spacing:.08em;padding:12px 7px}
+ #dayAvail{grid-template-columns:repeat(5,1fr);max-width:none}
+ .room .pic{height:240px!important}
+ .room .pic img{width:100%;height:100%;min-width:0;object-fit:cover}
+ body{padding-bottom:86px}
+ footer{padding:48px 20px 40px;letter-spacing:.08em;line-height:2}
+ footer .brand{letter-spacing:.24em}
+}
 </style></head><body><div id="opening" role="button" aria-label="オープニングをスキップ"><div class="o-big">湯宿<br>あさぎり</div><div class="o-sub">YUYADO ASAGIRI</div><div class="o-meta">【 湯宿 】チェックイン 15:00</div><div class="o-skip">タップで閉じる</div></div><script>(function(){var o=document.getElementById("opening"),k="opening-seen-"+location.pathname;try{if(sessionStorage.getItem(k)){o.classList.add("gone");return}sessionStorage.setItem(k,"1")}catch(e){}o.addEventListener("click",function(){o.classList.add("gone")});setTimeout(function(){o.classList.add("gone")},1000)})();</script>
 
 <header class="hero">
@@ -305,7 +327,7 @@ p,li,figcaption,summary{text-wrap:pretty;line-break:strict}
 <p style="font-size:12.5px;line-height:1.8;margin:16px 0 0">撮影代や外部予約サービスの利用料は別です。金額は、入れる機能を決めてから見積もります。</p>
 </div></section>
 <footer><p class="brand">湯宿 あさぎり</p>
-<p>YUYADO ASAGIRI ／ チェックイン 15:00 ― チェックアウト 11:00</p>
+<p>YUYADO ASAGIRI ／ チェックイン 15:00 ― <span class="nb">チェックアウト 11:00</span></p>
 <p>本ページは架空の温泉旅館を題材にした制作見本です。実在の宿・住所・料金・予約受付ではありません。<br>写真はすべてイメージです：Unsplash（Unsplash License）、Pexels（客室：Francesco Ungaro／CochraneStreet Studio／Alan Wang、Pexels License）、Wikimedia Commons（露天：CC BY-SA 3.0 Igorberger）／ 書体：Shippori Mincho B1（Google Fonts）</p></footer>
 <a class="fixed" href="#reserve">空室確認</a>
 

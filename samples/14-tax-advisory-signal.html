@@ -185,6 +185,33 @@ h1,h2,h3{text-wrap:balance;line-break:strict}
 p,li,figcaption,summary{text-wrap:pretty;line-break:strict}
 .line span{animation-delay:.15s}
 @media(prefers-reduced-motion:reduce){*,*::before,*::after{animation:none!important;transition:none!important;scroll-behavior:auto!important}:where(button,a[href],summary,[role="button"]):hover,:where(button,a[href],summary,[role="button"]):active{transform:none}}
+</style><style id="sp-pc-balance-d">
+.nb{display:inline-block}
+h1,h2,h3{text-wrap:balance;line-break:strict}
+p,li,td,th,dd,figcaption,summary{text-wrap:pretty;line-break:strict}
+img{max-width:100%}
+section[aria-label="この見本の制作目安"] strong{white-space:nowrap}
+@media(max-width:640px){
+ section[aria-label="この見本の制作目安"]{padding:44px 20px 52px!important}
+ section[aria-label="この見本の制作目安"] p[style*="display:flex"]{flex-direction:column!important;align-items:flex-start!important;gap:2px!important}
+}
+
+@media(max-width:760px){
+ .samplebar{flex-wrap:nowrap;gap:10px;font-size:10.5px;letter-spacing:.04em;padding:9px 16px}
+ .samplebar span{white-space:nowrap}
+ .samplebar span:last-child{display:none}
+ header nav{display:grid!important;grid-template-columns:1.25fr 1fr 1fr}
+ header nav a{padding:10px 8px!important;font-size:13px;min-height:46px;display:flex;align-items:center;white-space:nowrap}
+ header nav a small{display:none}
+ header nav a.navcta{justify-content:center}
+ .sig{line-height:1.8;text-wrap:balance}
+ .line.l2{flex-direction:column;align-items:flex-start;gap:.08em}
+ .line.l2 .grot{align-self:flex-end;font-size:.74em}
+ table th:first-child,table td:first-child{word-break:keep-all;width:34%}
+ table td,table th{font-size:14px;line-height:1.75}
+ .big{flex-wrap:wrap;gap:.12em .3em}
+ .big span{white-space:nowrap}
+}
 </style></head><body><div id="opening" role="button" aria-label="オープニングをスキップ"><div class="o-big">KOGANE</div><div class="o-sub">黄金 税務 相談室</div><div class="o-meta">平日 9:30–17:30 ／ 初回60分無料</div><div class="o-skip">タップで閉じる</div></div><script>(function(){var o=document.getElementById("opening"),k="opening-seen-"+location.pathname;try{if(sessionStorage.getItem(k)){o.classList.add("gone");return}sessionStorage.setItem(k,"1")}catch(e){}o.addEventListener("click",function(){o.classList.add("gone")});setTimeout(function(){o.classList.add("gone")},1000)})();</script>
 <div class="samplebar"><span>● 架空見本</span><span>実在の事務所・資格者ではありません</span><span>( K—TAX )</span></div>
 <header><nav aria-label="主要">
@@ -192,13 +219,13 @@ p,li,figcaption,summary{text-wrap:pretty;line-break:strict}
 </nav></header>
 <main id="top">
 <div class="hero">
-<p class="sig">福岡市中央区（架空の事務所です）　／　平日 9:30–17:30 受付</p>
+<p class="sig"><span class="nb">福岡市中央区</span><span class="nb">（架空の事務所です）／</span>　<span class="nb">平日 9:30–17:30 受付</span></p>
 <h1 aria-label="月末の数字を翌月10日までにまとめる黄金税務相談室">
 <span class="line l1"><span>月末の数字を、</span></span>
 <span class="line l2"><span>翌月10日までに</span><span class="grot">翌月10日に。</span></span>
 <span class="line l3"><span>黄金税務相談室</span><span class="bdot" aria-hidden="true"></span></span>
 </h1>
-<p class="herolead">「今月いくら残るのか分からない」。相談はだいたい、領収書の山を前にしたこの一言から始まります。試算表は翌月10日までに出し、資金繰りは3か月先まで表にします。まずは、数字が遅れている理由を一緒に見つけるところからです。</p>
+<p class="herolead">「今月いくら残るのか分からない」。相談はだいたい、領収書の山を前にした<span class="nb">この一言から</span><span class="nb">始まります。</span>試算表は翌月10日までに出し、資金繰りは3か月先まで表にします。まずは、数字が遅れている理由を一緒に見つけるところからです。</p>
 <p class="herocta"><a class="btn hero-btn" href="#contact"><span>初回60分・無料で相談する</span><span>↗</span></a><span class="herocta-note">顧問料 ¥22,000〜／月（税別・見本）<br>しつこい営業はしません</span></p>
 <div class="news" aria-label="お知らせ"><span class="news-tag">お知らせ</span><span><time>2026.12.20</time> 年末年始は12月29日〜1月4日まで休業します</span><span><time>2026.12.01</time> 確定申告の相談受付は1月15日から。枠は先着順です</span></div>
 <div class="meta">
@@ -272,7 +299,7 @@ p,li,figcaption,summary{text-wrap:pretty;line-break:strict}
 
 <section id="contact" class="reveal">
 <div class="kicker"><span>05 — 初回相談</span><span>フォームは見本です</span></div>
-<h2>まず60分、<br>帳簿を持って話しましょう。</h2>
+<h2>まず60分、<br><span class="nb">帳簿を持って</span><span class="nb">話しましょう。</span></h2>
 <div class="formwrap">
 <form id="form" novalidate>
 <label for="name">お名前 *</label><input id="name" required autocomplete="name" placeholder="山田 太郎">
