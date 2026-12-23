@@ -91,6 +91,18 @@ footer .wrap{display:flex;flex-wrap:wrap;gap:8px 28px;justify-content:space-betw
  .dock .d1{border:2px solid #161616;color:#161616}
  .dock .d2{background:#d92323;color:#fff}
 }
+/*uni-v15*/.opt{margin-top:26px;background:#fff;border:1px solid #e3e3e3;border-radius:16px;padding:24px 26px}
+.opt h3{font-size:19px;font-weight:900;margin-bottom:6px}.opt p{font-size:14.5px;color:#333;margin-bottom:14px}
+.tblwrap{overflow-x:auto;-webkit-overflow-scrolling:touch}
+.opt table{width:100%;min-width:540px;border-collapse:collapse;font-size:14.5px}
+.opt th,.opt td{text-align:left;padding:9px 10px;border-bottom:1px solid #e7e7e7;vertical-align:top}
+.opt th{font-size:13px;color:#666;white-space:nowrap}.opt td:last-child{white-space:nowrap;font-weight:900}
+.opt td small{display:block;font-weight:400;color:#666}
+.mini{display:grid;grid-template-columns:repeat(auto-fit,minmax(220px,1fr));gap:14px;margin-top:16px}
+.mini div{border:1px solid #e3e3e3;border-radius:14px;padding:16px 18px;background:#fff}
+.mini b{display:block;margin-bottom:4px}.mini p{font-size:14px;color:#444;margin:0}
+.area{font-size:14.5px;color:#333;margin-top:14px}.area b{color:#161616}
+@media(max-width:560px){.opt{padding:20px 16px}.opt table{min-width:0;font-size:13.5px}.opt th,.opt td{padding:8px 6px}.opt td:last-child{white-space:normal}.opt th{white-space:normal}}
 </style></head><body>
 <header><div class="wrap hbar">
 <a class="logo" href="./">Uni<span>ワークス</span></a>
@@ -191,6 +203,46 @@ footer .wrap{display:flex;flex-wrap:wrap;gap:8px 28px;justify-content:space-betw
 </div>
 <div class="scope"><b>先に伝えておくこと</b>
 ドメイン・サーバー等の実費は別途かかります。目安はドメイン年¥1,000〜3,000程度、サーバー月¥0〜1,500程度で、取得前に必ず金額を提示し、勝手に契約することはありません。名義はお店側で取得する形を基本とします。LINE公式アカウント・予約サービス・決済との本接続、写真撮影、ロゴ制作は別途見積もりです。サンプルのフォームはデモで送信されません。実店舗では、相談内容がLINE・メールへ届く形に接続します。機能の段階（デモ／保存できる／外部連携）は各サンプル内に明示しています。未実装の機能を実装済みのように見せることはしません。</div>
+<!--uni-v15-->
+<div class="opt"><h3>先に見てから、決めてください</h3>
+<p>いきなり契約はしません。まず無料診断で「今のページに足りない項目」と合うプランを返します。その返信にご返答いただいたお店には、希望があれば、店名とお店の写真を入れた<strong>1画面だけの無料イメージ案</strong>を作ってお見せします。見てから、作るかどうかを決めてください。イメージ案の段階で費用はかかりません（細かな修正のやり取りは、制作を決めていただいてから行います）。</p>
+<div class="mini">
+<div><b>1. 無料診断</b><p>今のホームページ／SNSのURLを送るだけ。不足項目とプラン判定をテキストで返します。</p></div>
+<div><b>2. 無料イメージ案（希望制）</b><p>診断に返信いただいたお店へ、店名・写真入りの1画面モックをお見せします。</p></div>
+<div><b>3. 見積もり確定後に制作</b><p>範囲と金額を先に確定してから着手します。合わなければ、ここで終了で構いません。</p></div>
+</div></div>
+
+<div class="opt"><h3>追加オプション（目安）</h3>
+<p>基本プランに足りない分だけ、必要なものだけ足せます。最終金額は内容を確認して見積もりで提示し、勝手に追加することはありません。</p>
+<div class="tblwrap"><table>
+<tr><th>項目</th><th>内容</th><th>目安</th></tr>
+<tr><td>ページ追加</td><td>メニュー・事例・スタッフ紹介など1ページ追加<small>文章のたたき台込み</small></td><td>¥9,800〜／ページ</td></tr>
+<tr><td>フォーム追加・変更</td><td>相談／予約／見積もりフォームの追加、項目変更、送信先接続</td><td>¥4,980〜</td></tr>
+<tr><td>予約・カレンダー機能</td><td>空き表示カレンダー、予約フォームとの連携<small>外部予約サービスとの本接続は使うサービスにより見積もり</small></td><td>¥9,800〜</td></tr>
+<tr><td>アクセス解析（GA4）設置</td><td>計測タグ設置と、見る場所の簡単な案内</td><td>¥4,980</td></tr>
+<tr><td>独自ドメイン接続</td><td>取得の案内と接続作業<small>ドメイン実費は別途（年¥1,000〜3,000程度）</small></td><td>¥2,980</td></tr>
+<tr><td>文章作成</td><td>店舗紹介・メニュー説明などの文章作成<small>事実情報の確認だけお願いします</small></td><td>¥4,980〜</td></tr>
+<tr><td>写真選定・整え</td><td>お持ちの写真からの選定、明るさ・切り抜きの調整<small>撮影は含みません</small></td><td>¥2,980〜</td></tr>
+<tr><td>修正の追加</td><td>プラン内の修正回数（お試し1回／標準2回）を超える修正</td><td>¥2,980〜／回</td></tr>
+<tr><td>特急対応</td><td>通常より短い納期での制作<small>可否は素材の揃い具合で判断します</small></td><td>＋¥9,800〜</td></tr>
+<tr><td>自分で更新したい場合</td><td>お知らせ・メニュー等を自分で直せる形の相談可<small>方法と費用は、更新したい項目を聞いて見積もりします</small></td><td>要見積もり</td></tr>
+</table></div></div>
+
+<div class="scope"><b>お支払いと、月額の解約について</b>
+お支払いは銀行振込です。お試し1ページは公開後のお支払い、標準制作は着手時に半額・公開後に残り半額を基本とし、着手前に見積もり金額を確定します。月額管理は<strong>契約期間の縛りなし・解約金なし</strong>です。止めたい場合は当月末までにテキストでご連絡いただければ翌月から停止し、制作のみで終了することもできます。月額を止めても、公開済みページが消えることはありません（ドメイン・サーバーの実費はお店側の契約として残ります）。</div>
+
+<div class="opt"><h3>なぜこの価格なのか（数字で比べると）</h3>
+<p>現在は実績作りのフェーズで制作価格を抑えています。あわせて、会議や対面の打ち合わせを必須にせず、相談から納品までテキストのみで進め、広告費・営業経費をかけずに直接受けている分を価格に反映しています。店舗に必要な構成に絞る代わりに、含まれる作業はこのページに明記します。</p>
+<div class="tblwrap"><table>
+<tr><th>項目</th><th>一般的な制作会社の目安</th><th>Uniワークス</th></tr>
+<tr><td>制作費</td><td>¥300,000〜1,000,000程度</td><td>¥9,800〜49,800</td></tr>
+<tr><td>月額の保守・更新</td><td>月¥10,000〜30,000程度</td><td>月¥4,980〜（縛りなし）</td></tr>
+<tr><td>サーバー</td><td>月¥1,000〜5,000程度</td><td>月¥0〜1,500程度（実費）</td></tr>
+<tr><td>ドメイン</td><td>年¥1,000〜3,000程度</td><td>年¥1,000〜3,000程度（実費・お店名義）</td></tr>
+<tr><td>打ち合わせ</td><td>会議・対面が前提のことも</td><td>テキストのみで完結</td></tr>
+</table></div>
+<p class="note" style="margin-top:10px">一般的な目安は会社・内容により幅があります。Uniワークスの金額は、着手前の見積もりで確定します。</p></div>
+<!--/uni-v15-->
 </div></section>
 
 <!--uni-v12-->
@@ -209,11 +261,11 @@ footer .wrap{display:flex;flex-wrap:wrap;gap:8px 28px;justify-content:space-betw
 <h2>相談から公開までの流れ</h2>
 <p class="sub">最初から大きな契約はしません。小さく作って、反応を見てから広げる形を基本にしています。</p>
 <div class="flow">
-<div class="step"><b>テキストで相談</b><p>メール／Instagram DMで、業種と困っていることを送ってください。今のSNSやホームページのURLがあれば十分です。</p></div>
-<div class="step"><b>現状確認と見積もり</b><p>既存ページの不足点を確認し、作る範囲と金額を提示します。合わなければここで終了で構いません。</p></div>
+<div class="step"><b>テキストで相談</b><p>まず目的から聞きます。「予約を増やしたい」「電話を減らしたい」「料金を先に見せたい」など、困っていることと今のSNS／ホームページのURLを送ってください。会議や電話は不要です。</p></div>
+<div class="step"><b>無料診断とイメージ案</b><p>不足項目とプラン判定を無料で返します。返信いただいたお店には希望制で、店名・写真入りの1画面イメージ案も無料でお見せします。見てから決めてください。</p></div>
 <div class="step"><b>制作・確認</b><p>料金・営業時間・写真などの素材をもとに制作します。文章のたたき台はこちらで用意します。</p></div>
 <div class="step"><b>公開</b><p>公開後、スマホで実際に押して確認します。相談導線が動くことを確かめてから納品します。</p></div>
-<div class="step"><b>月額管理（任意）</b><p>営業時間やメニューの変更をこちらで更新します。不要なら制作のみで終了できます。</p></div>
+<div class="step"><b>月額管理（任意・縛りなし）</b><p>営業時間やメニューの変更をこちらで更新します。契約期間の縛りはなく、当月末までの連絡で翌月から止められます。自分で更新したい場合も相談できます。</p></div>
 </div>
 </div></section>
 
@@ -224,13 +276,16 @@ footer .wrap{display:flex;flex-wrap:wrap;gap:8px 28px;justify-content:space-betw
 <details><summary>予約システムやLINEとつなげられますか</summary><p>LINE公式アカウントへの誘導、Googleマップ経路、フォーム内容のLINE文面化は標準範囲です。予約台帳との自動連携や決済の本接続は、使うサービスを確認したうえで別途見積もりします。</p></details>
 <details><summary>サンプルの店舗は実在しますか</summary><p>全て架空店舗の制作見本です。掲載の料金・空き状況・施工事例もサンプル表示で、実在店舗の実績や口コミではありません。</p></details>
 <details><summary>電話や対面での打ち合わせは必要ですか</summary><p>必須ではありません。相談から見積もりまでテキストで進められます。必要な段階になったら、その都度確認します。</p></details>
+<details><summary>月額管理に契約期間の縛りはありますか</summary><p>ありません。解約金もありません。当月末までにテキストでご連絡いただければ翌月から停止でき、制作のみで終了することもできます。</p></details>
+<details><summary>お知らせやメニューを自分で更新したいのですが</summary><p>相談できます。更新したい項目（お知らせ、メニュー価格、空き状況など）を聞いたうえで、方法と費用を見積もりします。こちらで更新する月額管理と、どちらが合うかも含めて提案します。</p></details>
 </div></section>
 
 <section class="contact" id="contact"><div class="wrap">
 <h2>無料相談で、載せる項目と<br>プラン判定を返します。</h2>
-<p>今のホームページ／SNSのURLを送るだけで、「料金が載っていない」「予約が電話だけ」など不足している項目を一覧にし、お試し・標準・月額管理のどれが合うかまでまとめて返します。作るかどうかは、その返信を見てから決めてください。相談だけで終わっても構いません。返信は通常2営業日以内を目安にしています。</p>
+<p>今のホームページ／SNSのURLを送るだけで、「料金が載っていない」「予約が電話だけ」など不足している項目を一覧にし、お試し・標準・月額管理のどれが合うかまでまとめて返します。作るかどうかは、その返信を見てから決めてください。相談だけで終わっても構いません。返信は通常2営業日以内を目安にしています。まずは目的から聞きますので、「予約を増やしたい」「電話の問い合わせを減らしたい」「料金・空きを先に見せたい」など、困っていることを一言添えてください。</p>
+<p class="area" style="color:#fff">福岡県を拠点に、北九州（小倉・八幡・戸畑・若松・門司）・中間・水巻・遠賀・行橋・福岡市の、整体院・整骨院、飲食店・カフェ、美容室・ネイルサロン、パーソナルジム、工務店などの店舗ホームページ制作を受けています。相談から納品までテキストのみで完結するため、遠方のお店も同じ条件で相談できます。掲載サンプルは全て架空店舗の制作見本です。</p>
 <div class="cta-row">
-<a class="btn" href="mailto:uniclipslab@gmail.com?subject=Web制作の相談&body=お店の業種：%0A今のホームページ／SNS（あればURL）：%0A困っていること：%0A希望（お試し1ページ／標準／月額管理／未定）：">無料で項目リストを受け取る（メール）</a>
+<a class="btn" href="mailto:uniclipslab@gmail.com?subject=Web制作の相談&body=お店の業種と地域：%0A今のホームページ／SNS（あればURL）：%0A目的・困っていること（予約を増やしたい／電話を減らしたい等）：%0A希望（お試し1ページ／標準／月額管理／未定）：">無料で項目リストを受け取る（メール）</a>
 <a class="btn dark" href="https://www.instagram.com/unikurasilabo/" target="_blank" rel="noopener">Instagram DMでURLを送る</a>
 </div>
 <p class="note" style="color:#ffd9d9">メール：uniclipslab@gmail.com ／ Instagram：@unikurasilabo</p>
