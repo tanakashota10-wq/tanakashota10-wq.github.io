@@ -1,0 +1,255 @@
+<!doctype html>
+<html lang="ja"><head><meta charset="utf-8"><meta name="viewport" content="width=device-width,initial-scale=1">
+<title>KOGANE TAX &amp; ADVISORY｜黄金税務相談室（架空見本）</title>
+<meta name="description" content="架空の税理士・経営相談事務所を想定したWeb制作見本。毎月の数字を整え、経営の判断を支える。">
+<link rel="preconnect" href="https://fonts.googleapis.com"><link rel="preconnect" href="https://fonts.gstatic.com" crossorigin>
+<link href="https://fonts.googleapis.com/css2?family=Shippori+Mincho+B1:wght@400;500;600&family=Inter:wght@400;600;800;900&family=IBM+Plex+Mono:wght@300;400;500&family=Noto+Sans+JP:wght@400;500;700&display=swap" rel="stylesheet">
+<style>
+*{box-sizing:border-box;margin:0}html{scroll-behavior:smooth}body{background:#fff;color:#000;font-family:"Noto Sans JP",sans-serif;overflow-x:hidden;-webkit-font-smoothing:antialiased}
+a{color:#000;text-decoration:none}img{display:block;max-width:100%;filter:grayscale(1) contrast(1.05)}
+:root{--pad:clamp(16px,4vw,56px);--serif:"Shippori Mincho B1",serif;--grot:Inter,"Noto Sans JP",sans-serif;--mono:"IBM Plex Mono",monospace}
+.mono{font-family:var(--mono);text-transform:uppercase;letter-spacing:.08em}
+.samplebar{background:#000;color:#fff;font-family:var(--mono);font-size:11px;letter-spacing:.1em;padding:10px var(--pad);display:flex;justify-content:space-between;gap:16px;flex-wrap:wrap}
+header{position:sticky;top:0;z-index:50;background:#fff}
+nav{display:grid;grid-template-columns:repeat(6,1fr)}
+nav a{min-height:52px;display:flex;align-items:center;gap:8px;padding:10px 12px;border-bottom:1px solid #000;font-family:var(--mono);font-size:11px;letter-spacing:.12em;text-transform:uppercase}
+nav a:hover{background:#000;color:#fff}.dot{width:9px;height:9px;border-radius:50%;background:#000;flex:none}nav a:hover .dot{background:#fff}
+main{padding:0 var(--pad)}
+/* HERO — justified to the 6-col ruler */
+.hero{padding:clamp(36px,7vh,84px) 0 28px}
+.sig{text-align:center;font-family:var(--mono);font-size:12px;letter-spacing:.35em;margin-bottom:28px}
+h1{font-family:var(--serif);font-weight:400;line-height:1.08;letter-spacing:.02em}
+.line{display:flex;justify-content:space-between;align-items:baseline;gap:.2em;white-space:nowrap;overflow:hidden}
+.line span{display:inline-block;transform:translateY(110%);animation:rise 1s cubic-bezier(.16,1,.3,1) forwards}
+.line:nth-child(2) span{animation-delay:.12s}.line:nth-child(3) span{animation-delay:.24s}.line:nth-child(4) span{animation-delay:.36s}
+@keyframes rise{to{transform:none}}
+.l1{font-size:clamp(34px,7.2vw,104px)}.l2{font-size:clamp(34px,7.2vw,104px)}.l3{font-size:clamp(30px,6.4vw,92px)}
+.grot{font-family:var(--grot);font-weight:900;text-transform:uppercase;letter-spacing:-.02em}
+.bdot{width:.32em;height:.32em;border-radius:50%;background:#000;align-self:center;animation:roll 1.2s cubic-bezier(.16,1,.3,1) both}
+@keyframes roll{from{transform:translateX(-40px) scale(.4)}to{transform:none}}
+/* words spaced to grid cells — the signature */
+.spaced{display:flex;justify-content:space-between;gap:8px;flex-wrap:wrap;margin:34px 0 10px;font-family:var(--grot);font-weight:800;text-transform:uppercase;font-size:clamp(12px,1.6vw,18px);letter-spacing:.06em}
+.spaced i{font-style:normal;opacity:0;animation:fade .8s forwards}.spaced i:nth-child(2){animation-delay:.5s}.spaced i:nth-child(3){animation-delay:.65s}.spaced i:nth-child(4){animation-delay:.8s}.spaced i:nth-child(5){animation-delay:.95s}.spaced i:nth-child(6){animation-delay:1.1s}
+@keyframes fade{to{opacity:1}}
+.meta{display:grid;grid-template-columns:repeat(6,1fr);border-top:1px solid #000;margin-top:18px}
+.meta div{padding:14px 10px 14px 0;border-bottom:1px solid #000;font-family:var(--mono);font-size:11px;letter-spacing:.08em;text-transform:uppercase;line-height:1.7}
+.meta b{display:block;font-size:15px;letter-spacing:0}
+.heroimg{margin:28px calc(var(--pad)*-1) 0;height:clamp(260px,52vh,560px);overflow:hidden;position:relative}
+.heroimg img{width:100%;height:115%;object-fit:cover;will-change:transform}
+.heroimg figcaption{position:absolute;left:var(--pad);bottom:14px;background:#fff;padding:8px 12px;font-family:var(--mono);font-size:11px;letter-spacing:.1em}
+section{padding:clamp(64px,10vh,120px) 0 8px}
+.kicker{display:flex;justify-content:space-between;border-top:1px solid #000;padding-top:12px;font-family:var(--mono);font-size:11px;letter-spacing:.14em;text-transform:uppercase;margin-bottom:36px}
+h2{font-family:var(--serif);font-weight:400;font-size:clamp(32px,5.4vw,72px);line-height:1.25}
+h2 .grot{font-size:.92em}
+.lead{max-width:640px;line-height:2;font-size:15px;margin-top:24px}
+/* index table: 1 row / 1 case, hairlines */
+.rows{border-top:1px solid #000;margin-top:40px}
+.row{display:grid;grid-template-columns:70px 1.4fr 1fr 1fr 44px;gap:16px;align-items:center;padding:22px 4px;border-bottom:1px solid #000;min-height:64px;position:relative}
+.row:hover{background:#000;color:#fff}.row .no,.row .cat,.row .scope{font-family:var(--mono);font-size:11px;letter-spacing:.1em;text-transform:uppercase;line-height:1.8}
+.row .name{font-family:var(--serif);font-size:clamp(19px,2.6vw,30px)}
+.row .arr{font-size:22px;text-align:right;transition:transform .5s}.row:hover .arr{transform:rotate(180deg)}
+#cursorThumb{position:fixed;width:220px;height:150px;object-fit:cover;pointer-events:none;z-index:60;opacity:0;transform:translate(-50%,-50%);transition:opacity .18s}
+.note{font-family:var(--mono);font-size:11px;letter-spacing:.06em;line-height:1.9;margin-top:14px;text-transform:uppercase}
+/* scope + price tables */
+table{width:100%;border-collapse:collapse;margin-top:36px}
+th,td{border-bottom:1px solid #000;padding:18px 10px 18px 0;text-align:left;vertical-align:top;line-height:1.8;font-size:14px}
+th{font-family:var(--mono);font-size:11px;letter-spacing:.12em;text-transform:uppercase;font-weight:500}
+td.price{font-family:var(--mono);font-size:20px;white-space:nowrap}
+tr:hover td{background:#000;color:#fff}
+.cols{display:grid;grid-template-columns:1fr 1fr;gap:48px}
+.flow{display:grid;grid-template-columns:repeat(4,1fr);margin-top:40px;border-top:1px solid #000}
+.flow div{padding:22px 18px 22px 0;border-bottom:1px solid #000}
+.flow .n{font-family:var(--mono);font-size:12px}.flow h3{font-family:var(--serif);font-weight:500;font-size:22px;margin:14px 0 10px}.flow p{font-size:13px;line-height:1.9}
+details{border-bottom:1px solid #000}
+summary{min-height:56px;display:flex;align-items:center;justify-content:space-between;gap:16px;cursor:pointer;font-family:var(--serif);font-size:19px;padding:14px 0;list-style:none}
+summary::-webkit-details-marker{display:none}summary::after{content:"+";font-family:var(--mono);font-size:22px}details[open] summary::after{content:"−"}
+details p{padding:0 0 22px;line-height:1.95;font-size:14px;max-width:720px}
+/* form */
+.formwrap{display:grid;grid-template-columns:1.2fr .8fr;gap:56px;margin-top:40px}
+label{display:block;font-family:var(--mono);font-size:11px;letter-spacing:.12em;text-transform:uppercase;margin:24px 0 8px}
+input,select,textarea{width:100%;min-height:52px;border:0;border-bottom:1px solid #000;border-radius:0;background:#fff;font:inherit;font-size:16px;padding:12px 2px}
+input:focus,select:focus,textarea:focus{outline:2px solid #000;outline-offset:2px}
+.check{display:flex;gap:12px;align-items:center;min-height:48px;font-family:inherit;font-size:14px;letter-spacing:0;text-transform:none;margin:6px 0;cursor:pointer}
+.check input{width:22px;height:22px;min-height:22px;accent-color:#000}
+.estimate{border:1px solid #000;padding:26px;height:fit-content;position:sticky;top:90px}
+.estimate .big{font-family:var(--mono);font-size:clamp(28px,4vw,44px);margin:14px 0}
+.btn{display:flex;align-items:center;justify-content:space-between;width:100%;min-height:60px;background:#000;color:#fff;border:1px solid #000;padding:16px 20px;font-family:var(--mono);font-size:13px;letter-spacing:.14em;text-transform:uppercase;cursor:pointer;margin-top:28px}
+.btn:hover{background:#fff;color:#000}
+#done{display:none;border:1px solid #000;padding:26px;margin-top:24px;line-height:1.9}
+footer{background:#000;color:#fff;margin-top:110px;padding:56px var(--pad) 34px}
+footer .big{font-family:var(--serif);font-size:clamp(30px,6vw,84px);line-height:1.2;display:flex;justify-content:space-between;flex-wrap:wrap;gap:12px}
+.marquee{overflow:hidden;white-space:nowrap;border-top:1px solid #fff;border-bottom:1px solid #fff;padding:12px 0;margin:40px 0;font-family:var(--mono);font-size:12px;letter-spacing:.2em}
+.marquee span{display:inline-block;animation:mq 26s linear infinite}@keyframes mq{to{transform:translateX(-50%)}}
+.fmeta{display:flex;justify-content:space-between;gap:20px;flex-wrap:wrap;font-family:var(--mono);font-size:11px;letter-spacing:.1em;line-height:2;text-transform:uppercase}
+.reveal{opacity:0;transform:translateY(26px);transition:opacity .9s cubic-bezier(.16,1,.3,1),transform .9s cubic-bezier(.16,1,.3,1)}
+.reveal.in{opacity:1;transform:none}
+@media(max-width:760px){
+ nav{grid-template-columns:repeat(3,1fr)}nav a{font-size:10px;padding:10px 8px;min-height:48px}
+ .meta{grid-template-columns:repeat(2,1fr)}
+ .row{grid-template-columns:44px 1fr 36px}.row .cat,.row .scope{display:none}
+ .cols,.formwrap{grid-template-columns:1fr}.flow{grid-template-columns:1fr 1fr}
+ .estimate{position:static}th:nth-child(3),td:nth-child(3){display:none}
+ .line{white-space:normal;flex-wrap:wrap;row-gap:2px}.l1,.l2{font-size:31px}.l3{font-size:29px}
+}
+@media(prefers-reduced-motion:reduce){*{animation:none!important;transition:none!important}.line span,.spaced i,.reveal{opacity:1;transform:none}}
+</style><style>
+/* opening: bold, short, skippable */
+#opening{position:fixed;inset:0;z-index:999;background:#000;color:#fff;display:flex;flex-direction:column;align-items:center;justify-content:center;gap:18px;text-align:center;padding:24px;cursor:pointer;animation:openOut .7s cubic-bezier(.76,0,.24,1) 1.5s forwards}
+#opening .o-big{font-size:clamp(44px,11vw,140px);line-height:1.05;font-weight:600;letter-spacing:.04em;animation:openIn 1.1s cubic-bezier(.22,1,.36,1) both}
+#opening .o-sub{font-size:clamp(13px,2.4vw,20px);letter-spacing:.42em;animation:openIn 1.1s .15s cubic-bezier(.22,1,.36,1) both}
+#opening .o-meta{font-size:11px;letter-spacing:.3em;opacity:.75;animation:openIn 1.1s .3s cubic-bezier(.22,1,.36,1) both}
+#opening .o-skip{position:absolute;bottom:26px;font-size:11px;letter-spacing:.3em;opacity:.6}
+@keyframes openIn{from{opacity:0;transform:translateY(60px) scale(.96)}to{opacity:1;transform:none}}
+@keyframes openOut{to{clip-path:inset(0 0 100% 0);visibility:hidden}}
+#opening.gone{display:none}
+@media (prefers-reduced-motion:reduce){#opening{display:none}}
+/* calm small motion, keep bold signature */
+*{scroll-behavior:auto}
+a,button{transition:none!important}
+</style></head><body><div id="opening" role="button" aria-label="オープニングをスキップ"><div class="o-big">KOGANE</div><div class="o-sub">黄金 税務 相談室</div><div class="o-meta">MONTHLY NUMBERS — CLEAR DECISIONS</div><div class="o-skip">TAP TO SKIP</div></div><script>document.getElementById("opening").addEventListener("click",function(){this.classList.add("gone")});setTimeout(function(){var o=document.getElementById("opening");if(o)o.classList.add("gone")},2600);</script>
+<div class="samplebar"><span>● SAMPLE — 架空見本</span><span>実在の事務所・資格者ではありません</span><span>( K—TAX )</span></div>
+<header><nav aria-label="主要">
+<a href="#top"><span class="dot"></span>Home</a><a href="#cases" data-decode>Cases</a><a href="#scope" data-decode>Scope</a><a href="#price" data-decode>Price</a><a href="#flow" data-decode>Flow</a><a href="#contact" data-decode>Contact ↗</a>
+</nav></header>
+<main id="top">
+<div class="hero">
+<p class="sig" data-decode>( KOGANE — TAX &amp; ADVISORY )</p>
+<h1 aria-label="毎月の数字を整え、経営の判断を支える税務相談室">
+<span class="line l1"><span class="bdot" aria-hidden="true"></span><span>毎月の</span><span>数字を</span><span class="grot">Close</span><span>に、</span></span>
+<span class="line l2"><span>経営の</span><span>判断を</span><span class="grot">Support</span><span>する。</span></span>
+<span class="line l3"><span>黄金</span><span>税務</span><span>相談室</span><span>。</span></span>
+</h1>
+<div class="spaced" aria-hidden="true"><i>Monthly</i><i>Numbers,</i><i>Clear</i><i>Decisions,</i><i>Steady</i><i>Growth.</i></div>
+<div class="meta">
+<div><span data-decode>JST — Fukuoka</span><b id="clock">--:--:--</b></div>
+<div>Area<b>福岡・北九州</b></div>
+<div>First Session<b>初回60分 無料</b></div>
+<div>Monthly<b>顧問料 ¥22,000〜</b></div>
+<div>Reply<b>2営業日以内 目安</b></div>
+<div>Format<b>来所 / オンライン</b></div>
+</div>
+<figure class="heroimg"><img id="heroImg" src="https://images.unsplash.com/photo-1554224155-6726b3ff858f?auto=format&fit=crop&w=1800&q=80" alt="机の上で帳簿と電卓を確認する様子"><figcaption data-decode>FIG.01 — MONTHLY CLOSE</figcaption></figure>
+</div>
+
+<section id="cases" class="reveal">
+<div class="kicker"><span data-decode>01 — Consultation Index</span><span>相談例（架空）</span></div>
+<h2>相談は、<span class="grot">One Row</span> ずつ。<br>格子に、しない。</h2>
+<p class="lead">下記は実績ではなく、相談の入口を想像しやすくするための架空の相談例です。業種・規模・悩みの組み合わせは見本用に作成したもので、特定の顧問先を示すものではありません。</p>
+<div class="rows" id="rows">
+<a class="row" href="#contact" data-img="https://images.unsplash.com/photo-1556740738-b6a63e27c4df?auto=format&fit=crop&w=700&q=80"><span class="no">K — 1</span><span class="name">飲食店の月次を、翌月10日までに</span><span class="cat">Restaurant</span><span class="scope">月次確認 / 資金繰り表</span><span class="arr">↗</span></a>
+<a class="row" href="#contact" data-img="https://images.unsplash.com/photo-1504307651254-35680f356dfd?auto=format&fit=crop&w=700&q=80"><span class="no">K — 2</span><span class="name">建設業の工事別原価が見えない</span><span class="cat">Construction</span><span class="scope">原価管理 / 見積の見直し</span><span class="arr">↗</span></a>
+<a class="row" href="#contact" data-img="https://images.unsplash.com/photo-1454165804606-c3d57bc86b40?auto=format&fit=crop&w=700&q=80"><span class="no">K — 3</span><span class="name">開業1年目、申告までの段取り</span><span class="cat">Startup</span><span class="scope">開業届まわり / 記帳設計</span><span class="arr">↗</span></a>
+<a class="row" href="#contact" data-img="https://images.unsplash.com/photo-1556742049-0cfed4f6a45d?auto=format&fit=crop&w=700&q=80"><span class="no">K — 4</span><span class="name">EC売上の入金と帳簿が合わない</span><span class="cat">E-Commerce</span><span class="scope">売上照合 / 在庫の棚卸し</span><span class="arr">↗</span></a>
+<a class="row" href="#contact" data-img="https://images.unsplash.com/photo-1521791136064-7986c2920216?auto=format&fit=crop&w=700&q=80"><span class="no">K — 5</span><span class="name">法人化のタイミングを比べたい</span><span class="cat">Incorporation</span><span class="scope">試算の前提整理 / 比較表</span><span class="arr">↗</span></a>
+</div>
+<p class="note">※ 相談例はすべて架空です。税務上の判断は個別の事情により異なります。</p>
+</section>
+
+<section id="scope" class="reveal">
+<div class="kicker"><span data-decode>02 — Scope</span><span>対応範囲</span></div>
+<h2>できることと、<br><span class="grot">Not Yet</span> を分ける。</h2>
+<table><thead><tr><th>項目</th><th>内容（見本表記）</th><th>頻度</th></tr></thead><tbody>
+<tr><td>月次顧問</td><td>試算表の確認、月次面談、資金繰りの見通し整理</td><td>毎月</td></tr>
+<tr><td>決算・申告まわり</td><td>決算整理の段取り、申告スケジュールの共有</td><td>年1回</td></tr>
+<tr><td>記帳の設計</td><td>勘定科目の整理、領収書の集め方のルール化</td><td>導入時</td></tr>
+<tr><td>開業・法人化相談</td><td>前提条件の整理と比較表づくり（結論の断定はしません）</td><td>随時</td></tr>
+<tr><td>給与まわり</td><td>給与計算の確認支援、年末調整の段取り</td><td>毎月 / 年末</td></tr>
+</tbody></table>
+<p class="note">対応可否は資格・契約範囲により異なります。本見本は資格の保有を主張するものではありません。</p>
+</section>
+
+<section id="price" class="reveal">
+<div class="kicker"><span data-decode>03 — Price</span><span>顧問料表（税別・見本）</span></div>
+<h2>料金は、<span class="grot">Table</span> で。<br>小さな字に、隠さない。</h2>
+<table><thead><tr><th>プラン</th><th>含まれるもの</th><th>対象の目安</th><th>月額</th></tr></thead><tbody>
+<tr><td><strong>LIGHT</strong></td><td>月次確認（隔月面談）／ チャット相談</td><td>個人事業・小規模</td><td class="price">¥22,000〜</td></tr>
+<tr><td><strong>STANDARD</strong></td><td>月次面談／ 資金繰り表／ 決算段取り</td><td>法人・従業員〜10名</td><td class="price">¥38,000〜</td></tr>
+<tr><td><strong>PARTNER</strong></td><td>月2回面談／ 部門別集計／ 会議同席</td><td>複数拠点・成長期</td><td class="price">¥65,000〜</td></tr>
+<tr><td>初回相談</td><td>現状の聞き取りと進め方の提示（60分）</td><td>どなたでも</td><td class="price">¥0</td></tr>
+</tbody></table>
+<p class="note">金額は見本用の目安です。売上規模・仕訳数・対応範囲で変わります。正式な見積りは聞き取り後に提示する想定です。</p>
+</section>
+
+<section id="flow" class="reveal">
+<div class="kicker"><span data-decode>04 — Flow / FAQ</span><span>流れと質問</span></div>
+<h2>申込みから、<span class="grot">First Close</span> まで。</h2>
+<div class="flow">
+<div><p class="n">STEP — 01</p><h3>初回相談</h3><p>60分無料。いまの帳簿と困りごとを聞き、進め方だけを先に示します。</p></div>
+<div><p class="n">STEP — 02</p><h3>見積り提示</h3><p>範囲と月額を表で提示。合わなければ、この段階で終了できます。</p></div>
+<div><p class="n">STEP — 03</p><h3>記帳の整備</h3><p>科目と資料の集め方を決め、月次の締め日を固定します。</p></div>
+<div><p class="n">STEP — 04</p><h3>月次面談</h3><p>数字を見て、翌月の支払いと打ち手を1枚にまとめます。</p></div>
+</div>
+<div style="margin-top:56px">
+<details><summary>顧問料はいつ確定しますか？</summary><p>初回相談で仕訳数と対応範囲を確認したあと、表形式で提示する想定です。見本の金額は目安であり、契約を約束するものではありません。</p></details>
+<details><summary>遠方でも相談できますか？</summary><p>対応エリアの目安は福岡・北九州です。オンライン面談の可否は相談内容により異なるため、初回相談で確認する形にしています。</p></details>
+<details><summary>税金が安くなる保証はありますか？</summary><p>ありません。制度の適用は個別事情で変わるため、本見本では節税額や税務上の結論を断定しません。前提を整理し、比較できる材料を揃えることを役割としています。</p></details>
+<details><summary>返信はどれくらいで来ますか？</summary><p>目安は2営業日以内です。繁忙期や内容により前後する場合があります。</p></details>
+</div>
+</section>
+
+<section id="contact" class="reveal">
+<div class="kicker"><span data-decode>05 — Contact</span><span>初回相談フォーム（見本）</span></div>
+<h2>まず、<span class="grot">60 Minutes</span>。<br>数字を持って、話す。</h2>
+<div class="formwrap">
+<form id="form" novalidate>
+<label for="name">お名前 *</label><input id="name" required autocomplete="name" placeholder="山田 太郎">
+<label for="biz">事業の種類</label>
+<select id="biz"><option>飲食店</option><option>建設・工事</option><option>小売・EC</option><option>サービス業</option><option>開業前</option><option>その他</option></select>
+<label for="plan">希望プラン（概算用）</label>
+<select id="plan"><option value="22000">LIGHT — ¥22,000〜 / 月</option><option value="38000" selected>STANDARD — ¥38,000〜 / 月</option><option value="65000">PARTNER — ¥65,000〜 / 月</option><option value="0">初回相談のみ — ¥0</option></select>
+<label>追加オプション（見本）</label>
+<label class="check"><input type="checkbox" class="opt" value="8000">給与まわりの確認支援（+¥8,000 / 月）</label>
+<label class="check"><input type="checkbox" class="opt" value="12000">部門別・店舗別集計（+¥12,000 / 月）</label>
+<label class="check"><input type="checkbox" class="opt" value="5000">資料の受け取り代行整理（+¥5,000 / 月）</label>
+<label for="msg">相談内容 *</label><textarea id="msg" rows="4" required placeholder="例：月次の締めが遅く、資金繰りが見えません。"></textarea>
+<button class="btn" type="submit"><span>初回相談を申し込む（見本）</span><span>↗</span></button>
+<div id="done" role="status"></div>
+</form>
+<aside class="estimate"><p class="mono" style="font-size:11px">Estimate — Monthly</p><p class="big" id="est">¥38,000</p>
+<p style="line-height:1.9;font-size:13px">税別・見本の概算です。正式な金額は聞き取り後に提示します。<br><br>初回60分無料<br>対応エリア：福岡・北九州<br>返信目安：2営業日以内</p></aside>
+</div>
+</section>
+</main>
+<img id="cursorThumb" alt="" aria-hidden="true">
+<footer>
+<div class="big"><span>KOGANE</span><span class="grot">Tax &amp;</span><span>Advisory</span></div>
+<div class="marquee"><span>MONTHLY CLOSE — CLEAR DECISIONS — FUKUOKA / KITAKYUSHU — FIRST 60 MIN FREE —&nbsp;MONTHLY CLOSE — CLEAR DECISIONS — FUKUOKA / KITAKYUSHU — FIRST 60 MIN FREE —&nbsp;</span></div>
+<div class="fmeta"><span>黄金税務相談室（架空見本）</span><span>実在の事務所・資格者ではありません</span><span>写真：Unsplash</span><span>( K—TAX ) © Sample</span></div>
+</footer>
+<script>
+const reduced=matchMedia('(prefers-reduced-motion: reduce)').matches;
+// live JST clock, blinking colon
+const clock=document.getElementById('clock');let blink=true;
+setInterval(()=>{const t=new Date().toLocaleTimeString('ja-JP',{hour12:false,timeZone:'Asia/Tokyo'});clock.textContent=blink?t:t.replaceAll(':',' ');blink=!blink},1000);
+// decode scramble: first char held, 20ms ticks, redo on re-enter
+const CH='ABCDEFGHIJKLMNOPQRSTUVWXYZ0123456789—/·';
+function decode(el){if(reduced||el.dataset.busy)return;const orig=el.dataset.text||el.textContent;el.dataset.text=orig;el.dataset.busy=1;let frame=0;
+ const iv=setInterval(()=>{frame++;el.textContent=[...orig].map((c,i)=>{if(i===0||c===' '||frame>6+i*2)return c;return CH[Math.random()*CH.length|0]}).join('');
+  if(frame>6+orig.length*2){clearInterval(iv);el.textContent=orig;delete el.dataset.busy}},20)}
+const io=new IntersectionObserver(es=>es.forEach(e=>{if(e.isIntersecting){setTimeout(()=>decode(e.target),100);e.target.classList.add('in')}}),{threshold:.1});
+document.querySelectorAll('[data-decode],.reveal').forEach(el=>io.observe(el));
+// hero parallax
+const hi=document.getElementById('heroImg');
+if(!reduced)addEventListener('scroll',()=>{hi.style.transform=`translateY(${Math.min(scrollY*.12,70)}px)`},{passive:true});
+// index rows: thumbnail becomes cursor + cell scramble (desktop only)
+const thumb=document.getElementById('cursorThumb');
+if(matchMedia('(hover:hover)').matches&&!reduced){
+ document.querySelectorAll('.row').forEach(r=>{
+  r.addEventListener('mouseenter',()=>{thumb.src=r.dataset.img;thumb.style.opacity=1;
+   r.querySelectorAll('.no,.cat,.scope').forEach(decode)});
+  r.addEventListener('mouseleave',()=>thumb.style.opacity=0)});
+ addEventListener('mousemove',e=>{thumb.style.left=e.clientX+'px';thumb.style.top=e.clientY+'px'});
+}
+// estimate
+const plan=document.getElementById('plan'),est=document.getElementById('est');
+function calc(){let v=+plan.value;document.querySelectorAll('.opt:checked').forEach(o=>v+=+o.value);
+ est.textContent='¥'+v.toLocaleString('ja-JP')}
+plan.addEventListener('change',calc);document.querySelectorAll('.opt').forEach(o=>o.addEventListener('change',calc));calc();
+// form (sample only, sends nothing)
+document.getElementById('form').addEventListener('submit',e=>{e.preventDefault();
+ const name=document.getElementById('name'),msg=document.getElementById('msg'),done=document.getElementById('done');
+ if(!name.value.trim()||!msg.value.trim()){done.style.display='block';done.textContent='お名前と相談内容を入力してください。';return}
+ done.style.display='block';
+ done.innerHTML='<strong>受け付けました（見本のため送信はされていません）。</strong><br>'+name.value.replace(/[<>&]/g,'')+' 様／概算 '+est.textContent+'（税別・月額目安）<br>実際の事務所では、2営業日以内を目安に日程調整の連絡が入る想定です。';
+ done.scrollIntoView({behavior:reduced?'auto':'smooth',block:'center'})});
+</script></body></html>
