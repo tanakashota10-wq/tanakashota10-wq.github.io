@@ -112,7 +112,7 @@ a,button{transition:none!important}
 @keyframes impactClip{from{clip-path:inset(0 0 100% 0)}to{clip-path:inset(0 0 0 0)}}
 @keyframes impactZoom{from{transform:scale(1.13)}to{transform:scale(1.02)}}
 
-#opening .o-big{writing-mode:vertical-rl;font-size:clamp(54px,9vw,104px);letter-spacing:.3em}
+#opening .o-big{writing-mode:vertical-rl;font-size:clamp(44px,7.5vw,84px);letter-spacing:.22em;line-height:1.9;white-space:nowrap} #opening .o-sub{letter-spacing:.34em;text-indent:.34em}
 .hero .ph{animation:impactZoom 1.2s cubic-bezier(.22,1,.36,1) .5s both}
 .light,.steam{animation:none!important}
 .steam{opacity:.22}
@@ -146,10 +146,25 @@ section{padding:clamp(56px,8vw,88px) 0}
 .data div{flex:1 1 130px}
 .data div:first-child{flex:1.4 1 170px}
 @media(max-width:760px){.rooms{grid-template-columns:1fr}.room:nth-child(2),.room:nth-child(3){margin-top:0}.label{margin-left:0}}
-</style></head><body><div id="opening" role="button" aria-label="オープニングをスキップ"><div class="o-big">湯宿 あさぎり</div><div class="o-sub">YUYADO ASAGIRI</div><div class="o-meta">【 湯宿 】チェックイン 15:00</div><div class="o-skip">タップで閉じる</div></div><script>(function(){var o=document.getElementById("opening"),k="opening-seen-"+location.pathname;try{if(sessionStorage.getItem(k)){o.classList.add("gone");return}sessionStorage.setItem(k,"1")}catch(e){}o.addEventListener("click",function(){o.classList.add("gone")});setTimeout(function(){o.classList.add("gone")},1000)})();</script>
+</style><style id="micro-motion-c">
+:where(button,a[href],summary,[role="button"],input,select,textarea){-webkit-tap-highlight-color:transparent}
+:where(button,a[href],summary,[role="button"]){transition:transform .18s cubic-bezier(.2,.7,.2,1),box-shadow .18s ease,background-color .18s ease,color .18s ease,opacity .18s ease}
+@media(hover:hover) and (pointer:fine){
+:where(button,a[href],summary,[role="button"]):hover{transform:translateY(-1px)}
+:where(.pcard,.plan,.card,.room,.wcard,.rep,.ttp-item,.row):hover{transform:translateY(-2px)}
+:where(.pcard,.plan,.card,.room,.wcard,.rep,.ttp-item) img{transition:transform .35s cubic-bezier(.2,.7,.2,1)}
+:where(.pcard,.plan,.card,.room,.wcard,.rep,.ttp-item):hover img{transform:scale(1.02)}
+}
+:where(button,a[href],summary,[role="button"]):active{transform:translateY(1px) scale(.985);transition-duration:.06s}
+:where(button,a[href],summary,input,select,textarea):focus-visible{outline:2px solid currentColor;outline-offset:2px}
+h1,h2,h3{text-wrap:balance;line-break:strict}
+p,li,figcaption,summary{text-wrap:pretty;line-break:strict}
+.hero .ph,.scroll i{animation:none!important}
+@media(prefers-reduced-motion:reduce){*,*::before,*::after{animation:none!important;transition:none!important;scroll-behavior:auto!important}:where(button,a[href],summary,[role="button"]):hover,:where(button,a[href],summary,[role="button"]):active{transform:none}}
+</style></head><body><div id="opening" role="button" aria-label="オープニングをスキップ"><div class="o-big">湯宿<br>あさぎり</div><div class="o-sub">YUYADO ASAGIRI</div><div class="o-meta">【 湯宿 】チェックイン 15:00</div><div class="o-skip">タップで閉じる</div></div><script>(function(){var o=document.getElementById("opening"),k="opening-seen-"+location.pathname;try{if(sessionStorage.getItem(k)){o.classList.add("gone");return}sessionStorage.setItem(k,"1")}catch(e){}o.addEventListener("click",function(){o.classList.add("gone")});setTimeout(function(){o.classList.add("gone")},1000)})();</script>
 
 <header class="hero">
-  <div class="ph"><img src="https://images.unsplash.com/photo-1493976040374-85c8e12f0c0e?q=80&w=2000&auto=format&fit=crop" alt="夕暮れの宿場町（イメージ写真）"></div>
+  <div class="ph"><img src="https://images.unsplash.com/photo-1558869632-279458ac1734?q=80&w=2000&auto=format&fit=crop" alt="庭に面した和風の母屋（イメージ写真）"></div>
   <p class="sample">架空見本です（実在の宿ではありません）</p>
   <div class="sign"><div><p class="name">湯宿 あさぎり</p><p class="sub en">Yuyado Asagiri</p></div><div class="rakkan" aria-hidden="true">朝</div></div>
   <div class="heroFoot"><span>チェックイン 15:00 ― 18:00</span><span>一泊 ¥21,600〜（夕朝食付・見本）</span><a class="hero-cta" href="#reserve">空室確認</a></div>
@@ -162,7 +177,7 @@ section{padding:clamp(56px,8vw,88px) 0}
 <main>
 <section><div class="wrap reveal">
   <p class="label">【 湯宿について 】</p>
-  <p class="lead">山あいの小さな集落に、六つの部屋だけを用意しました。<br>到着したら、まず湯に浸かって、それから夕餉をどうぞ。<br>予定を詰め込まない一泊のための宿です。六室とも間取りと窓の向きが違い、同じ部屋はありません。夕餉は豪華さより、翌朝の体調を考えた献立にしています。電話受付は9:00–19:00（架空設定）。</p><div class="news"><p><time>2026.12.20</time> 年末年始（12月29日〜1月3日）のご予約を受け付けています</p><p><time>2026.12.05</time> 冬季は送迎バスの最終便が17:40発に変わります</p><p><time>2026.11.18</time> 貸切風呂の予約は、到着時の帳場で木の札をお渡しする形に変えました</p></div>
+  <p class="lead">山あいの小さな集落に、六つの部屋だけを用意しました。<br>到着したら、まず湯に浸かって、それから夕餉をどうぞ。<br>部屋は6室で、間取りも窓の向きもそれぞれ違います。夕食は量より、翌朝お腹が重くならない献立にしています。電話は9:00から19:00まで受け付けています。</p><div class="news"><p><time>2026.12.20</time> 年末年始（12月29日〜1月3日）のご予約を受け付けています</p><p><time>2026.12.05</time> 冬季は送迎バスの最終便が17:40発に変わります</p><p><time>2026.11.18</time> 貸切風呂の予約は、到着時の帳場で木の札をお渡しする形に変えました</p></div>
   <div class="data">
     <div><small>創業（架空設定）</small><span>昭和48年</span></div>
     <div><small>客室</small><span>全 6 室</span></div>
@@ -173,29 +188,29 @@ section{padding:clamp(56px,8vw,88px) 0}
   </div>
 </div></section>
 
-<div class="full reveal"><img src="https://images.unsplash.com/photo-1441974231531-c6227db76b6e?q=80&w=2000&auto=format&fit=crop" alt="宿のまわりの森"></div>
+<div class="full reveal"><img src="https://images.unsplash.com/photo-1441974231531-c6227db76b6e?q=80&w=2000&auto=format&fit=crop" alt="宿のまわりの森（イメージ写真）"></div>
 
 <section id="rooms"><div class="wrap">
   <p class="label reveal">【 客室 】</p>
   <div class="rooms">
-    <article class="room reveal"><div class="pic"><img src="https://thumb.wikimedia.org/wikipedia/commons/thumb/6/60/Interior_of_a_ryokan_room_%282999708441%29.jpg/1280px-Interior_of_a_ryokan_room_%282999708441%29.jpg" alt="畳の客室と座卓（イメージ写真）"></div><div class="body">
-      <h3>渓流の間<small>KEIRYU</small></h3><p>窓の下を流れる沢の音が聞こえる、二名さま向けの部屋。掘りごたつと小さな書机があります。</p>
+    <article class="room reveal"><div class="pic"><img src="https://images.pexels.com/photos/96418/pexels-photo-96418.jpeg?auto=compress&cs=tinysrgb&w=1200" alt="襖の奥に障子窓のある和室（イメージ写真）"></div><div class="body">
+      <h3>渓流の間<small>KEIRYU</small></h3><p>襖を開けると、障子越しに緑が見える2名向けの部屋です。窓ぎわの小さな机で、夕食のあとにお茶をどうぞ。</p>
       <div class="spec"><span>定員 2 名 ／ 38㎡</span><span><b>¥24,800</b>〜</span></div></div></article>
-    <article class="room reveal"><div class="pic"><img src="https://thumb.wikimedia.org/wikipedia/commons/thumb/0/0f/Ryokan_Matsumae_in_Nara.jpg/1280px-Ryokan_Matsumae_in_Nara.jpg" alt="布団を敷いた和室（イメージ写真）"></div><div class="body">
-      <h3>庭の間<small>NIWA</small></h3><p>苔庭に面した和洋室。家族や友人同士で、布団とベッドを組み合わせてお使いいただけます。</p>
+    <article class="room reveal"><div class="pic"><img src="https://images.pexels.com/photos/31153872/pexels-photo-31153872/free-photo-of-traditional-japanese-room-with-tatami-and-lamp.jpeg?auto=compress&cs=tinysrgb&w=1200" alt="行灯と庭の緑が見える和室（イメージ写真）" style="object-position:center 60%"></div><div class="body">
+      <h3>庭の間<small>NIWA</small></h3><p>襖の向こうに庭の緑が見える、4名まで泊まれる部屋です。布団は夕食のあとに敷きます。家族や友人同士で広く使えます。</p>
       <div class="spec"><span>定員 4 名 ／ 52㎡</span><span><b>¥21,600</b>〜</span></div></div></article>
-    <article class="room reveal"><div class="pic"><img src="https://thumb.wikimedia.org/wikipedia/commons/thumb/2/28/%E6%97%85%E9%A4%A8_%E5%92%8C%E5%AE%A4_2010_%284669761869%29.jpg/1280px-%E6%97%85%E9%A4%A8_%E5%92%8C%E5%AE%A4_2010_%284669761869%29.jpg" alt="離れの和室（イメージ写真）"></div><div class="body">
-      <h3>離れ 霧<small>KIRI</small></h3><p>母屋から石畳を渡った先にある一棟貸しの離れ。専用の小さな湯船と縁側が付いています。</p>
+    <article class="room reveal"><div class="pic"><img src="https://images.pexels.com/photos/31355891/pexels-photo-31355891/free-photo-of-tranquil-traditional-japanese-washitsu-interior.jpeg?auto=compress&cs=tinysrgb&w=1200" alt="障子窓から朝の光が入る和室（イメージ写真）"></div><div class="body">
+      <h3>離れ 霧<small>KIRI</small></h3><p>母屋から離れた一棟貸しです。大きな障子窓から朝の光が入り、夜は庭の音だけが聞こえます。</p>
       <div class="spec"><span>定員 3 名 ／ 64㎡</span><span><b>¥38,400</b>〜</span></div></div></article>
   </div>
-  <p class="note">料金は1名さまあたり・夕朝食付き・税込の目安です（架空見本のため実際の予約はできません）。全室禁煙、Wi-Fi・冷蔵庫・湯沸かしポットを備えています。</p>
+  <p class="note">料金は1名あたり、夕朝食付き・税込の目安です。全室禁煙で、Wi-Fiと冷蔵庫、湯沸かしポットがあります。</p>
 </div></section>
 
 <section id="onsen" class="alt"><div class="wrap"><div class="split">
   <div class="pic reveal"><img src="https://thumb.wikimedia.org/wikipedia/commons/thumb/c/c0/Kurokawa-onsen.jpg/1280px-Kurokawa-onsen.jpg" alt="岩風呂の露天（イメージ写真）"></div>
   <div class="reveal"><p class="label">【 温泉 】</p>
-    <h3>湯は、朝と夜で<br>表情を変えます。</h3>
-    <p>大浴場は男女入れ替え制で、露天と内湯をそれぞれお楽しみいただけます。貸切風呂は45分単位。予約は到着時に帳場で、空いている時間の木の札をお渡しします。夕食前後の18時台から埋まります。</p>
+    <h3>朝の湯と、<br>夜の湯。</h3>
+    <p>大浴場は朝と夜で男女が入れ替わります。貸切風呂は45分単位で、到着したときに帳場で木の札を渡します。夕食前後の18時台から埋まるので、入りたい時間がある方は早めにどうぞ。</p>
     <dl class="mini">
       <div><dt>入浴時間</dt><dd>15:00 ― 23:00 ／ 6:00 ― 10:00</dd></div>
       <div><dt>貸切風呂</dt><dd>45分 ¥2,200（要予約）</dd></div>
@@ -206,14 +221,14 @@ section{padding:clamp(56px,8vw,88px) 0}
 
 <section id="food"><div class="wrap"><div class="split">
   <div class="reveal"><p class="label">【 料理 】</p>
-    <h3>夕餉は、山の恵みを<br>少しずつ。</h3>
-    <p>夕食は個室食事処で、季節の野菜と川魚を中心とした会席をお出しします。苦手な食材はご予約時にお知らせください。朝食は土鍋ご飯と味噌汁、地元の卵と漬物です。</p>
+    <h3>夕餉は、野菜と川魚を<br>少しずつ。</h3>
+    <p>夕食は個室の食事処で、季節の野菜と川魚の会席を出します。苦手な食材は予約のときに伝えてください。朝食は土鍋ご飯と味噌汁、地元の卵と漬物です。</p>
     <dl class="mini">
       <div><dt>夕食</dt><dd>18:00 / 18:30 開始</dd></div>
       <div><dt>朝食</dt><dd>7:30 ― 9:00</dd></div>
       <div><dt>アレルギー</dt><dd>3日前までにご相談ください</dd></div>
     </dl></div>
-  <div class="pic reveal"><img src="https://images.unsplash.com/photo-1553621042-f6e147245754?q=80&w=1400&auto=format&fit=crop" alt="夕餉の一品（イメージ写真）"></div>
+  <div class="pic reveal"><img src="https://images.unsplash.com/photo-1653220329192-ce4d725d352a?q=80&w=1400&auto=format&fit=crop" alt="焼き魚と小鉢を並べた夕餉のお膳（イメージ写真）"></div>
 </div></div></section>
 
 <section id="price" class="alt"><div class="wrap reveal">
@@ -224,19 +239,19 @@ section{padding:clamp(56px,8vw,88px) 0}
     <tr><td>離れ 霧・夕朝食付き</td><td>個室夕食＋朝食＋貸切風呂1回</td><td>3名</td><td>¥38,400〜</td></tr>
     <tr><td>素泊まり（庭の間）</td><td>食事なし</td><td>4名</td><td>¥13,200〜</td></tr>
   </tbody></table>
-  <p class="note">曜日・時期により変動します。入湯税は別途150円（架空の設定）。キャンセル料は7日前から段階的にかかります。※すべて架空見本の数値です。</p>
+  <p class="note">料金は曜日と時期で変わります。入湯税は別に150円。キャンセル料は7日前からかかります。</p>
 
   <div class="flow">
-    <div><i>01</i><h3>空室確認</h3><p>下のフォームで日程と人数を選び、目安料金をご確認ください。</p></div>
-    <div><i>02</i><h3>ご予約</h3><p>内容を確認のうえ、宿から折り返しのご連絡を差し上げます。</p></div>
-    <div><i>03</i><h3>到着・入浴</h3><p>15時から受付。浴衣に着替えて、まずは湯へどうぞ。</p></div>
-    <div><i>04</i><h3>夕餉と朝</h3><p>夕食後は貸切風呂や読書室で。翌朝は11時までゆっくりと。</p></div>
+    <div><i>01</i><h3>空室確認</h3><p>日程と人数を選ぶと、目安の料金が出ます。</p></div>
+    <div><i>02</i><h3>ご予約</h3><p>内容を確認して、宿から折り返し連絡します。</p></div>
+    <div><i>03</i><h3>到着・入浴</h3><p>15時から受け付けます。浴衣に着替えて、まず湯へどうぞ。</p></div>
+    <div><i>04</i><h3>夕餉と朝</h3><p>夕食のあとは貸切風呂か読書室で。翌朝は11時まで部屋を使えます。</p></div>
   </div>
 </div></section>
 
 <section id="reserve"><div class="wrap">
   <p class="label reveal">【 空室確認 】</p>
-  <div class="reveal" style="margin:0 0 22px"><p style="font-size:13px;line-height:1.9;margin:0 0 10px">日別の空き（見本データ）：○ 残り2室以上　△ 残り1室　× 満室。日付を押すと宿泊日に入ります。</p><div id="dayAvail" style="display:flex;flex-wrap:wrap;gap:6px" aria-label="日別空き状況"></div></div>
+  <div class="reveal" style="margin:0 0 22px"><p style="font-size:13px;line-height:1.9;margin:0 0 10px">○は残り2室以上、△は残り1室、×は満室です。日付を押すと宿泊日に入ります。</p><div id="dayAvail" style="display:flex;flex-wrap:wrap;gap:6px" aria-label="日別空き状況"></div></div>
 <form id="form" class="reveal">
     <div class="fgrid">
       <label>宿泊日<input type="date" id="date" required></label>
@@ -250,28 +265,28 @@ section{padding:clamp(56px,8vw,88px) 0}
     </div>
     <button type="submit">目安料金を確認する</button>
     <div class="result" id="result" role="status"></div>
-    <p class="note">このフォームは制作見本のため、送信・予約は行われません。表示は目安料金の計算例です。</p>
+    <p class="note">見本のフォームなので、送信も予約もできません。料金の目安だけ計算できます。</p>
   </form>
 </div></section>
 
 <section class="alt"><div class="wrap">
   <p class="label reveal">【 よくあるご質問 】</p>
-  <details><summary>チェックインが18時を過ぎる場合は？</summary><p>夕食の準備の都合上、事前にご連絡ください。19時を過ぎる場合は夕食を軽食に変更する場合があります。</p></details>
-  <details><summary>子どもと一緒に泊まれますか？</summary><p>庭の間と離れでご宿泊いただけます。お子さま用の食事と布団はご予約時にご相談ください。</p></details>
-  <details><summary>駐車場はありますか？</summary><p>宿の前に8台分の駐車場があります。予約は不要です。冬季はスタッドレスタイヤをおすすめします。</p></details>
-  <details><summary>日帰り入浴はできますか？</summary><p>宿泊のお客さまを優先しているため、日帰り入浴は受け付けていません。</p></details>
-  <details><summary>宴会や団体での利用はできますか？</summary><p>全6室の小さな宿のため、大人数の宴会には向いていません。静かに過ごしたい方のための宿です。カラオケや宴会場もありません。</p></details>
-  <details><summary>支払い方法を教えてください。</summary><p>現金と主要クレジットカードがご利用いただけます（架空見本の設定です）。</p></details>
+  <details><summary>チェックインが18時を過ぎる場合は？</summary><p>夕食の支度があるので、先に連絡ください。19時を過ぎると、夕食が軽食になることがあります。</p></details>
+  <details><summary>子どもと一緒に泊まれますか？</summary><p>庭の間と離れに泊まれます。子ども用の食事と布団は、予約のときに相談してください。</p></details>
+  <details><summary>駐車場はありますか？</summary><p>宿の前に8台分あります。予約は要りません。冬はスタッドレスタイヤで来てください。</p></details>
+  <details><summary>日帰り入浴はできますか？</summary><p>泊まる方を優先しているので、日帰り入浴は受け付けていません。</p></details>
+  <details><summary>宴会や団体での利用はできますか？</summary><p>全6室の小さな宿で、宴会場もカラオケもありません。大人数の宴会には向いていません。</p></details>
+  <details><summary>支払い方法を教えてください。</summary><p>現金と、主要なクレジットカードが使えます。</p></details>
 </div></section>
 
 <section id="access"><div class="wrap access reveal">
   <p class="label">【 アクセス 】</p>
-  <p>架空県あさぎり町湯の谷 000-0（架空の住所です）<br>最寄り駅からは送迎バスで約25分。送迎は前日までにご予約ください。</p>
+  <p>架空県あさぎり町湯の谷 000-0（架空の住所です）<br>最寄り駅から送迎バスで約25分です。送迎は前日までに予約してください。</p>
   <div class="route"><span>電車 ＋ 送迎バス 約25分</span><span>高速ICから車で約40分</span><span>駐車場 8台・無料</span></div>
 </div></section>
 
 <div class="final">
-  <img src="https://images.unsplash.com/photo-1528360983277-13d401cdc186?q=80&w=2000&auto=format&fit=crop" alt="">
+  <img src="https://images.unsplash.com/photo-1693664658181-38b0be42b46b?q=80&w=2000&auto=format&fit=crop" alt="緑の庭に面した縁側（イメージ写真）">
   <h2>湯宿 あさぎり</h2><p class="en" style="font-size:11px;opacity:.9">Yuyado Asagiri</p>
   <a href="#reserve">空室確認へ</a>
 </div>
@@ -279,19 +294,19 @@ section{padding:clamp(56px,8vw,88px) 0}
 
 <section aria-label="この見本の制作目安" style="background:#fbf7ee;color:#2b241c;padding:56px 20px 64px;border-top:2px solid #8a4b2a">
 <div style="max-width:920px;margin:0 auto">
-<p style="font-size:13px;letter-spacing:.18em;margin:0 0 10px">制作の目安（この見本について）</p>
-<h2 style="font-size:clamp(24px,4vw,38px);line-height:1.35;margin:0 0 14px">この機能まで含めた制作目安</h2>
-<p style="font-size:14px;line-height:1.9;margin:0 0 26px;max-width:44em">含まれる機能：客室・温泉・料理の案内、日別空き表示、定員チェック付き空室確認フォーム。下の金額は制作側の目安で、店舗の料金ではありません。機能が多い見本なので、お試し価格で全部が入るわけではありません。</p>
+<p style="font-size:13px;letter-spacing:.18em;margin:0 0 10px">制作費の目安</p>
+<h2 style="font-size:clamp(24px,4vw,38px);line-height:1.35;margin:0 0 14px">同じようなページを作る場合</h2>
+<p style="font-size:14px;line-height:1.9;margin:0 0 26px;max-width:44em">客室、温泉、料理の案内と、日ごとの空き表示、定員を確かめる空室確認まで入れた見本です。下の金額は制作費で、宿泊料金ではありません。お試し1ページは入口だけの構成なので、この見本の機能は全部入りません。</p>
 <div style="border-top:1px solid #8a4b2a66">
-<p style="display:flex;flex-wrap:wrap;gap:6px 24px;justify-content:space-between;padding:16px 2px;margin:0;border-bottom:1px solid #8a4b2a66;font-size:14px;line-height:1.8"><span>お試し1ページ（入口と連絡先だけの最小構成）</span><strong style="font-size:20px">¥9,800</strong></p>
-<p style="display:flex;flex-wrap:wrap;gap:6px 24px;justify-content:space-between;align-items:baseline;padding:20px 2px;margin:0;border-bottom:1px solid #8a4b2a66;font-size:14px;line-height:1.8"><span>標準（この見本の機能一式は、範囲の上限寄りです）</span><strong style="font-size:clamp(26px,5vw,40px);line-height:1.1">¥29,800〜49,800</strong></p>
-<p style="display:flex;flex-wrap:wrap;gap:6px 24px;justify-content:space-between;padding:16px 2px;margin:0;border-bottom:1px solid #8a4b2a66;font-size:14px;line-height:1.8"><span>月額管理（お知らせ・空き状況・料金の更新など）</span><strong style="font-size:20px">¥4,980〜／月</strong></p>
+<p style="display:flex;flex-wrap:wrap;gap:6px 24px;justify-content:space-between;padding:16px 2px;margin:0;border-bottom:1px solid #8a4b2a66;font-size:14px;line-height:1.8"><span>お試し1ページ（入口と連絡先のみ）</span><strong style="font-size:20px">¥9,800</strong></p>
+<p style="display:flex;flex-wrap:wrap;gap:6px 24px;justify-content:space-between;align-items:baseline;padding:20px 2px;margin:0;border-bottom:1px solid #8a4b2a66;font-size:14px;line-height:1.8"><span>標準（この見本くらいの機能まで）</span><strong style="font-size:clamp(26px,5vw,40px);line-height:1.1">¥29,800〜49,800</strong></p>
+<p style="display:flex;flex-wrap:wrap;gap:6px 24px;justify-content:space-between;padding:16px 2px;margin:0;border-bottom:1px solid #8a4b2a66;font-size:14px;line-height:1.8"><span>月額管理（お知らせや空き表示の更新）</span><strong style="font-size:20px">¥4,980〜／月</strong></p>
 </div>
-<p style="font-size:12.5px;line-height:1.8;margin:16px 0 0">写真撮影・原稿作成・外部予約システムの契約料は含みません。最終金額は、必要な機能を絞ってから提示します。</p>
+<p style="font-size:12.5px;line-height:1.8;margin:16px 0 0">撮影代や外部予約サービスの利用料は別です。金額は、入れる機能を決めてから見積もります。</p>
 </div></section>
 <footer><p class="brand">湯宿 あさぎり</p>
 <p>YUYADO ASAGIRI ／ チェックイン 15:00 ― チェックアウト 11:00</p>
-<p>本ページは架空の温泉旅館を題材にした制作見本です。実在の宿・住所・料金・予約受付ではありません。<br>写真はすべてイメージです：Unsplash（Unsplash License）、Wikimedia Commons（客室・露天：CC BY 2.0 ㇹヮィㇳ／CC0 Mx. Granger／CC BY-SA 2.0 hslo／CC BY-SA 3.0 Igorberger）／ 書体：Shippori Mincho B1（Google Fonts）</p></footer>
+<p>本ページは架空の温泉旅館を題材にした制作見本です。実在の宿・住所・料金・予約受付ではありません。<br>写真はすべてイメージです：Unsplash（Unsplash License）、Pexels（客室：Francesco Ungaro／CochraneStreet Studio／Alan Wang、Pexels License）、Wikimedia Commons（露天：CC BY-SA 3.0 Igorberger）／ 書体：Shippori Mincho B1（Google Fonts）</p></footer>
 <a class="fixed" href="#reserve">空室確認</a>
 
 <script>
@@ -306,8 +321,8 @@ b.onclick=()=>{d.value=iso;[...box.children].forEach(x=>x.style.outline='');b.st
 document.getElementById('form').addEventListener('submit',e=>{e.preventDefault();
  const r=document.getElementById('room'),g=+document.getElementById('guests').value,n=+document.getElementById('nights').value,cap=+r.selectedOptions[0].dataset.cap,out=document.getElementById('result');
  out.style.display='block';
- if(availOf(d.value)==='×'){out.innerHTML=d.value+' は満室の表示です。上の日別空きから、○か△の日を選んでください。見積もりは表示しません。';return}
- if(g>cap){out.innerHTML='選択したお部屋の定員は'+cap+'名です。人数かお部屋を変更してください。';return}
+ if(availOf(d.value)==='×'){out.innerHTML=d.value+' は満室です。○か△の日を選んでください。';return}
+ if(g>cap){out.innerHTML='この部屋は'+cap+'名までです。人数か部屋を変えてください。';return}
  const total=+r.value*g*n;
  out.innerHTML=d.value+'（空き '+availOf(d.value)+'）から '+n+'泊 ／ '+g+'名 ／ '+r.selectedOptions[0].textContent.split('（')[0]+'<br>目安合計 <b>¥'+total.toLocaleString()+'</b>（税込・架空見本）';
 });

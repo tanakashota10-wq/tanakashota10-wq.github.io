@@ -241,7 +241,7 @@ a,button{transition:none!important}
 .hand{font-size:22px}
 .stamp{width:110px;height:110px}
 .cta{min-height:60px;font-size:16px}
-table{width:100%;max-width:100%;min-width:0!important}.table-wrap{max-width:100%}input,select,textarea{max-width:100%;box-sizing:border-box}.radio-row input{width:1px;height:1px;left:0;top:0}@media(max-width:820px){table{font-size:13px}th,td{padding:10px 6px!important;white-space:normal!important;word-break:break-word}}
+table{width:100%;max-width:100%;min-width:0!important}.table-wrap{max-width:100%}input,select,textarea{max-width:100%;box-sizing:border-box}.radio-row label{position:relative}.radio-row input{position:absolute;inset:0;width:100%;height:100%;margin:0;opacity:0;pointer-events:auto;cursor:pointer}.radio-row label:has(input:focus-visible){outline:2px solid var(--leaf);outline-offset:2px}@media(max-width:820px){table{font-size:13px}th,td{padding:10px 6px!important;white-space:normal!important;word-break:break-word}}
 @media(max-width:820px){.hero{grid-template-columns:62% 38%}.hero-photo{height:calc(100svh - 66px);min-height:540px}.hero-photo::after{font-size:32vw;bottom:70px}.v-title{font-size:33px;height:310px}.stamp{width:84px;height:84px}.hand{font-size:18px}}
 </style><style id="anti-ai-b-20261223">
 /* B班: 英字ラベル廃止/均等3カードを崩す/一律フェード撤去/写真の質感 */
@@ -260,6 +260,31 @@ section{padding:64px 0}
 .diary li:nth-child(2){padding:26px 4px}
 .diary li:nth-child(4){padding:14px 4px 24px}
 @media(max-width:820px){.card:nth-child(2),.card:nth-child(3){margin-top:0}.letter-body{margin-left:0}}
+</style><style id="micro-motion-c">
+:where(button,a[href],summary,[role="button"],input,select,textarea){-webkit-tap-highlight-color:transparent}
+:where(button,a[href],summary,[role="button"]){transition:transform .18s cubic-bezier(.2,.7,.2,1),box-shadow .18s ease,background-color .18s ease,color .18s ease,opacity .18s ease}
+@media(hover:hover) and (pointer:fine){
+:where(button,a[href],summary,[role="button"]):hover{transform:translateY(-1px)}
+:where(.pcard,.plan,.card,.room,.wcard,.rep,.ttp-item,.row):hover{transform:translateY(-2px)}
+:where(.pcard,.plan,.card,.room,.wcard,.rep,.ttp-item) img{transition:transform .35s cubic-bezier(.2,.7,.2,1)}
+:where(.pcard,.plan,.card,.room,.wcard,.rep,.ttp-item):hover img{transform:scale(1.02)}
+}
+:where(button,a[href],summary,[role="button"]):active{transform:translateY(1px) scale(.985);transition-duration:.06s}
+:where(button,a[href],summary,input,select,textarea):focus-visible{outline:2px solid currentColor;outline-offset:2px}
+h1,h2,h3{text-wrap:balance;line-break:strict}
+p,li,figcaption,summary{text-wrap:pretty;line-break:strict}
+.hero-photo figure{animation:none!important;opacity:0}
+.hero-photo figure:first-child{opacity:1}
+@media(max-width:640px){
+.hero{grid-template-columns:1fr;min-height:0}
+.hero-photo{height:52svh;min-height:360px;position:relative;top:auto}
+.hero-photo::after{font-size:26vw;bottom:-4%}
+.hero-col{padding:26px 22px 96px}
+.v-title{height:250px}
+.v-sub{height:250px}
+.hero-lead{max-width:none}
+}
+@media(prefers-reduced-motion:reduce){*,*::before,*::after{animation:none!important;transition:none!important;scroll-behavior:auto!important}:where(button,a[href],summary,[role="button"]):hover,:where(button,a[href],summary,[role="button"]):active{transform:none}}
 </style></head>
 <body><div id="opening" role="button" aria-label="オープニングをスキップ"><div class="o-big">花と手紙 hibi</div><div class="o-sub">日々の花を、日々の言葉で。</div><div class="o-meta">10:00–18:00 ／ 火曜定休</div><div class="o-skip">タップで閉じる</div></div><script>(function(){var o=document.getElementById("opening"),k="opening-seen-"+location.pathname;try{if(sessionStorage.getItem(k)){o.classList.add("gone");return}sessionStorage.setItem(k,"1")}catch(e){}o.addEventListener("click",function(){o.classList.add("gone")});setTimeout(function(){o.classList.add("gone")},1000)})();</script>
 
@@ -268,9 +293,9 @@ section{padding:64px 0}
 <!-- ヒーロー -->
 <header class="hero">
   <div class="hero-photo" aria-label="季節の花束の写真">
-    <figure><img src="https://images.unsplash.com/photo-1457089328109-e5d9bd499191?q=80&w=1400&auto=format&fit=crop" alt="束ねたばかりの花束（イメージ写真）"></figure>
+    <figure><img src="https://images.unsplash.com/photo-1457089328109-e5d9bd499191?q=80&w=1400&auto=format&fit=crop" alt="色とりどりの花を束ねた花束（イメージ写真）"></figure>
     <figure><img src="https://images.unsplash.com/photo-1487530811176-3780de880c2d?q=80&w=1400&auto=format&fit=crop" alt="色を合わせた花束（イメージ写真）"></figure>
-    <figure><img src="https://images.unsplash.com/photo-1561181286-d3fee7d55364?q=80&w=1400&auto=format&fit=crop" alt="店先のチューリップ（イメージ写真）"></figure>
+    <figure><img src="https://images.unsplash.com/photo-1561181286-d3fee7d55364?q=80&w=1400&auto=format&fit=crop" alt="花瓶に生けたチューリップ（イメージ写真）"></figure>
     <p class="hero-caption">今朝の市場から — 本日の入荷（見本表示）</p>
   </div>
   <div class="hero-col">
@@ -299,8 +324,8 @@ section{padding:64px 0}
       <p class="label">手紙</p>
       <div class="letter-body" style="margin-top:18px">
         <p class="to">拝啓、花を贈りたいあなたへ。</p>
-        <p>hibiは、花屋であり、手紙屋です。市場でその朝いちばん元気だった花を束ねて、あなたの言葉をカードに清書して添えます。立派な理由はいりません。「元気？」の一行でも、花はちゃんと届きます。</p>
-        <p>花と、手紙と、季節と。これからも、少しずつ増えていく店でありたいと思っています。</p><p>向いていない方も書いておきます。花材を1本単位で完全に指定したい方、作り置きの花束をすぐ持ち帰りたい方には合いません。束ねるのに15分ほどいただきます。配達で不在のときもあるので、来店前に電話をもらえると助かります。</p>
+        <p>朝、市場でいちばん元気だった花を選んで束ねます。手紙カードには、あなたの言葉を店で清書して添えます。立派な理由はいりません。「元気？」の一行でも十分です。</p>
+        <p>花はその日によって変わります。だから注文を受けてから束ねて、作り置きはしません。</p><p>花を1本単位で全部指定したい方や、作り置きをすぐ持ち帰りたい方には合いません。束ねるのに15分ほどかかります。配達で店を空けることもあるので、来る前に電話をもらえると助かります。</p>
         <p style="text-align:right">敬具<br>花と手紙 hibi 店主</p>
       </div>
     </div>
@@ -317,7 +342,7 @@ section{padding:64px 0}
     <div class="sec-head">
       <p class="v">日々の記録</p>
       <div class="t"><p class="label">店の日誌</p><h2>店の日誌</h2>
-      <p>入荷と、季節の知らせ。日付のスタンプを押すように、毎日を記録しています。</p></div>
+      <p>入荷した花と、店のお知らせを書いています。</p></div>
     </div>
     <ul class="diary">
       <li><time>2026.12.23</time><span>冬の白い花束、はじめました。綿花とユーカリを添えて。</span><span class="tag">季節の花</span></li>
@@ -334,30 +359,30 @@ section{padding:64px 0}
     <div class="sec-head">
       <p class="v">花束の料金</p>
       <div class="t"><p class="label">ブーケ料金</p><h2>ブーケ料金表</h2>
-      <p>すべて税込・手紙カード1枚付き。色の希望は注文時にうかがいます。当日の花の状態で、内容は少し変わります。</p></div>
+      <p>価格は税込で、手紙カードが1枚付きます。色の希望は注文のときに聞きます。その日の花の状態で、入る花は少し変わります。</p></div>
     </div>
     <div class="cards">
       <article class="card">
-        <div class="ph"><img src="https://images.unsplash.com/photo-1518895949257-7621c3c786d7?q=80&w=900&auto=format&fit=crop" alt="一輪のバラ（イメージ写真）" loading="lazy"></div>
+        <div class="ph"><img src="https://images.unsplash.com/photo-1567696153798-9111f9cd3d0d?q=80&w=900&auto=format&fit=crop" alt="手に持った小さな花束（イメージ写真）" loading="lazy"></div>
         <h3>小さな束 S</h3><p class="use">ありがとう・お見舞い・食卓に</p>
         <ul><li><span>花の本数</span><span>5〜7本</span></li><li><span>大きさ</span><span>約25cm</span></li><li><span>手紙カード</span><span>1枚付き</span></li></ul>
         <p class="price">¥3,300 <small>税込</small></p>
       </article>
       <article class="card pick">
         <span class="pick-badge">いちばん選ばれています</span>
-        <div class="ph"><img src="https://images.unsplash.com/photo-1487530811176-3780de880c2d?q=80&w=900&auto=format&fit=crop" alt="日々の束（イメージ写真）" loading="lazy"></div>
+        <div class="ph"><img src="https://images.unsplash.com/photo-1523694576729-dc99e9c0f9b4?q=80&w=900&auto=format&fit=crop" alt="白いバラを中心に束ねた花束（イメージ写真）" loading="lazy"></div>
         <h3>日々の束 M</h3><p class="use">誕生日・記念日・お祝いに</p>
         <ul><li><span>花の本数</span><span>10〜13本</span></li><li><span>大きさ</span><span>約35cm</span></li><li><span>手紙カード</span><span>1枚付き</span></li></ul>
         <p class="price">¥5,500 <small>税込</small></p>
       </article>
       <article class="card">
-        <div class="ph"><img src="https://images.unsplash.com/photo-1526047932273-341f2a7631f9?q=80&w=900&auto=format&fit=crop" alt="大きな花束を抱える手（イメージ写真）" loading="lazy"></div>
+        <div class="ph"><img src="https://images.unsplash.com/photo-1540635352372-c21b523a29c6?q=80&w=900&auto=format&fit=crop" alt="大きなピンクの花束を抱える人（イメージ写真）" loading="lazy"></div>
         <h3>大きな束 L</h3><p class="use">開店祝い・発表会・プロポーズに</p>
         <ul><li><span>花の本数</span><span>18〜22本</span></li><li><span>大きさ</span><span>約45cm</span></li><li><span>手紙カード</span><span>1枚付き</span></li></ul>
         <p class="price">¥8,800 <small>税込</small></p>
       </article>
     </div>
-    <p class="note">※ アレンジメント（器付き）は ¥4,400〜。花瓶の持ち込みも歓迎します。※ 写真はイメージです。季節により花の種類は変わります。※ 価格は2026年3月1日に改定した設定です（見本）。</p>
+    <p class="note">※ 器付きのアレンジメントは4,400円から。花瓶の持ち込みもできます。写真はイメージで、季節によって花の種類は変わります。</p>
   </div>
 </section>
 
@@ -367,7 +392,7 @@ section{padding:64px 0}
     <div class="sec-head">
       <p class="v">届け先と送料</p>
       <div class="t"><p class="label">配達・送料</p><h2>配達エリア・送料表</h2>
-      <p>近所は自転車で、遠くは宅配便で。時間指定は午前／14–16時／16–18時から選べます。</p></div>
+      <p>近所は自転車で届けて、遠くは宅配便です。時間は午前、14–16時、16–18時から選べます。</p></div>
     </div>
     <div class="two-col">
       <div class="table-wrap">
@@ -404,10 +429,10 @@ section{padding:64px 0}
       <div class="t"><p class="label">注文の流れ</p><h2>注文からお届けまで</h2></div>
     </div>
     <ol class="flow">
-      <li><p class="no">手順 01</p><h3>選ぶ</h3><p>束の大きさと、届けたい日を選びます。色の希望があれば一言どうぞ。</p></li>
-      <li><p class="no">手順 02</p><h3>言葉を預ける</h3><p>手紙カードの文面を入力。短い一文でも、そのまま清書します。</p></li>
-      <li><p class="no">手順 03</p><h3>束ねる</h3><p>その朝の市場で選んだ花で束ね、写真を撮ってお送りします。</p></li>
-      <li><p class="no">手順 04</p><h3>届ける</h3><p>指定の時間帯にお届け。不在の場合は再配達のご案内を入れます。</p></li>
+      <li><p class="no">手順 01</p><h3>選ぶ</h3><p>束の大きさと届けたい日を選んでください。色の希望があれば、一言添えてください。</p></li>
+      <li><p class="no">手順 02</p><h3>言葉を預ける</h3><p>カードに書く言葉を入力してください。短い一文でも、そのまま清書します。</p></li>
+      <li><p class="no">手順 03</p><h3>束ねる</h3><p>その朝に選んだ花で束ねて、写真を撮って送ります。</p></li>
+      <li><p class="no">手順 04</p><h3>届ける</h3><p>指定の時間帯に届けます。不在のときは、再配達の案内を入れます。</p></li>
     </ol>
   </div>
 </section>
@@ -417,7 +442,7 @@ section{padding:64px 0}
   <div class="wrap order-grid reveal">
     <div class="order-side">
       <p class="v">注文用紙</p>
-      <p>用紙に書くように、順番にどうぞ。送信後、店から確認の連絡をします。確認が取れるまでは、注文は確定しません。</p>
+      <p>上から順番に書いてください。送ったあと、店から確認の連絡をします。確認が取れるまで、注文は確定しません。</p>
       <p class="deadline">当日配達は 13:00 受付まで<br>営業時間 10:00–18:00／火曜定休</p>
     </div>
     <form class="form" id="orderForm" novalidate>
@@ -470,7 +495,7 @@ section{padding:64px 0}
       <button class="cta" type="submit">この内容で注文する
         <svg viewBox="0 0 24 24" fill="none" stroke-width="2" stroke-linecap="round"><path d="M5 12h14M13 6l6 6-6 6"/></svg></button>
       <p class="form-msg" id="formMsg" role="status"></p>
-      <p class="note">※ これは見本ページのため、実際には送信されません。お支払いは店頭・振込・カードに対応する想定です。</p>
+      <p class="note">※ 見本ページなので、実際には送信されません。支払いは店頭、振込、カードが使えます。</p>
     </form>
   </div>
 </section>
@@ -484,15 +509,15 @@ section{padding:64px 0}
     </div>
     <div class="faq">
       <details><summary><span class="q">Q</span>当日に注文して、今日届きますか？<span class="plus">＋</span></summary>
-        <p class="a">市内配達は13:00までの受付で当日お届けできます。大きな束Lは花の準備に時間がかかるため、3日前までのご注文をお願いしています。</p></details>
+        <p class="a">市内なら13:00までの受付で、その日に届けられます。大きな束Lは花の準備に時間がかかるので、3日前までに頼んでください。</p></details>
       <details><summary><span class="q">Q</span>花の種類を指定できますか？<span class="plus">＋</span></summary>
-        <p class="a">色の雰囲気の指定は歓迎します。特定の花の指定は、市場に良いものがある日に限ります。代替になる場合は、束ねる前にご連絡します。</p></details>
+        <p class="a">色の雰囲気は指定できます。特定の花は、市場に良いものがある日だけです。別の花になる場合は、束ねる前に連絡します。</p></details>
       <details><summary><span class="q">Q</span>手紙の文面が思いつきません。<span class="plus">＋</span></summary>
-        <p class="a">「おめでとう」「ありがとう」の一言だけでも十分です。宛名だけ書いて、残りは花に任せる方も多いです。文面の相談も受け付けます。</p></details>
+        <p class="a">「おめでとう」「ありがとう」だけでも十分です。宛名だけ書いて、あとは花に任せる方も多いです。文面の相談も受けます。</p></details>
       <details><summary><span class="q">Q</span>不在だった場合はどうなりますか？<span class="plus">＋</span></summary>
-        <p class="a">不在票を入れて持ち帰り、涼しい場所で保管します。当日中に再配達の連絡をください。翌日以降は花の鮮度が落ちるため、当日中の受け取りをおすすめします。</p></details>
+        <p class="a">不在票を入れて持ち帰り、涼しい場所に置いておきます。その日のうちに再配達の連絡をください。翌日になると花が弱るので、当日中の受け取りがおすすめです。</p></details>
       <details><summary><span class="q">Q</span>定休日と営業時間を教えてください。<span class="plus">＋</span></summary>
-        <p class="a">営業時間は10:00–18:00、定休日は火曜です。母の日週と年末は営業日が変わるため、店の日誌でお知らせします。</p></details>
+        <p class="a">10:00–18:00で、火曜が定休日です。母の日の週と年末は営業日が変わるので、店の日誌で知らせます。</p></details>
     </div>
   </div>
 </section>
@@ -514,7 +539,7 @@ section{padding:64px 0}
       </dl>
     </div>
     <figure class="photo-frame" style="transform:rotate(-1.4deg)">
-<img src="https://images.unsplash.com/photo-1490750967868-88aa4486c946?q=80&w=900&auto=format&fit=crop" alt="店先の季節の花（イメージ写真）" loading="lazy">
+<img src="https://images.unsplash.com/photo-1775137589950-861862c3c6de?q=80&w=900&auto=format&fit=crop" alt="店先に花を並べた花屋（イメージ写真）" loading="lazy">
       <figcaption>店先の花は、朝の顔。</figcaption>
     </figure>
   </div>
@@ -522,15 +547,15 @@ section{padding:64px 0}
 
 <section aria-label="この見本の制作目安" style="background:#faf7f0;color:#2b2b26;padding:56px 20px 64px;border-top:2px solid #b03a2e">
 <div style="max-width:920px;margin:0 auto">
-<p style="font-size:13px;letter-spacing:.18em;margin:0 0 10px">制作の目安（この見本について）</p>
-<h2 style="font-size:clamp(24px,4vw,38px);line-height:1.35;margin:0 0 14px">この機能まで含めた制作目安</h2>
-<p style="font-size:14px;line-height:1.9;margin:0 0 26px;max-width:44em">含まれる機能：花束の注文フォーム・配達エリアと送料表・手紙カード入力・店舗案内。下の金額は制作側の目安で、店舗の料金ではありません。機能が多い見本なので、お試し価格で全部が入るわけではありません。</p>
+<p style="font-size:13px;letter-spacing:.18em;margin:0 0 10px">制作費の目安</p>
+<h2 style="font-size:clamp(24px,4vw,38px);line-height:1.35;margin:0 0 14px">同じようなページを作る場合</h2>
+<p style="font-size:14px;line-height:1.9;margin:0 0 26px;max-width:44em">花束の注文フォーム、配達エリアと送料表、手紙カードの入力、店舗案内まで入れた見本です。下の金額は制作費で、花束の値段ではありません。お試し1ページは入口だけの構成なので、この見本の機能は全部入りません。</p>
 <div style="border-top:1px solid #b03a2e66">
-<p style="display:flex;flex-wrap:wrap;gap:6px 24px;justify-content:space-between;padding:16px 2px;margin:0;border-bottom:1px solid #b03a2e66;font-size:14px;line-height:1.8"><span>お試し1ページ（入口と連絡先だけの最小構成）</span><strong style="font-size:20px">¥9,800</strong></p>
-<p style="display:flex;flex-wrap:wrap;gap:6px 24px;justify-content:space-between;align-items:baseline;padding:20px 2px;margin:0;border-bottom:1px solid #b03a2e66;font-size:14px;line-height:1.8"><span>標準（この見本の機能一式は、範囲の上限寄りです）</span><strong style="font-size:clamp(26px,5vw,40px);line-height:1.1">¥29,800〜49,800</strong></p>
-<p style="display:flex;flex-wrap:wrap;gap:6px 24px;justify-content:space-between;padding:16px 2px;margin:0;border-bottom:1px solid #b03a2e66;font-size:14px;line-height:1.8"><span>月額管理（お知らせ・空き状況・料金の更新など）</span><strong style="font-size:20px">¥4,980〜／月</strong></p>
+<p style="display:flex;flex-wrap:wrap;gap:6px 24px;justify-content:space-between;padding:16px 2px;margin:0;border-bottom:1px solid #b03a2e66;font-size:14px;line-height:1.8"><span>お試し1ページ（入口と連絡先のみ）</span><strong style="font-size:20px">¥9,800</strong></p>
+<p style="display:flex;flex-wrap:wrap;gap:6px 24px;justify-content:space-between;align-items:baseline;padding:20px 2px;margin:0;border-bottom:1px solid #b03a2e66;font-size:14px;line-height:1.8"><span>標準（この見本くらいの機能まで）</span><strong style="font-size:clamp(26px,5vw,40px);line-height:1.1">¥29,800〜49,800</strong></p>
+<p style="display:flex;flex-wrap:wrap;gap:6px 24px;justify-content:space-between;padding:16px 2px;margin:0;border-bottom:1px solid #b03a2e66;font-size:14px;line-height:1.8"><span>月額管理（お知らせや料金の更新）</span><strong style="font-size:20px">¥4,980〜／月</strong></p>
 </div>
-<p style="font-size:12.5px;line-height:1.8;margin:16px 0 0">写真撮影・原稿作成・外部予約システムの契約料は含みません。最終金額は、必要な機能を絞ってから提示します。</p>
+<p style="font-size:12.5px;line-height:1.8;margin:16px 0 0">撮影代や外部予約サービスの利用料は別です。金額は、入れる機能を決めてから見積もります。</p>
 </div></section>
 <footer>
   <div class="wrap">
@@ -577,7 +602,7 @@ document.getElementById('orderForm').addEventListener('submit',function(ev){
   if(!name||!date){ msg.textContent='お名前とお届け希望日を入力してください。'; return; }
   if(!tel){ msg.textContent='連絡先の電話番号を入力してください。不在時の再配達の連絡に使います。'; return; }
   if(time!=='店頭で受け取る'&&!addr){ msg.textContent='配達の場合は配達先住所が必要です。店頭受け取りの場合は時間帯で「店頭で受け取る」を選んでください。'; return; }
-  msg.textContent=name+' 様、ありがとうございます。'+date+' '+time+'・'+size+(addr?'／配達先：'+addr+(recipient?'（'+recipient+'）':''):'／店頭受け取り')+'／連絡先：'+tel+' で受け付けました（見本ページのため実際には送信されません）。';
+  msg.textContent=name+' 様、ありがとうございます。'+date+' '+time+'・'+size+(addr?'／配達先：'+addr+(recipient?'（'+recipient+'）':''):'／店頭受け取り')+'／連絡先：'+tel+' で受け付けました（見本ページなので実際には送信されません）。';
 });
 </script>
 </body>
