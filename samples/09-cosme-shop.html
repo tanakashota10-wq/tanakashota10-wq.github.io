@@ -179,7 +179,7 @@ html.deai-seen #opening{display:none!important}
 <div class="hero"><span class="imp-giant" aria-hidden="true">SUI</span><div class="heroTxt">
 <div class="tiny">全6品 ／ 送料無料 ¥8,000以上（サンプル条件）</div>
 <h1>朝は、化粧水と<br>セラムの2つだけ。</h1>
-<p>全6品だけの小さな棚です。ローションは150mLで朝晩2回・約2か月分、セラムは30mLで1回2〜3滴が目安。容量と使い方を、各商品に書いています。<span class="shop-note"><b>2026.12.23 店のメモ（サンプル）</b><br>年末の発送は12月28日まで、再開は1月5日から（サンプル運用）。<br>※品数を増やして比べたい人には、棚が小さすぎると思います。</span></p>
+<p>全6品だけの小さな棚です。ローションは150mLで朝晩2回・約2か月分、セラムは30mLで1回2〜3滴が目安。容量と使い方を、各商品に書いています。<span class="shop-note"><b>2026.12.23 店のメモ（サンプル）</b><br>年末の発送は12月28日まで、再開は1月5日から<span class="nb">（サンプル運用）</span>。<br>※品数を増やして比べたい人には、棚が小さすぎると思います。</span></p>
 <div class="heroActs"><button class="btnGold" onclick="go('products')">製品を見る ↗</button>
 <button class="btnGhost" onclick="go('diag')">肌悩み診断</button></div>
 <div class="heroPrice"><span>クリア セラム 30mL<b>¥6,800</b></span><span>モイスト ローション 150mL<b>¥4,200</b></span><span>ピュア クレンザー 120mL<b>¥3,600</b></span></div>
@@ -380,4 +380,36 @@ figure img,article img{transition:transform .35s ease}
 /* 改行: 単語途中・助詞行頭・1文字孤立を抑える */
 h1,h2,h3{text-wrap:balance;line-break:strict}
 p,li,figcaption,td,th,dd,dt{text-wrap:pretty;line-break:strict}
-</style></body></html>
+</style><style id="resp-fix-c-20261223">/* スマホ/PC両対応: 改行・余白・固定CTAの重なり調整 2026-12-23 */
+html,body{overflow-x:clip}
+h1,h2,h3,p,li,td,th,figcaption{line-break:strict}
+h1,h2,h3{text-wrap:balance}
+p,li{text-wrap:pretty}
+section:nth-of-type(3n) h2{margin-left:0!important}
+.nb{white-space:nowrap}
+@media(max-width:640px){
+ .deai-price table,.deai-price tbody{display:block}
+ .deai-price tr{display:grid;grid-template-columns:minmax(0,1fr) auto;column-gap:14px;padding:12px 0;border-bottom:1px solid rgba(127,127,127,.45)}
+ .deai-price th,.deai-price td{display:block;border:0!important;padding:2px 0!important;width:auto!important}
+ .deai-price td.dp-amt{white-space:nowrap;font-size:16px;text-align:right}
+ .deai-price td:last-child{grid-column:1/-1;opacity:.85}
+ body{padding-bottom:92px}
+}
+
+header{background:#43101e!important}
+.heroTxt h1{font-size:clamp(38px,4.8vw,62px)!important;line-height:1.32}
+.heroPrice b{color:#7a3b1e!important;letter-spacing:0}
+.prow h3{font-size:clamp(23px,2.6vw,32px)}
+.drawer{max-width:88vw}
+@media(max-width:640px){
+ h2{font-size:31px!important}
+ .heroPrice{gap:14px 22px}
+ .heroPrice b{font-size:22px}
+ .stats{display:grid;grid-template-columns:repeat(3,1fr);gap:14px}
+ .stats b{font-size:30px}
+ .stats span{font-size:11px;line-height:1.6;display:block}
+ .prow{gap:14px;padding:24px 0}
+ .pprice .amt{font-size:24px}
+ .mobile-cta-c{left:auto!important;right:14px;padding:13px 22px!important}
+}
+</style><style id="resp-fix-c2">.deai-price h2{font-size:clamp(22px,3.4vw,32px)!important;line-height:1.4}</style><style id="resp-fix-c3">.prow h3{font-size:clamp(22px,2.3vw,29px)}</style></body></html>
