@@ -514,6 +514,21 @@ h1{font-size:clamp(38px,5.4vw,70px);line-height:1.26}
 .sample-list a:hover{color:#FF7A66}
 .link-list a:hover .lname{color:#FF7A66}
 .link-list .larrow{display:inline-flex;align-items:center}
+
+/* ===== v8 bold motion only + white frame =====
+   Owner: less fussy motion, bolder moves, opening required.
+   Motion = full-screen opening curtain, giant headline lines rising,
+   circle photo clip reveal, giant latin sliding in. Nothing else moves. */
+.hero{border:18px solid #fff;border-top:0}
+@media(max-width:640px){.hero{border-width:10px;border-top:0}}
+#intro .iv{font-size:clamp(34px,6vw,58px)}
+.hero-circle img{transition:clip-path 1.1s cubic-bezier(.76,0,.24,1),opacity .01s;
+  clip-path:inset(0 0 0 100%);opacity:1;animation:none;transform:none}
+.hero-circle img.on{clip-path:inset(0 0 0 0);animation:none}
+.wface img{transition:none}
+.wcard:hover .wface img{transform:none}
+.faq-a{transition:none}
+.faq-item .plus{transition:none}
 </style>
 </head>
 <body>
@@ -893,7 +908,7 @@ h1{font-size:clamp(38px,5.4vw,70px);line-height:1.26}
       imgs[idx].classList.remove("on");
       idx=(idx+1)%imgs.length;
       imgs[idx].classList.add("on");
-    },4200);
+    },6500);
   }
 
   document.querySelectorAll(".faq-item").forEach(function(item){
@@ -916,11 +931,9 @@ h1{font-size:clamp(38px,5.4vw,70px);line-height:1.26}
   document.body.style.overflow="hidden";
 
   var heroTl=gsap.timeline({paused:true});
-  heroTl.from("h1 .mask>span",{yPercent:112,duration:1.05,ease:"power4.out",stagger:.11})
-    .from(".hero-meta,.hero-sub,.hero-cta",{y:26,opacity:0,duration:.85,ease:"power3.out",stagger:.09},"-=.65")
-    .from(".hero-circle",{clipPath:"circle(0% at 50% 50%)",duration:1.15,ease:"power4.inOut"},"-=.9")
-    .from(".hero-arch,.hero-vert,.hero-cap",{y:24,opacity:0,duration:.8,ease:"power3.out",stagger:.08},"-=.55")
-    .from(".hero-stats>div",{y:20,opacity:0,duration:.7,ease:"power3.out",stagger:.07},"-=.5");
+  heroTl.from("h1 .mask>span",{yPercent:112,duration:1.15,ease:"power4.out",stagger:.13})
+    .from(".hero-circle",{clipPath:"circle(0% at 50% 50%)",duration:1.3,ease:"power4.inOut"},"-=1.0")
+    .from(".hero-latin",{x:220,opacity:0,duration:1.2,ease:"power4.out"},"-=.9");
 
   var done=false;
   function finishIntro(fast){
@@ -929,8 +942,8 @@ h1{font-size:clamp(38px,5.4vw,70px);line-height:1.26}
       onComplete:killIntro});
     heroTl.play();
   }
-  gsap.from("#intro .iv",{opacity:0,y:18,duration:.7,ease:"power3.out"});
-  setTimeout(function(){finishIntro(false);},1250);
+  gsap.from("#intro .iv",{yPercent:60,opacity:0,duration:.9,ease:"power4.out"});
+  setTimeout(function(){finishIntro(false);},1100);
   intro.addEventListener("click",function(){finishIntro(true);});
   setTimeout(function(){finishIntro(true);},3000);
 
