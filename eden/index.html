@@ -128,12 +128,18 @@ const CONCEPT_JP = {
   hunt:"狩り",gather:"採集",share:"分かち合い",child:"子ども",death:"死",birth:"誕生",
   sun:"太陽",moon:"月",night:"夜",day:"昼",animal:"動物",plant:"植物",fruit:"実",
   meat:"肉",fish:"魚",egg:"卵",seed:"種",grow:"育つ",build:"作る",break:"壊す",
-  sharp:"鋭い",soft:"柔らかい",hard:"硬い",big:"大きい",small:"小さい",far:"遠い",near:"近い",dry_land:"乾いた土地",high_stone:"高い石",here:"ここ",there:"あそこ",still_water:"静かな水",hard_stone:"硬い石",soft_wood:"柔らかい木",dry_wood:"乾いた木",wet:"濡れている",dry:"乾いている"
+  sharp:"鋭い",soft:"柔らかい",hard:"硬い",big:"大きい",small:"小さい",far:"遠い",near:"近い",dry_land:"乾いた土地",high_stone:"高い石",here:"ここ",there:"あそこ",still_water:"静かな水",hard_stone:"硬い石",soft_wood:"柔らかい木",dry_wood:"乾いた木",wet:"濡れている",dry:"乾いている",
+  moving_creature:"動く生き物",swim_creature:"泳ぐ生き物",fly_creature:"飛ぶ生き物",
+  small_creature:"小さい生き物",grass_creature:"草を食べる生き物",big_creature:"大きい生き物",
+  catch_creature:"生き物を捕る"
 };
+const SPECIES_JP = {fish:"魚",bird:"鳥",small_creature:"小動物",grazer:"草食獣",beast:"大型獣"};
+const SPECIES_COLOR = {fish:"#7fd4ff",bird:"#ffe27a",small_creature:"#ffb37a",grazer:"#b8e986",beast:"#ff6b6b"};
 const EVENT_JP = {
   world_created:"世界が生まれた", concept_acquired:"概念を獲得", agent_encounter:"住民同士が出会った",
   agent_born:"誕生", agent_birth:"誕生", agent_died:"死亡", agent_death:"死亡",
   share:"分かち合い", artifact_created:"人工物を作った", practice_acquired:"慣行を獲得",
+  fauna_introduced:"動物が現れた", animal_caught:"動物を捕った", beast_attack:"大型獣に襲われた",
   tool_acquired:"道具を獲得", pregnancy:"妊娠", shelter_built:"住処を作った"
 };
 
@@ -154,6 +160,9 @@ function eventText(e){
   s=s.replace(/acquired concept '([^']+)' \(experiment\)/,(m,c)=>`「${conceptName(c)}」を試して獲得`);
   s=s.replace(/acquired concept '([^']+)'/,(m,c)=>`「${conceptName(c)}」を獲得`);
   s=s.replace(/(住民\d+) met (住民\d+) at \((\d+), ?(\d+)\)/, "$1は$2と出会った（地点 $3,$4）");
+  s=s.replace(/(住民\d+) caught a (\w+) at \((\d+),(\d+)\)/, (m,a,sp,x,y)=>`${a}は${SPECIES_JP[sp]||sp}を捕った（地点 ${x},${y}）`);
+  s=s.replace(/A big creature hurt (住民\d+) at \((\d+),(\d+)\)/, "大型獣が$1を傷つけた（地点 $2,$3）");
+  if(s.startsWith("Animals appeared")) s="動物が現れた（魚・鳥・小動物・草食獣・大型獣）";
     return s;
 }
 function eventClass(t){
@@ -171,6 +180,11 @@ function renderCards(){
     {num:(d.plan_validity_rate*100).toFixed(1)+"%", label:"計画妥当率", delta:`熟考 ${d.deliberation_calls}回`},
     {num:(d.leakage_rate*100).toFixed(1)+"%", label:"知識漏洩率", delta:`発話 ${d.utterances}回`},
   ];
+  if(d.fauna_counts && Object.keys(d.fauna_counts).length){
+    const total=Object.values(d.fauna_counts).reduce((a,b)=>a+b,0);
+    const detail=Object.entries(d.fauna_counts).map(([k,v])=>`${SPECIES_JP[k]||k}${v}`).join(" ");
+    cards.push({num:total+"体", label:"動物", delta:`${detail}／捕獲 ${d.hunt_successes||0}回`});
+  }
   $("cards").innerHTML=cards.map(c=>
     `<div class="card"><div class="num">${c.num}</div><div class="label">${c.label}</div><div class="delta">${c.delta}</div></div>`).join("");
 }
@@ -185,6 +199,12 @@ function drawMap(now){
     ctx.fillRect(x*cell,y*cell,cell+0.5,cell+0.5);
     if(b!=="o"&&e>=6){ctx.fillStyle=`rgba(255,255,255,${(e-5)*0.07})`;ctx.fillRect(x*cell,y*cell,cell+0.5,cell+0.5);}
     if(b!=="o"&&e<=2){ctx.fillStyle=`rgba(0,0,0,${(3-e)*0.08})`;ctx.fillRect(x*cell,y*cell,cell+0.5,cell+0.5);}
+  }
+  for(const an of (data.animals||[])){
+    ctx.beginPath();
+    ctx.arc((an.x+0.5)*cell,(an.y+0.5)*cell,cell*(an.species==="beast"?0.30:0.20),0,Math.PI*2);
+    ctx.fillStyle=SPECIES_COLOR[an.species]||"#ccc"; ctx.fill();
+    if(an.species==="beast"){ctx.lineWidth=1.4; ctx.strokeStyle="#7a1010"; ctx.stroke();}
   }
   const t=Math.min(1,(now-animStart)/3500), ease=1-Math.pow(1-t,3);
   const pulse=1+0.18*Math.sin(now/450);
@@ -243,7 +263,8 @@ function render(){
   renderCards();
   $("legend").innerHTML=
     Object.values(BIOME).map(b=>`<span><i style="background:${b.c}"></i>${b.n}</span>`).join("")+
-    `<span><i class="dot"></i>住民</span>`;
+    `<span><i class="dot"></i>住民</span>`+
+    Object.entries(SPECIES_JP).map(([k,v])=>`<span><i style="background:${SPECIES_COLOR[k]};border-radius:50%"></i>${v}</span>`).join("");
   $("conceptNote").textContent=`全${data.concepts.length}種・数字は知っている住民数`;
   $("concepts").innerHTML=data.concepts.map(c=>
     `<span class="chip">${conceptName(c.id)}<small>${c.holders}体</small></span>`).join("")||"まだありません";
