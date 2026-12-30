@@ -162,7 +162,12 @@
 </section>
 
 <section>
-  <h2>住民 <span class="note">タップでマップのその住民に寄ります</span></h2>
+  <h2>社会と歴史 <span class="note">集団・住処・知識の伝達・歴史的転換点（ログ根拠）</span></h2>
+  <div id="society">読み込み中…</div>
+</section>
+
+<section>
+  <h2>住民 <span class="note">タップでマップのその住民に寄ります。人生記録も表示します</span></h2>
   <div class="agents" id="agents"></div>
 </section>
 
@@ -199,7 +204,11 @@ const EVENT_JP = {
   agent_born:"誕生", agent_birth:"誕生", agent_died:"死亡", agent_death:"死亡",
   share:"分かち合い", artifact_created:"人工物を作った", practice_acquired:"慣行を獲得",
   fauna_introduced:"動物が現れた", animal_caught:"動物を捕った", beast_attack:"大型獣に襲われた",
-  tool_acquired:"道具を獲得", pregnancy:"妊娠", shelter_built:"住処を作った"
+  tool_acquired:"道具を獲得", pregnancy:"妊娠", shelter_built:"住処を作った",
+  group_formed:"集団ができた", group_split:"集団が分裂した", group_merged:"集団が合流した",
+  group_dissolved:"集団が解散した", trade:"交換（交易）が成立", cooperative_hunt:"協力して狩った",
+  land_changed:"土地が変わった", structure_collapsed:"住処が崩れた", turning_point:"歴史的転換点",
+  concept_lost:"知識が失われた", food_shared:"食べ物を分かち合った", pregnancy_started:"妊娠"
 };
 const ANIM_MS = 24000;           // 前回位置→今回位置の補間時間
 const $ = id => document.getElementById(id);
@@ -377,14 +386,65 @@ function selectAgent(id,focus){
     $("selInfo").style.display="block";
     $("selInfo").innerHTML=
       `<div class="name">${agentName(a)}${a.alive?"":"（死亡）"}</div>`+
-      `<div class="meta">${a.age}歳・第${a.generation}世代・概念${a.concepts}種<br>`+
-      `健康 ${a.health} / 空腹 ${a.hunger} / 喉の渇き ${a.thirst} / 疲労 ${a.fatigue}<br>地点 ${a.x},${a.y}</div>`;
+      `<div class="meta">${a.age}歳・第${a.generation}世代・概念${a.concepts}種`+
+      (a.group_id?`・${a.group_id}`:"")+(a.role?`・役割:${ROLE_JP[a.role]||a.role}`:"")+`<br>`+
+      `健康 ${a.health} / 空腹 ${a.hunger} / 喉の渇き ${a.thirst} / 疲労 ${a.fatigue}<br>地点 ${a.x},${a.y}</div>`+
+      lifeHtml(a);
   }
   renderAgents(); drawMinimap();
   if(!followMode) $("btnFollow").textContent="住民を追跡";
   if(window.eden3d) window.eden3d.onSelect(id,focus);
 }
 
+const ROLE_JP={hunter:"狩人",gatherer:"採集者",carer:"世話役",teacher:"教え手"};
+const TURNING_JP={first_tool:"最初の道具",first_shelter:"最初の住処",first_settlement:"最初の定住",
+  first_cooperative_hunt:"最初の協力狩猟",first_group:"最初の集団",first_trade:"最初の交易",
+  knowledge_lost:"知識の消失",crisis:"文明の危機"};
+const LIFE_JP={appeared:"現れた",born:"生まれた",first_meeting:"初めて出会った",concept_acquired:"概念を獲得",
+  learned:"教わった",taught:"教えた",teaching_failed:"教えるのに失敗",understanding_corrected:"理解を正した",
+  hunt_success:"狩猟に成功",hunt_failed:"狩猟に失敗",cooperative_hunt:"協力して狩った",
+  beast_attack:"大型獣に襲われた",experiment_burned:"実験で火傷",experiment_failed:"実験に失敗",
+  made_tool:"道具を作った",built_shelter:"住処を作った",moved_home:"住処を移した",partner:"伴侶になった",
+  child_born:"子が生まれた",partner_died:"伴侶が死んだ",joined_group:"集団に入った",left_group:"集団を離れた",
+  trade:"交換した",first_shared_food:"初めて食べ物を分かち合った",died:"死んだ"};
+function tickDate(t){ const y=Math.floor(t/8640)+1, d=Math.floor((t%8640)/24)+1;
+  return `${y}年目${Math.floor((d-1)/30)+1}月${(d-1)%30+1}日`; }
+function lifeHtml(a){
+  const life=(a.life||[]).slice(-12).reverse();
+  if(!life.length) return "";
+  return `<div class="meta" style="margin-top:6px"><b>人生記録</b><br>`+
+    life.map(e=>`${tickDate(e.tick)} ${LIFE_JP[e.kind]||e.kind}`+
+      (e.detail&&e.detail.concept?`「${conceptName(e.detail.concept)}」`:"")+
+      (e.detail&&e.detail.outcome?`（${{exact:"正確",partial:"部分",shifted:"誤解",failed:"失敗"}[e.detail.outcome]||e.detail.outcome}）`:"")
+    ).join("<br>")+`</div>`;
+}
+function renderSociety(){
+  const el=$("society"); const soc=data.society;
+  if(!soc || !Object.keys(soc).length){ el.textContent="社会データは次回更新から表示されます"; return; }
+  const t=soc.teaching||{};
+  let html=`<div class="meta">教える試み: 正確${t.exact||0} / 部分${t.partial||0} / 誤解${t.shifted||0} / 失敗${t.failed||0}`+
+    ` ・ 交換${soc.trades||0}回 ・ 協力狩猟${soc.cooperative_hunts||0}回 ・ 住処${(soc.structures||[]).length}棟（累計${soc.shelters_built||0}）`+
+    ` ・ 土地の変化${soc.land_changed||0}件</div>`;
+  if((soc.turning_points||[]).length){
+    html+=`<div class="meta" style="margin-top:8px"><b>歴史的転換点</b><br>`+
+      soc.turning_points.map(x=>`${tickDate(x.tick)} ${TURNING_JP[x.kind]||x.kind}`+
+        (x.detail&&x.detail.concept?`「${conceptName(x.detail.concept)}」`:"")).join("<br>")+`</div>`;
+  }
+  if((soc.groups||[]).length){
+    html+=`<div class="meta" style="margin-top:8px"><b>集団</b><br>`+
+      soc.groups.map(g=>`${g.id}: ${g.members.length}人（${g.members.map(m=>m.replace("agent-","住民")).join("・")}）`+
+        ` 拠点${g.home_x},${g.home_y} 結束${g.cohesion}`).join("<br>")+`</div>`;
+  } else {
+    html+=`<div class="meta" style="margin-top:8px">集団はまだ形成されていません（絆の持続で自然に生まれます）</div>`;
+  }
+  if((soc.transmission_edges||[]).length){
+    html+=`<div class="meta" style="margin-top:8px"><b>知識の伝達ネットワーク（上位）</b><br>`+
+      soc.transmission_edges.slice(0,10).map(e=>
+        `${e.teacher.replace("agent-","住民")}→${e.learner.replace("agent-","住民")}: 正確${e.exact}/部分${e.partial}/誤解${e.shifted}/失敗${e.failed}`
+      ).join("<br>")+`</div>`;
+  }
+  el.innerHTML=html;
+}
 function render(){
   const [vt,season]=fmtVTime(data.virtual_time);
   $("vtime").textContent=vt; $("season").textContent=season?`（${season}）`:"";
@@ -412,6 +472,7 @@ function render(){
   $("concepts").innerHTML=data.concepts.map(c=>
     `<span class="chip">${conceptName(c.id)}<small>${c.holders}体</small></span>`).join("")||"まだありません";
   renderTimeline();
+  renderSociety();
   renderAgents();
   drawChart();
   if(selectedId) selectAgent(selectedId,false);
