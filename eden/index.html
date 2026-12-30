@@ -110,7 +110,7 @@
 </section>
 
 <footer>
-  データは約10分ごとに自動更新（ページは60秒ごとに再取得）。<br>
+  データは約1時間ごとに自動更新（ページは60秒ごとに再取得）。<br>
   本番開始 2026-12-30 13:31 JST ／ 世界への介入機能はありません。
 </footer>
 
@@ -239,7 +239,7 @@ function drawChart(){
 function render(){
   const [vt,season]=fmtVTime(data.virtual_time);
   $("vtime").textContent=vt; $("season").textContent=season?`（${season}）`:"";
-  $("updated").innerHTML=`最終更新 <b>${data.exported_at_jst} JST</b> ／ 約10分ごとに自動更新 ／ tick ${data.tick}`;
+  $("updated").innerHTML=`最終更新 <b>${data.exported_at_jst} JST</b> ／ 約1時間ごとに自動更新 ／ tick ${data.tick}`;
   renderCards();
   $("legend").innerHTML=
     Object.values(BIOME).map(b=>`<span><i style="background:${b.c}"></i>${b.n}</span>`).join("")+
