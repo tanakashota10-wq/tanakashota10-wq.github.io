@@ -1,0 +1,285 @@
+<!DOCTYPE html>
+<html lang="ja">
+<head>
+<meta charset="utf-8">
+<meta name="viewport" content="width=device-width, initial-scale=1, viewport-fit=cover">
+<title>PROJECT EDEN — 観察ページ</title>
+<meta name="description" content="人工社会シミュレーション PROJECT EDEN の観察ページ。人間は完全観察者。">
+<style>
+  :root{
+    --bg:#0d0b16; --panel:#17142a; --panel2:#1e1a38; --line:#2c2650;
+    --text:#ece9ff; --muted:#a49fd0; --accent:#8b7cff; --accent2:#4fd8c4;
+    --warn:#ffb35c; --bad:#ff7a8a; --good:#7ce8a8;
+  }
+  *{box-sizing:border-box; margin:0; padding:0}
+  body{background:radial-gradient(1200px 600px at 50% -10%, #241d4d 0%, var(--bg) 60%);
+       color:var(--text); font-family:-apple-system,"Hiragino Sans","Noto Sans JP",sans-serif;
+       padding:16px 14px 40px; max-width:980px; margin:0 auto; line-height:1.55}
+  header{text-align:center; padding:10px 0 4px}
+  h1{font-size:26px; letter-spacing:.14em; font-weight:800}
+  h1 .eden{background:linear-gradient(90deg,var(--accent),var(--accent2));
+           -webkit-background-clip:text; background-clip:text; color:transparent}
+  .sub{color:var(--muted); font-size:12.5px; margin-top:4px}
+  .vtime{text-align:center; margin:14px 0 2px}
+  .vtime .big{font-size:30px; font-weight:800; letter-spacing:.04em}
+  .vtime .season{color:var(--accent2); font-size:14px; font-weight:700}
+  .updated{text-align:center; color:var(--muted); font-size:12px; margin-bottom:14px}
+  .updated b{color:var(--text); font-weight:600}
+  .cards{display:grid; grid-template-columns:repeat(4,1fr); gap:9px; margin-bottom:14px}
+  .card{background:var(--panel); border:1px solid var(--line); border-radius:14px; padding:11px 8px; text-align:center}
+  .card .num{font-size:23px; font-weight:800; line-height:1.15}
+  .card .label{font-size:11px; color:var(--muted); margin-top:2px}
+  .card .delta{font-size:11px; margin-top:1px}
+  .up{color:var(--good)} .down{color:var(--bad)}
+  section{background:var(--panel); border:1px solid var(--line); border-radius:16px;
+          padding:14px; margin-bottom:14px}
+  section h2{font-size:15px; letter-spacing:.06em; margin-bottom:10px}
+  section h2 .note{font-size:11px; color:var(--muted); font-weight:400; letter-spacing:0}
+  #mapWrap{position:relative; width:100%; aspect-ratio:1/1; max-height:72vh; margin:0 auto}
+  #map{width:100%; height:100%; display:block; border-radius:10px; image-rendering:pixelated; background:#101c33}
+  .legend{display:flex; flex-wrap:wrap; gap:6px 14px; margin-top:10px; font-size:11.5px; color:var(--muted)}
+  .legend i{display:inline-block; width:11px; height:11px; border-radius:3px; margin-right:5px; vertical-align:-1px}
+  .legend .dot{border-radius:50%; background:#fff; box-shadow:0 0 0 2px var(--accent)}
+  #chart{width:100%; height:170px; display:block}
+  .chips{display:flex; flex-wrap:wrap; gap:7px}
+  .chip{background:var(--panel2); border:1px solid var(--line); border-radius:999px;
+        padding:4px 11px; font-size:12.5px}
+  .chip small{color:var(--muted); margin-left:5px}
+  .timeline{list-style:none; position:relative; padding-left:20px}
+  .timeline::before{content:""; position:absolute; left:6px; top:6px; bottom:6px; width:2px; background:var(--line)}
+  .timeline li{position:relative; padding:6px 0 6px 4px; font-size:13.5px}
+  .timeline li::before{content:""; position:absolute; left:-19px; top:12px; width:9px; height:9px;
+        border-radius:50%; background:var(--accent); box-shadow:0 0 0 3px var(--panel)}
+  .timeline li.birth::before{background:var(--good)}
+  .timeline li.death::before{background:var(--bad)}
+  .timeline li.encounter::before{background:var(--warn)}
+  .timeline .when{color:var(--muted); font-size:11.5px; display:block}
+  .agents{display:grid; grid-template-columns:repeat(auto-fill,minmax(150px,1fr)); gap:9px}
+  .agent{background:var(--panel2); border:1px solid var(--line); border-radius:12px; padding:9px 11px; font-size:12px}
+  .agent .name{font-weight:700; font-size:13px}
+  .agent .meta{color:var(--muted)}
+  .bar{height:5px; background:#0d0b16; border-radius:3px; margin-top:5px; overflow:hidden}
+  .bar i{display:block; height:100%; background:var(--good); border-radius:3px}
+  .agent.dead{opacity:.45}
+  footer{color:var(--muted); font-size:11.5px; text-align:center; padding-top:6px}
+  #err{display:none; background:#3a1622; border:1px solid #6e2438; color:#ffd7dd;
+       border-radius:12px; padding:12px; margin-bottom:14px; font-size:13px}
+  @media (max-width:560px){
+    .cards{grid-template-columns:repeat(2,1fr)}
+    .vtime .big{font-size:24px}
+    h1{font-size:21px}
+  }
+</style>
+</head>
+<body>
+<header>
+  <h1>PROJECT <span class="eden">EDEN</span></h1>
+  <div class="sub">Eden-Prime（seed266）・初期30体・現実1日＝仮想1年・人間は完全観察者</div>
+</header>
+
+<div class="vtime"><span class="big" id="vtime">読み込み中…</span> <span class="season" id="season"></span></div>
+<div class="updated" id="updated"></div>
+<div id="err"></div>
+
+<div class="cards" id="cards"></div>
+
+<section>
+  <h2>世界マップ <span class="note">白い点が住民。更新のたびに前回の位置から移動がアニメーションします</span></h2>
+  <div id="mapWrap"><canvas id="map" width="640" height="640"></canvas></div>
+  <div class="legend" id="legend"></div>
+</section>
+
+<section>
+  <h2>人口と概念の推移 <span class="note">紫＝人口 / 青緑＝既知概念数</span></h2>
+  <canvas id="chart"></canvas>
+</section>
+
+<section>
+  <h2>獲得した概念 <span class="note" id="conceptNote"></span></h2>
+  <div class="chips" id="concepts"></div>
+</section>
+
+<section>
+  <h2>最近の出来事</h2>
+  <ul class="timeline" id="timeline"></ul>
+</section>
+
+<section>
+  <h2>住民 <span class="note">健康バー付き。タップ不要・表示のみ</span></h2>
+  <div class="agents" id="agents"></div>
+</section>
+
+<footer>
+  データは約10分ごとに自動更新（ページは60秒ごとに再取得）。<br>
+  本番開始 2026-12-30 13:31 JST ／ 世界への介入機能はありません。
+</footer>
+
+<script>
+const BIOME = {
+  o:{c:"#16355e",n:"海"}, c:{c:"#c9b280",n:"海岸"}, l:{c:"#2e6ea8",n:"湖"},
+  r:{c:"#3d8bc2",n:"川"}, p:{c:"#7fae5a",n:"平原"}, f:{c:"#3d7a44",n:"森"},
+  m:{c:"#8a8a96",n:"山"}, d:{c:"#d9b96a",n:"砂漠"}
+};
+const SEASON = {winter:"冬",spring:"春",summer:"夏",autumn:"秋",fall:"秋"};
+const CONCEPT_JP = {
+  stone:"石",wood:"木材",tree:"木",water:"水",flow_water:"流れる水",food:"食べ物",
+  fire:"火",cold:"寒さ",hot:"暑さ",rain:"雨",come:"来る",go:"行く",eat:"食べる",
+  drink:"飲む",sleep:"眠る",danger:"危険",friend:"仲間",shelter:"住処",tool:"道具",
+  hunt:"狩り",gather:"採集",share:"分かち合い",child:"子ども",death:"死",birth:"誕生",
+  sun:"太陽",moon:"月",night:"夜",day:"昼",animal:"動物",plant:"植物",fruit:"実",
+  meat:"肉",fish:"魚",egg:"卵",seed:"種",grow:"育つ",build:"作る",break:"壊す",
+  sharp:"鋭い",soft:"柔らかい",hard:"硬い",big:"大きい",small:"小さい",far:"遠い",near:"近い",dry_land:"乾いた土地",high_stone:"高い石",here:"ここ",there:"あそこ",still_water:"静かな水",hard_stone:"硬い石",soft_wood:"柔らかい木",dry_wood:"乾いた木",wet:"濡れている",dry:"乾いている"
+};
+const EVENT_JP = {
+  world_created:"世界が生まれた", concept_acquired:"概念を獲得", agent_encounter:"住民同士が出会った",
+  agent_born:"誕生", agent_birth:"誕生", agent_died:"死亡", agent_death:"死亡",
+  share:"分かち合い", artifact_created:"人工物を作った", practice_acquired:"慣行を獲得",
+  tool_acquired:"道具を獲得", pregnancy:"妊娠", shelter_built:"住処を作った"
+};
+
+let terrain=null, data=null, animStart=0, fromPos={};
+const $=id=>document.getElementById(id);
+
+function fmtVTime(v){
+  const m=v.match(/Y(\d+)-M(\d+)-D(\d+)\s+(\d+):00\s*\((\w+)\)/);
+  if(!m) return [v,""];
+  return [`${+m[1]}年目 ${+m[2]}月${+m[3]}日 ${m[4]}時`, SEASON[m[5]]||m[5]];
+}
+function conceptName(id){ return CONCEPT_JP[id] ? `${CONCEPT_JP[id]}（${id}）` : id; }
+function eventText(e){
+  let s=e.summary;
+  s=s.replace(/agent-(\d+)/g,"住民$1");
+  s=s.replace(/acquired concept '([^']+)' \(taught\)/,(m,c)=>`「${conceptName(c)}」を教わって獲得`);
+  s=s.replace(/acquired concept '([^']+)' \(observed\)/,(m,c)=>`「${conceptName(c)}」を観察して獲得`);
+  s=s.replace(/acquired concept '([^']+)' \(experiment\)/,(m,c)=>`「${conceptName(c)}」を試して獲得`);
+  s=s.replace(/acquired concept '([^']+)'/,(m,c)=>`「${conceptName(c)}」を獲得`);
+  s=s.replace(/(住民\d+) met (住民\d+) at \((\d+), ?(\d+)\)/, "$1は$2と出会った（地点 $3,$4）");
+    return s;
+}
+function eventClass(t){
+  if(/born|birth/.test(t)) return "birth";
+  if(/died|death/.test(t)) return "death";
+  if(/encounter|share/.test(t)) return "encounter";
+  return "";
+}
+
+function renderCards(){
+  const d=data;
+  const cards=[
+    {num:d.population+"体", label:"生存人口", delta:`出生 ${d.births} / 死亡 ${d.deaths}`},
+    {num:d.concepts_known+"種", label:"既知概念", delta:`出会い ${d.encounters}回`},
+    {num:(d.plan_validity_rate*100).toFixed(1)+"%", label:"計画妥当率", delta:`熟考 ${d.deliberation_calls}回`},
+    {num:(d.leakage_rate*100).toFixed(1)+"%", label:"知識漏洩率", delta:`発話 ${d.utterances}回`},
+  ];
+  $("cards").innerHTML=cards.map(c=>
+    `<div class="card"><div class="num">${c.num}</div><div class="label">${c.label}</div><div class="delta">${c.delta}</div></div>`).join("");
+}
+
+function drawMap(now){
+  if(!terrain||!data) return;
+  const cv=$("map"), ctx=cv.getContext("2d");
+  const W=terrain.width,H=terrain.height,cell=cv.width/W;
+  for(let y=0;y<H;y++)for(let x=0;x<W;x++){
+    const b=terrain.biomes[y][x], e=+terrain.elevation[y][x];
+    ctx.fillStyle=BIOME[b].c;
+    ctx.fillRect(x*cell,y*cell,cell+0.5,cell+0.5);
+    if(b!=="o"&&e>=6){ctx.fillStyle=`rgba(255,255,255,${(e-5)*0.07})`;ctx.fillRect(x*cell,y*cell,cell+0.5,cell+0.5);}
+    if(b!=="o"&&e<=2){ctx.fillStyle=`rgba(0,0,0,${(3-e)*0.08})`;ctx.fillRect(x*cell,y*cell,cell+0.5,cell+0.5);}
+  }
+  const t=Math.min(1,(now-animStart)/3500), ease=1-Math.pow(1-t,3);
+  const pulse=1+0.18*Math.sin(now/450);
+  for(const a of data.agents){
+    if(!a.alive) continue;
+    const f=fromPos[a.id]||[a.px,a.py];
+    const x=(f[0]+(a.x-f[0])*ease+0.5)*cell, y=(f[1]+(a.y-f[1])*ease+0.5)*cell;
+    if(f[0]!==a.x||f[1]!==a.y){
+      ctx.strokeStyle="rgba(255,255,255,.45)"; ctx.lineWidth=1.6;
+      ctx.beginPath(); ctx.moveTo((f[0]+0.5)*cell,(f[1]+0.5)*cell); ctx.lineTo(x,y); ctx.stroke();
+    }
+    ctx.beginPath(); ctx.arc(x,y,cell*0.55*pulse,0,Math.PI*2);
+    ctx.fillStyle="rgba(139,124,255,.35)"; ctx.fill();
+    ctx.beginPath(); ctx.arc(x,y,cell*0.34,0,Math.PI*2);
+    ctx.fillStyle="#fff"; ctx.fill();
+    ctx.lineWidth=1.6; ctx.strokeStyle="#5b4bd6"; ctx.stroke();
+  }
+  requestAnimationFrame(drawMap);
+}
+
+function drawChart(){
+  const cv=$("chart"), dpr=window.devicePixelRatio||1;
+  const w=cv.clientWidth,h=cv.clientHeight;
+  cv.width=w*dpr; cv.height=h*dpr;
+  const ctx=cv.getContext("2d"); ctx.scale(dpr,dpr);
+  const hist=data.history;
+  if(!hist.length) return;
+  const pad={l:34,r:10,t:12,b:22};
+  const maxTick=Math.max(...hist.map(s=>s.tick),1);
+  const maxVal=Math.max(...hist.map(s=>Math.max(s.pop,s.concepts)),10)*1.15;
+  const X=t=>pad.l+(w-pad.l-pad.r)*(t/maxTick);
+  const Y=v=>h-pad.b-(h-pad.t-pad.b)*(v/maxVal);
+  ctx.strokeStyle="#2c2650"; ctx.fillStyle="#a49fd0"; ctx.font="10px sans-serif"; ctx.lineWidth=1;
+  for(let i=0;i<=3;i++){
+    const v=maxVal*i/3, y=Y(v);
+    ctx.beginPath(); ctx.moveTo(pad.l,y); ctx.lineTo(w-pad.r,y); ctx.stroke();
+    ctx.fillText(Math.round(v),8,y+3);
+  }
+  ctx.fillText("開始",pad.l,h-6);
+  const yr=(maxTick/8640).toFixed(1);
+  ctx.fillText(`${yr}年目`,w-pad.r-34,h-6);
+  const line=(key,color)=>{
+    ctx.strokeStyle=color; ctx.lineWidth=2.4; ctx.lineJoin="round"; ctx.beginPath();
+    hist.forEach((s,i)=>{const x=X(s.tick),y=Y(s[key]); i?ctx.lineTo(x,y):ctx.moveTo(x,y);});
+    ctx.stroke();
+    const last=hist[hist.length-1];
+    ctx.beginPath(); ctx.arc(X(last.tick),Y(last[key]),3.4,0,Math.PI*2); ctx.fillStyle=color; ctx.fill();
+  };
+  line("pop","#8b7cff"); line("concepts","#4fd8c4");
+}
+
+function render(){
+  const [vt,season]=fmtVTime(data.virtual_time);
+  $("vtime").textContent=vt; $("season").textContent=season?`（${season}）`:"";
+  $("updated").innerHTML=`最終更新 <b>${data.exported_at_jst} JST</b> ／ 約10分ごとに自動更新 ／ tick ${data.tick}`;
+  renderCards();
+  $("legend").innerHTML=
+    Object.values(BIOME).map(b=>`<span><i style="background:${b.c}"></i>${b.n}</span>`).join("")+
+    `<span><i class="dot"></i>住民</span>`;
+  $("conceptNote").textContent=`全${data.concepts.length}種・数字は知っている住民数`;
+  $("concepts").innerHTML=data.concepts.map(c=>
+    `<span class="chip">${conceptName(c.id)}<small>${c.holders}体</small></span>`).join("")||"まだありません";
+  $("timeline").innerHTML=data.events.slice(0,30).map(e=>{
+    const [when]=fmtVTime(e.date);
+    return `<li class="${eventClass(e.type)}"><span class="when">${when}・${EVENT_JP[e.type]||e.type}</span>${eventText(e)}</li>`;
+  }).join("")||"<li>まだ出来事がありません</li>";
+  $("agents").innerHTML=data.agents.map(a=>`
+    <div class="agent ${a.alive?"":"dead"}">
+      <div class="name">${a.id.replace("agent-","住民")}${a.alive?"":"（死亡）"}</div>
+      <div class="meta">${a.age}歳・第${a.generation}世代・概念${a.concepts}種<br>
+      空腹${a.hunger} / 喉の渇き${a.thirst} / 疲労${a.fatigue}</div>
+      <div class="bar"><i style="width:${Math.max(0,Math.min(100,a.health))}%"></i></div>
+      <div class="meta">健康 ${a.health}</div>
+    </div>`).join("");
+  drawChart();
+}
+
+async function load(first){
+  try{
+    if(!terrain) terrain=await (await fetch("terrain.json")).json();
+    const fresh=await (await fetch("data.json?t="+Date.now())).json();
+    if(data) for(const a of data.agents) fromPos[a.id]=[a.x,a.y];
+    else for(const a of fresh.agents) fromPos[a.id]=[a.px,a.py];
+    data=fresh; animStart=performance.now();
+    $("err").style.display="none";
+    render();
+    if(first) requestAnimationFrame(drawMap);
+  }catch(e){
+    $("err").style.display="block";
+    $("err").textContent="データの読み込みに失敗しました。少し待って再読み込みしてください。";
+  }
+}
+load(true);
+setInterval(()=>load(false),60000);
+window.addEventListener("resize",()=>{ if(data) drawChart(); });
+</script>
+</body>
+</html>
