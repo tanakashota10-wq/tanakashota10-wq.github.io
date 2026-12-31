@@ -57,6 +57,10 @@
   @media (max-width:560px){ #minimap{width:76px; height:76px} }
   .legend{display:flex; flex-wrap:wrap; gap:6px 14px; margin-top:10px; font-size:11.5px; color:var(--muted)}
   .legend i{display:inline-block; width:11px; height:11px; border-radius:3px; margin-right:5px; vertical-align:-1px}
+  .civgrid{display:grid; grid-template-columns:repeat(auto-fill,minmax(150px,1fr)); gap:9px}
+  .civ{background:var(--panel2); border:1px solid var(--line); border-radius:12px; padding:9px 11px}
+  .civ .num{font-size:19px; font-weight:800}
+  .civ .label{font-size:11.5px; color:var(--muted)}
   .faunabars{margin-top:10px; display:grid; gap:5px; font-size:12px}
   .faunabars .row{display:grid; grid-template-columns:64px 1fr 52px; gap:8px; align-items:center}
   .faunabars .track{height:9px; background:#0d0b16; border-radius:5px; overflow:hidden}
@@ -115,6 +119,12 @@
 <div id="err"></div>
 
 <div class="cards" id="cards"></div>
+
+<section>
+  <h2>文明の芽 <span class="note">道・住居・集団・材料・生態系（実データ）</span></h2>
+  <div class="civgrid" id="civilization">読み込み中…</div>
+  <div class="maphint" id="civNote" style="margin-top:8px"></div>
+</section>
 
 <section>
   <h2>世界マップ <span class="note">住民と動物が前回位置から今回位置へ補間アニメーションで移動します</span></h2>
@@ -195,7 +205,19 @@ const CONCEPT_JP = {
   hard_stone:"硬い石",soft_wood:"柔らかい木",dry_wood:"乾いた木",wet:"濡れている",dry:"乾いている",
   moving_creature:"動く生き物",swim_creature:"泳ぐ生き物",fly_creature:"飛ぶ生き物",
   small_creature:"小さい生き物",grass_creature:"草を食べる生き物",big_creature:"大きい生き物",
-  catch_creature:"生き物を捕る"
+  catch_creature:"生き物を捕る",
+  baked_earth:"焼けた土",big_water:"大きな水",bend_wood:"木を曲げる",bound_edge:"結んだ刃",build_together:"一緒に作る",
+  burn_wood:"木を燃やす",carry_wrap:"包んで運ぶ",child_care:"子どもの世話",clay:"粘土",
+  digging_edge:"掘る刃",dry_food:"乾いた食料",fiber:"植物繊維",fire_heat:"火の熱",
+  food_store:"食料の蓄え",give_and_take:"与えて受け取る",hard_bone:"硬い骨",hard_point:"硬い先端",
+  heavy_head:"重い頭部",hold_water:"水を溜める",keeps_long:"長く保つ",leave_mark:"印を残す",
+  new_sprout:"新しい芽",old_trace:"古い痕跡",resin:"樹脂",season_move:"季節の移動",
+  settle_place:"定住の場所",share_practice:"分け合いの慣行",sharp_edge:"鋭い刃",sharp_shell:"鋭い貝殻",
+  shell:"貝殻",shiny_hard:"光る硬いもの",shiny_stone:"光る石",show_and_learn:"見せて学ぶ",
+  sky_light:"空の光",slow_drip:"ゆっくり滴る",spoiled_food:"腐った食料",springy_strip:"しなる細片",
+  sticky_join:"くっつけて接ぐ",sticky_sap:"べたつく樹液",swelling_seed:"膨らむ種",
+  tool_care:"道具の手入れ",tough_skin:"丈夫な皮",twisted_strand:"ねじれた紐",warm_cover:"暖かい覆い",
+  warm_food:"温かい食料",watch_growth:"育ちを見守る",wet_earth:"湿った土",work_together:"一緒に働く"
 };
 const SPECIES_JP = {fish:"魚",bird:"鳥",small_creature:"小動物",grazer:"草食獣",beast:"大型獣"};
 const SPECIES_COLOR = {fish:"#7fd4ff",bird:"#ffe27a",small_creature:"#ffb37a",grazer:"#b8e986",beast:"#ff6b6b"};
@@ -208,7 +230,10 @@ const EVENT_JP = {
   group_formed:"集団ができた", group_split:"集団が分裂した", group_merged:"集団が合流した",
   group_dissolved:"集団が解散した", trade:"交換（交易）が成立", cooperative_hunt:"協力して狩った",
   land_changed:"土地が変わった", structure_collapsed:"住処が崩れた", turning_point:"歴史的転換点",
-  concept_lost:"知識が失われた", food_shared:"食べ物を分かち合った", pregnancy_started:"妊娠"
+  concept_lost:"知識が失われた", food_shared:"食べ物を分かち合った", pregnancy_started:"妊娠",
+  artifact_broken:"人工物が壊れた", sprout_matured:"芽が育った", season_changed:"季節が変わった",
+  natural_disaster:"自然災害", year_started:"新しい年", ecosystem_intervention:"生態系の境界を開いた",
+  divine_intervention:"光の柱が現れた"
 };
 const ANIM_MS = 24000;           // 前回位置→今回位置の補間時間
 const $ = id => document.getElementById(id);
@@ -262,8 +287,8 @@ function interpPos(o,t){
 function renderCards(){
   const d=data;
   const cards=[
-    {num:d.population+"体", label:"生存人口", delta:`出生 ${d.births} / 死亡 ${d.deaths}`},
-    {num:d.concepts_known+"種", label:"既知概念", delta:`出会い ${d.encounters}回・分かち合い ${d.shares}回`},
+    {num:d.population+"体", label:"生存人口", delta:`出生 ${d.births} / 死亡 ${d.deaths}`+(d.pregnancies_current?` / 妊娠中 ${d.pregnancies_current}`:"")},
+    {num:d.concepts_known+"種", label:"既知概念", delta:`集団 ${d.groups_count??"—"}つ・住居 ${d.shelters??"—"}棟（骨組み ${d.shelter_frames??"—"}）`},
     {num:d.plan_validity_rate==null?"—":(d.plan_validity_rate*100).toFixed(1)+"%", label:"計画妥当率", delta:`熟考 ${d.deliberation_calls}回`},
     {num:d.leakage_rate==null?"—":(d.leakage_rate*100).toFixed(1)+"%", label:"知識漏洩率", delta:`発話 ${d.utterances}回`},
   ];
@@ -364,7 +389,7 @@ function renderTimeline(){
   $("evMore").style.display = evs.length>evShown ? "" : "none";
 }
 
-function agentName(a){ return a.id.replace("agent-","住民"); }
+function agentName(a){ return a.name ? `${a.name}（${a.id.replace("agent-","住民")}）` : a.id.replace("agent-","住民"); }
 function renderAgents(){
   $("agents").innerHTML=data.agents.map(a=>`
     <div class="agent ${a.alive?"":"dead"} ${a.id===selectedId?"sel":""}" data-id="${a.id}">
@@ -423,7 +448,7 @@ function renderSociety(){
   if(!soc || !Object.keys(soc).length){ el.textContent="社会データは次回更新から表示されます"; return; }
   const t=soc.teaching||{};
   let html=`<div class="meta">教える試み: 正確${t.exact||0} / 部分${t.partial||0} / 誤解${t.shifted||0} / 失敗${t.failed||0}`+
-    ` ・ 交換${soc.trades||0}回 ・ 協力狩猟${soc.cooperative_hunts||0}回 ・ 住処${(soc.structures||[]).length}棟（累計${soc.shelters_built||0}）`+
+    ` ・ 交換${soc.trades||0}回 ・ 協力狩猟${soc.cooperative_hunts||0}回 ・ 住居${(soc.civilization||{}).shelters_complete??(soc.structures||[]).filter(x=>x.kind==="shelter").length}棟・骨組み${(soc.civilization||{}).shelter_frames??0}（完成累計${soc.shelters_built||0}・崩壊${(soc.civilization||{}).structures_collapsed??0}）`+
     ` ・ 土地の変化${soc.land_changed||0}件</div>`;
   if((soc.turning_points||[]).length){
     html+=`<div class="meta" style="margin-top:8px"><b>歴史的転換点</b><br>`+
@@ -445,6 +470,34 @@ function renderSociety(){
   }
   el.innerHTML=html;
 }
+function renderCivilization(){
+  const el=$("civilization"); const c=(data.society||{}).civilization;
+  if(!c){ el.textContent="文明データは次回更新から表示されます"; return; }
+  const r=data.resources_gathered||{};
+  const items=[
+    [data.groups_count??"—","集団"+(data.group_sizes?`（${data.group_sizes.join("・")}人）`:"")],
+    [`${c.shelters_complete}棟`,"完成した住居"],
+    [`${c.shelter_frames}件`,"住居の骨組み"],
+    [`${c.path_tiles_strong}タイル`,"強い道（踏み跡）"],
+    [`${c.fertile_tiles}タイル`,"肥えた土"],
+    [`${c.traces_total}件`,"残っている痕跡"],
+    [`${c.experiments}回`,"実験（成功"+c.experiments_succeeded+"・複合"+c.composite_experiments+"）"],
+    [`${c.apprentice_work}回`,"徒弟のような共同作業"],
+    [`${c.seasonal_gathering_trips}回`,"季節の集まりへの移動"],
+    [`${c.habits_compiled}件`,"習慣化した行動"],
+    [`${c.fauna_immigrants}体`,"外から来た動物（草食"+c.fauna_immigrants_grazer+"・大型"+c.fauna_immigrants_beast+"）"],
+    [`粘土${r.clay??0} / 繊維${r.fiber??0}`,"新材料の採取量"],
+    [`樹脂${r.resin??0} / 貝殻${r.shell??0}`,"樹脂・貝殻の採取量"],
+    [`骨${r.bone??0} / 皮${r.hide??0}`,"骨・皮の採取量"],
+    [`${c.items_reused}回`,"道具・材料の再利用"],
+    [`${c.shared_childcare}回`,"共同の子育て"],
+  ];
+  el.innerHTML=items.map(([n,l])=>`<div class="civ"><div class="num">${n}</div><div class="label">${l}</div></div>`).join("");
+  $("civNote").textContent=
+    `道形成 ${c.paths_formed}回・痕跡の再発見 ${c.traces_refound}回・種が落ちた回数 ${c.seeds_dropped}・`+
+    `食料の腐敗 ${c.food_spoiled}・贈与/交易 ${c.gifts_trade}回・リスク分け合い ${c.risk_pool_transfers}回`+
+    (c.ecosystem_intervention?`・生態系の境界は${tickDate(c.ecosystem_intervention.tick)}に開かれた（干渉として記録）`:"");
+}
 function render(){
   const [vt,season]=fmtVTime(data.virtual_time);
   $("vtime").textContent=vt; $("season").textContent=season?`（${season}）`:"";
@@ -460,18 +513,20 @@ function render(){
   const faunaTotal=Object.values(data.fauna_counts||{}).reduce((a,b)=>a+b,0);
   $("worldSub").textContent=
     `${data.world}（seed${data.seed}・${data.width||terrain.width}×${data.height||terrain.height}）`+
-    `・住民${data.population}体＋動物${faunaTotal}体・現実1日＝仮想1年・人間は完全観察者`;
+    `・住民${data.population}体＋動物${faunaTotal}体・実効速度 約${data.effective_speed_vs_original??"—"}倍・人間は完全観察者`;
   renderCards(); renderSpeciesBar(); drawMinimap();
   const fc=data.fauna_counts||{};
   $("legend").innerHTML=
     Object.values(BIOME).map(b=>`<span><i style="background:${b.c}"></i>${b.n}</span>`).join("")+
     `<span><i style="background:#fff;border-radius:50%;box-shadow:0 0 0 2px var(--accent)"></i>住民 ${data.population}体</span>`+
     Object.keys(SPECIES_JP).filter(k=>fc[k]).map(k=>
-      `<span><i style="background:${SPECIES_COLOR[k]};border-radius:50%"></i>${SPECIES_JP[k]} ${fc[k]}体</span>`).join("");
+      `<span><i style="background:${SPECIES_COLOR[k]};border-radius:50%"></i>${SPECIES_JP[k]} ${fc[k]}体</span>`).join("")+
+    `<span><i style="background:#c9a86a"></i>道</span><span><i style="background:#ffd75c"></i>住居</span><span><i style="background:#b8e986"></i>肥えた土</span>`;
   $("conceptNote").textContent=`全${data.concepts.length}種・数字は知っている住民数`;
   $("concepts").innerHTML=data.concepts.map(c=>
     `<span class="chip">${conceptName(c.id)}<small>${c.holders}体</small></span>`).join("")||"まだありません";
   renderTimeline();
+  renderCivilization();
   renderSociety();
   renderAgents();
   drawChart();
@@ -484,14 +539,14 @@ function tickClock(){
   if(!data) return;
   const exp=new Date(data.exported_at_jst.replace(" ","T")+"+09:00").getTime();
   const elapsedSec=Math.max(0,(Date.now()-exp)/1000);
-  const advTicks=Math.min(360, elapsedSec/10);
+  const secPerTick=data.pacing_seconds_per_tick||10; const advTicks=Math.min(360, elapsedSec/secPerTick);
   const vtick=data.tick+advTicks;
   const day=Math.floor(vtick/24), hourF=vtick%24;
   const hh=Math.floor(hourF), mm=Math.floor((hourF-hh)*60);
   const year=Math.floor(day/360)+1, month=Math.floor(day%360/30)+1, dom=day%30+1;
   $("vclock").innerHTML=
     `推定現在 <b>${year}年目 ${month}月${dom}日 ${String(hh).padStart(2,"0")}:${String(mm).padStart(2,"0")}</b>`+
-    `（データ時点からペース換算・現実10秒＝仮想1時間）`;
+    `（データ時点からペース換算・現実約${secPerTick.toFixed(1)}秒＝仮想1時間）`;
   if(window.eden3d) window.eden3d.setHour(hourF);
 }
 setInterval(tickClock,1000);
@@ -507,6 +562,21 @@ function draw2d(now){
     ctx.fillRect(x*cell,y*cell,cell+0.5,cell+0.5);
     if(b!=="o"&&e>=6){ctx.fillStyle=`rgba(255,255,255,${(e-5)*0.07})`;ctx.fillRect(x*cell,y*cell,cell+0.5,cell+0.5);}
     if(b!=="o"&&e<=2){ctx.fillStyle=`rgba(0,0,0,${(3-e)*0.08})`;ctx.fillRect(x*cell,y*cell,cell+0.5,cell+0.5);}
+  }
+  const civ=(data.society||{}).civilization||{};
+  for(const [x,y,v] of (civ.fertile_points||[])){
+    ctx.fillStyle=`rgba(140,220,120,${Math.min(.55,v*.45)})`;
+    ctx.fillRect(x*cell,y*cell,cell+0.5,cell+0.5);
+  }
+  for(const [x,y,v] of (civ.path_tiles||[])){
+    ctx.fillStyle=`rgba(201,168,106,${Math.min(.8,.25+v*.35)})`;
+    ctx.fillRect(x*cell+cell*.18,y*cell+cell*.18,cell*.64,cell*.64);
+  }
+  for(const st of ((data.society||{}).structures||[])){
+    ctx.fillStyle=st.kind==="shelter"?"#ffd75c":"rgba(255,215,92,.45)";
+    const sz=st.kind==="shelter"?cell*1.15:cell*.8;
+    ctx.fillRect((st.x+.5)*cell-sz/2,(st.y+.5)*cell-sz/2,sz,sz);
+    ctx.strokeStyle="#7a5b12"; ctx.lineWidth=1; ctx.strokeRect((st.x+.5)*cell-sz/2,(st.y+.5)*cell-sz/2,sz,sz);
   }
   const t=animT(now);
   for(const an of (data.animals||[])){
